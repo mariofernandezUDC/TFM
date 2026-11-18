@@ -39,5 +39,6 @@ En la reunión del 2026-11-17 ([[Reunión tutor 2026-11-17 - Acta]]), Javier (tu
 - El [[Plan de trabajo]] se reordena por estaciones, cada una con su validación.
 - Las sesiones de maqueta pasan a ser el recurso crítico: se reservan con antelación.
 - F4 (inyección de fallos), F5 ampliado y F6 (empaquetado) solo si sobra tiempo.
+- Método propuesto para calibrar y validar todas las estaciones: [[D014 Método de calibración y validación por componentes]].
 
 Relacionado: [[D001 Sustituir el hardware, no la lógica]], [[D011 Validación con la planta real]], [[D012 Sensor de color virtual realista]], [[Reunión tutor 2026-11-17 - Acta]], [[Objetivo y alcance]].

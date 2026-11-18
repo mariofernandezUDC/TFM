@@ -8,11 +8,13 @@ Enfoque: [[D013 Enfoque del TFM - puesta en marcha virtual]]. **El mismo código
 
 Cada estación sigue el ciclo **modelar → validar con la maqueta → corregir**. Una estación está cerrada cuando da el mismo resultado que la real, con los criterios de [[D011 Validación con la planta real]].
 
+**Método para todas las estaciones** (propuesta): [[D014 Método de calibración y validación por componentes]]. Registrador de E/S en el TXT, parámetros de cada componente ajustados desde las trazas reales y banco de pruebas automático con esas trazas.
+
 ## Calendario hasta la entrega (junio de 2027)
 
 | Periodo | Contenido | Criterio de "hecho" | Estado |
 | --- | --- | --- | --- |
-| **Nov–dic 2026** | **Cerrar la [[SLD - Clasificadora]]:** V3 (misma prueba en la virtual), V5 (comparar real vs virtual), calibrar la velocidad de la cinta y el sensor de color ([[D012 Sensor de color virtual realista]]). **Sesión de maqueta:** grabar `dt/#` de **toda** la fábrica con FactoryMain haciendo pedidos completos (datos de referencia para las demás estaciones). | SLD con el mismo resultado en las dos plantas; trazas reales de toda la fábrica guardadas | 🚧 |
+| **Nov–dic 2026** | **Cerrar la [[SLD - Clasificadora]]:** V3 (misma prueba en la virtual), V5 (comparar real vs virtual), calibrar la velocidad de la cinta y el sensor de color ([[D012 Sensor de color virtual realista]]). Preparar el registrador de E/S del TXT (D014). **Sesión de maqueta:** grabar `dt/#` de **toda** la fábrica con FactoryMain haciendo pedidos completos (datos de referencia para las demás estaciones). | SLD con el mismo resultado en las dos plantas; trazas reales de toda la fábrica guardadas | 🚧 |
 | **Ene–feb 2027** | [[HBW - Almacén]] y [[VGR - Robot de vacío]]: ejes con encoder, `set_distance` / `start_sync`. **Riesgo principal** del plan ([[Riesgos]]). | HBW y VGR con el mismo resultado en las dos plantas | ⏳ |
 | **Mar 2027** | [[MPO - Horno y mesa giratoria]] y [[DPS - Entrada y salida]] / [[SSC - Cámara y semáforo]] | MPO, DPS y SSC con el mismo resultado en las dos plantas | ⏳ |
 | **Abr 2027** | **Fábrica completa:** FactoryMain entero contra la planta virtual | Pedidos completos con el mismo resultado en las dos plantas | ⏳ |
