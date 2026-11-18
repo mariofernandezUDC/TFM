@@ -8,7 +8,7 @@ tags: [contexto, claude]
 
 ## Quién y qué
 - **Mario** es ingeniero mecánico (sector naval y fabricación mecánica) y programa mucho en su trabajo. Este es **su** TFM.
-- El TFM parte del gemelo digital en Unity de la Learning Factory 4.0 de Fischertechnik (repositorio de Adrián Romero Lustres, UDC) y lo convierte en una **planta virtual autónoma**. Ver [[Objetivo y alcance]].
+- El TFM parte del gemelo digital en Unity de la Learning Factory 4.0 de Fischertechnik (repositorio de Adrián Romero Lustres, UDC) y hace su **puesta en marcha virtual**: el mismo código Python da el mismo resultado en la planta virtual y en la maqueta real, en todas las estaciones ([[D013 Enfoque del TFM - puesta en marcha virtual]]). Lo del alumno es extra. Ver [[Objetivo y alcance]].
 - Repositorio en el PC de Mario: `C:\Users\Mario\Desktop\TFM-UNITY\Github\TFM` (Unity 6000.3.6f1, URP).
 - Esta bóveda: `02-DOCS/wiki` dentro del repositorio (rama `planta-virtual`). Original tal como llegó: `02-DOCS/raw/boveda-obsidian/`. Ver [[D005 Gestión del repositorio]], punto 9.
 
@@ -23,14 +23,16 @@ tags: [contexto, claude]
 8. **No pisar a Adrián:** seguir [[D005 Gestión del repositorio]] (solo push a `origin`, rama `planta-virtual`, carpetas y escena propias).
 9. Al final de cada sesión: nota en `diario/`, actualizar esta nota y el [[Plan de trabajo]], y crear o enlazar las notas nuevas.
 
-## Estado actual (2026-11-17)
-- **Fase en curso: F7, validación frente a la planta real** (adelantada tras la reunión con el tutor del 2026-11-17: [[Reunión tutor 2026-11-17 - Acta]]). Método y criterios: [[D011 Validación con la planta real]]. Último diario: [[2026-11-17]].
+## Estado actual (2026-11-18)
+- **Enfoque (2026-11-18, [[D013 Enfoque del TFM - puesta en marcha virtual]]):** objetivo principal = puesta en marcha virtual. Mismo código → mismo resultado; si no coincide, se corrige la planta virtual con medidas reales, no el código. Cada estación: modelar → validar con la maqueta → corregir. **Lo del alumno (F5, dashboard, retos), la inyección de fallos (F4) y el empaquetado (F6) son extras:** no se invierte más en ellos hasta cerrar el núcleo ([[Extras - ideas]]).
+- **Calendario ([[Plan de trabajo]]):** nov–dic SLD (V3, V5, calibrar cinta y sensor de color) y sesión de maqueta grabando `dt/#` de toda la fábrica · ene–feb HBW y VGR (encoders, riesgo principal) · mar MPO y DPS/SSC · abr fábrica completa · may–jun memoria y margen. La memoria se escribe al cerrar cada estación.
+- **En curso: cerrar la SLD** (antes «F7, validación frente a la planta real», tras la reunión con el tutor del 2026-11-17: [[Reunión tutor 2026-11-17 - Acta]]). Método y criterios: [[D011 Validación con la planta real]]. Último diario: [[2026-11-17]].
   - Código en `virtual/validacion/` (grabador, conversor a eventos, comparador, ping) y `virtual/tests/test_validacion.py` (13 OK). Guía: `virtual/validacion/README.md`.
   - ✅ Captura real con FactoryMain: 21 piezas (`virtual/validacion/trazas/`). Blancas 5/5, azules 5/5, rojas 7/11. Secuencia OK 21/21.
   - ✅ Prueba del alumno (`soluciones/nivel4.py`) en la maqueta: rojas 0/3 con 1400 y 3/3 con 1460; 9/9 con 1460. Causa: `set_calib_data_SLD()` fija 1460. Propuesta: [[D012 Sensor de color virtual realista]] (decide Mario).
   - ⏳ V3 virtual, V5 comparación, modo «alumno» en `a_eventos.py`, medidas físicas y vídeo 🔧, traza del programa del alumno (no conectó al broker), batería de `virtual/tests` con Unity parado.
   - Fuera del repo (llevan la IP del PC): `TFM-UNITY\planta_real\` (guía de conexión, `mosquitto_1884.conf`, `.ft` del TXT, vídeos).
-- **F5 (anterior), lanzador «Cargar programa» desde Unity** (prioridad del tutor). Encargo: [[Encargo - Lanzador desde Unity]]. Último diario: [[2026-11-11]].
+- **F5 (extra adelantado, parado desde el 2026-11-18), lanzador «Cargar programa» desde Unity.** Encargo: [[Encargo - Lanzador desde Unity]]. Último diario: [[2026-11-11]].
   - P1 ✅ [[D008 Lanzador desde Unity]] (`f14c4e8`). P2 ✅ `LanzadorPrograma.cs` y test automático (`752617f`, `d1ccf58`, `4bd36c4`, `027b87a`). P3 ✅ Parar y código de salida (`27defdc`).
   - P4a ✅ esqueleto del dashboard (`4ced235`) y ajustes tras la revisión de Mario (`651ce47`): soluciones y plantilla ocultas al alumno, SLD entera en el hueco central (vista 55°/90°), paneles negros con alfa 0,85, salida en 4 líneas con «Ver detalle». Diseño en [[D009 Dashboard del alumno]].
   - P4b ✅ panel «Sensores y salidas» y etiquetas `I1`…`C1` sobre la planta (cian = activa); escala mínima 12/14 para que el texto no baje de 12 px a 1366×768.
@@ -49,7 +51,7 @@ tags: [contexto, claude]
 - **Unity:** Unity CLI con `com.unity.pipeline`. Burst desactivado en el editor (Smart App Control). `MQTT_InterfaceClient` desactivado en `PlantaVirtual.unity` (host `CHANGE_ME`). Unity ensucia el árbol de trabajo (Layout Groups, saltos de línea, `Unity.slnx`): ver [[Rutina Git]], «Ruido de Unity». Capturas en `02-DOCS/attachments/<fase>/`.
 - **Repositorio:** `origin` = fork de Mario (`mariofernandezUDC/TFM`), `upstream` = Adrián (`AdrianRomeroUDC/TFM`, sin permiso de push). Rama de trabajo: `planta-virtual`. En `origin` está hasta `27defdc`; **pendientes de push por Mario:** `73fa1b7`, `4ced235`, `651ce47` y el registro de esta sesión. Pendiente: de quién es `adaptacion-vr`.
 - **Harness del asistente:** rsc 4.1.7 (actualizado solo el 2026-11-17). Codex es el segundo asistente desde el 2026-11-06. `main` bloqueada: el asistente trabaja en `planta-virtual` y no hace push. Sin worktrees ([[D005 Gestión del repositorio]]). Configuración en `harness/`.
-- **Decisiones tomadas:** [[D001 Sustituir el hardware, no la lógica]], [[D002 Modo operador y modo programador]], [[D003 Forma de trabajo con Claude]], [[D004 Paquete autónomo para el alumno]], [[D005 Gestión del repositorio]], [[D006 Protocolo vio]] (solo TXT 5; D006.5 latido de 0,5 s), [[D007 Quién mueve la escena]], [[D008 Lanzador desde Unity]] (2026-11-11: proceso aparte, desplegable, Parar = matar el proceso), [[D009 Dashboard del alumno]] (2026-11-11: planta en el centro, UI Toolkit, acentos lima/cian/ámbar, soluciones ocultas), [[D010 Flujo del alumno]], [[D011 Validación con la planta real]] (2026-11-17: dos brokers, `ts` del TXT, criterios), [[D012 Sensor de color virtual realista]] (propuesta).
+- **Decisiones tomadas:** [[D001 Sustituir el hardware, no la lógica]], [[D002 Modo operador y modo programador]], [[D003 Forma de trabajo con Claude]], [[D004 Paquete autónomo para el alumno]], [[D005 Gestión del repositorio]], [[D006 Protocolo vio]] (solo TXT 5; D006.5 latido de 0,5 s), [[D007 Quién mueve la escena]], [[D008 Lanzador desde Unity]] (2026-11-11: proceso aparte, desplegable, Parar = matar el proceso), [[D009 Dashboard del alumno]] (2026-11-11: planta en el centro, UI Toolkit, acentos lima/cian/ámbar, soluciones ocultas), [[D010 Flujo del alumno]], [[D011 Validación con la planta real]] (2026-11-17: dos brokers, `ts` del TXT, criterios), [[D012 Sensor de color virtual realista]] (propuesta; reducida al núcleo el 2026-11-18), [[D013 Enfoque del TFM - puesta en marcha virtual]] (2026-11-18: puesta en marcha virtual; lo del alumno es extra).
 - **Abierto:**
   - [[Preguntas para el tutor]].
   - "Doble fuente de movimiento" (ver [[Riesgos]]).

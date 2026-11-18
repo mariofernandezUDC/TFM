@@ -4,19 +4,25 @@ tags: [proyecto]
 
 # Objetivo y alcance
 
-## Objetivo
-Convertir el gemelo digital existente (ver [[Gemelo en Unity]]), que hoy **necesita la planta física**, en una **planta virtual autónoma** que se pueda descargar. Un alumno podrá ejecutarla en su ordenador y probar, programar y "jugar" con la fábrica igual que con la maqueta real, sin maqueta, sin broker externo, sin InfluxDB y sin gafas de VR.
+Enfoque fijado con el tutor el 2026-11-17: [[D013 Enfoque del TFM - puesta en marcha virtual]].
 
-## Dos formas de uso ([[D002 Modo operador y modo programador]])
-- **Modo operador:** la fábrica funciona sola con su lógica por defecto. El alumno pide piezas, cambia parámetros, provoca fallos y observa.
-- **Modo programador:** el alumno sustituye la lógica de una o varias estaciones por su propio programa.
+## Objetivo
+**Puesta en marcha virtual** ([[Puesta en marcha virtual]]) de la Learning Factory 4.0: convertir el gemelo digital existente ([[Gemelo en Unity]]), que hoy **necesita la planta física**, en una **planta virtual** en la que **el mismo código Python** que controla una estación, y después la fábrica entera, **da el mismo resultado que en la maqueta real**.
+- En **todas** las estaciones: SLD, HBW, VGR, MPO, DPS y SSC.
+- Pensado para **escalar a una planta de fabricación real**.
+
+## Criterio: mismo código → mismo resultado
+- Se mide con los criterios de [[D011 Validación con la planta real]].
+- Donde no coincida, **se corrige la planta virtual con medidas reales**, no el código de control.
+- La validación va **dentro de cada estación**: modelar → validar con la maqueta → corregir. No es una fase final.
 
 ## Principio rector
-**El mismo código funciona en la planta virtual y en la real.** Ver [[D001 Sustituir el hardware, no la lógica]] y [[Puesta en marcha virtual]].
+Se sustituye el hardware, no la lógica: [[D001 Sustituir el hardware, no la lógica]].
 
 ## Qué NO es
-- No es un simulador físico de alta fidelidad: basta con un comportamiento creíble a nivel de E/S (ver [[Imagen de E-S]]).
+- No es un simulador físico de alta fidelidad: basta con un comportamiento a nivel de E/S que dé el mismo resultado que la maqueta ([[Imagen de E-S]]).
 - No es otro reproductor de grabaciones: eso ya existe ([[Modo simulación actual]]).
 
-## Alcance mínimo realista
-Fases F0–F4 del [[Plan de trabajo]] completas. F5–F7 en versión básica o como trabajo futuro, según lo que decida el tutor ([[Preguntas para el tutor]]).
+## Alcance
+- **Núcleo:** las seis estaciones validadas una a una y FactoryMain entero con el mismo resultado en las dos plantas. Calendario: [[Plan de trabajo]].
+- **Extras, solo si sobra tiempo:** lo del alumno (modo programador, dashboard, retos; [[D002 Modo operador y modo programador]]), inyección de fallos y empaquetado ([[D004 Paquete autónomo para el alumno]]). F5, ya hecho en parte, queda como extra adelantado. Ideas: [[Extras - ideas]].

@@ -4,17 +4,18 @@ tags: [mapa]
 
 # 🧠 Cerebro del TFM
 
-> **Planta virtual de la Learning Factory 4.0** — un gemelo digital descargable con el que un alumno puede trabajar en su ordenador como si tuviera la planta real delante.
+> **Puesta en marcha virtual de la Learning Factory 4.0** — una planta virtual en la que el mismo código Python da el mismo resultado que en la maqueta real, estación a estación y después la fábrica entera ([[D013 Enfoque del TFM - puesta en marcha virtual]]).
 
 Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es una idea, y los enlaces `[[...]]` las conectan entre sí. Para verla en Obsidian, abre la carpeta `02-DOCS/wiki` como bóveda y usa la **vista de grafo** (Ctrl+G) para ver cómo se relaciona todo.
 
 ## Por dónde empezar
 - 🎯 [[Objetivo y alcance]]: qué se quiere conseguir.
 - 🏗️ [[Arquitectura de la planta virtual]]: cómo se va a construir.
-- 🗺️ [[Plan de trabajo]]: fases y estado.
+- 🗺️ [[Plan de trabajo]]: calendario por estaciones hasta junio y estado.
 - 🧭 [[Guía - Índice]]: los pasos concretos para ir desarrollando.
 - 📓 Diario: la última sesión está en [[2026-11-17]].
-- ✅ Validación con la planta real (F7, en curso): [[D011 Validación con la planta real]].
+- ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. En curso: cerrar la SLD.
+- 💡 Extras para cuando la planta virtual sea fiable (alumno, inyección de fallos, empaquetado): [[Extras - ideas]].
 
 ## Mapa de la bóveda
 | Carpeta | Qué contiene |

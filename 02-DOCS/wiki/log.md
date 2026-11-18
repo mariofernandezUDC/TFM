@@ -1,8 +1,14 @@
 # Log
 
+## [2026-11-18] decision | Enfoque del TFM: puesta en marcha virtual (D013)
+- Sesión de planificación, sin código. Origen: reunión con el tutor del 2026-11-17.
+- Nuevas: [D013 Enfoque del TFM - puesta en marcha virtual](decisiones/D013%20Enfoque%20del%20TFM%20-%20puesta%20en%20marcha%20virtual.md) (aceptada), [Extras - ideas](proyecto/Extras%20-%20ideas.md).
+- D012 reducida al núcleo y renombrada a [D012 Sensor de color virtual realista](decisiones/D012%20Sensor%20de%20color%20virtual%20realista.md) (sigue en propuesta); el umbral de los ejercicios pasa a extras.
+- Actualizadas: Plan de trabajo (calendario por estaciones hasta junio; F4–F6 y alumno a extras), Objetivo y alcance, 00 Contexto para Claude, index, Preguntas para el tutor, D011 (pendiente de D012).
+
 ## [2026-11-17] decision | Sesión 7: validación con la planta real (F7), D011 y D012
 - Código fuera de la wiki: `virtual/validacion/` y `virtual/tests/test_validacion.py` (parches V1–V5 y arreglos `19abf85`, `6e46ca0`, `f3d7f9a`), trazas reales en `virtual/validacion/trazas/` (`28ff966`).
-- Nuevas: [D011 Validación con la planta real](decisiones/D011%20Validaci%C3%B3n%20con%20la%20planta%20real.md), [D012 Sensor de color virtual realista](decisiones/D012%20Umbral%20de%20color%20y%20sensor%20de%20color%20virtual%20realista.md) (propuesta), [Acta de la reunión con el tutor](proyecto/Reuni%C3%B3n%20tutor%202026-11-17%20-%20Acta.md), diario [2026-11-17](diario/2026-11-17.md).
+- Nuevas: [D011 Validación con la planta real](decisiones/D011%20Validaci%C3%B3n%20con%20la%20planta%20real.md), [D012 Sensor de color virtual realista](decisiones/D012%20Sensor%20de%20color%20virtual%20realista.md) (propuesta), [Acta de la reunión con el tutor](proyecto/Reuni%C3%B3n%20tutor%202026-11-17%20-%20Acta.md), diario [2026-11-17](diario/2026-11-17.md).
 - Actualizadas: Plan de trabajo (F7 adelantada), Reunión tutor - Guion (enlace al acta), 00 Contexto para Claude, index.
 - Anexos en `02-DOCS/attachments/validacion/` (ping y resultados reales). Vídeos fuera del repo: `TFM-UNITY\planta_real\videos\`.
 
