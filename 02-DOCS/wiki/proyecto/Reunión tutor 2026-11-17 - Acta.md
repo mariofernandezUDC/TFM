@@ -16,5 +16,5 @@ Guion que se usó: [[Reunión tutor - Guion y comandos]].
 
 ## Qué se hizo el mismo día (con la maqueta)
 - Captura real con FactoryMain: 21 piezas con trazas `dt/sld/*`.
-- El mismo programa del alumno (`soluciones/nivel4.py`) en la maqueta: blancas 3/3 y azules 3/3. Las rojas fallaron 0/3 con el umbral 1400 de los ejercicios y salieron 3/3 con el 1460 de la fábrica. Propuesta: [[D012 Umbral de color y sensor de color virtual realista]].
+- El mismo programa del alumno (`soluciones/nivel4.py`) en la maqueta: blancas 3/3 y azules 3/3. Las rojas fallaron 0/3 con el umbral 1400 de los ejercicios y salieron 3/3 con el 1460 de la fábrica. Propuesta: [[D012 Sensor de color virtual realista]].
 - Detalle: [[2026-11-17]].

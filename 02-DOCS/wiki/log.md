@@ -2,7 +2,7 @@
 
 ## [2026-11-17] decision | Sesión 7: validación con la planta real (F7), D011 y D012
 - Código fuera de la wiki: `virtual/validacion/` y `virtual/tests/test_validacion.py` (parches V1–V5 y arreglos `19abf85`, `6e46ca0`, `f3d7f9a`), trazas reales en `virtual/validacion/trazas/` (`28ff966`).
-- Nuevas: [D011 Validación con la planta real](decisiones/D011%20Validaci%C3%B3n%20con%20la%20planta%20real.md), [D012 Umbral de color y sensor de color virtual realista](decisiones/D012%20Umbral%20de%20color%20y%20sensor%20de%20color%20virtual%20realista.md) (propuesta), [Acta de la reunión con el tutor](proyecto/Reuni%C3%B3n%20tutor%202026-11-17%20-%20Acta.md), diario [2026-11-17](diario/2026-11-17.md).
+- Nuevas: [D011 Validación con la planta real](decisiones/D011%20Validaci%C3%B3n%20con%20la%20planta%20real.md), [D012 Sensor de color virtual realista](decisiones/D012%20Umbral%20de%20color%20y%20sensor%20de%20color%20virtual%20realista.md) (propuesta), [Acta de la reunión con el tutor](proyecto/Reuni%C3%B3n%20tutor%202026-11-17%20-%20Acta.md), diario [2026-11-17](diario/2026-11-17.md).
 - Actualizadas: Plan de trabajo (F7 adelantada), Reunión tutor - Guion (enlace al acta), 00 Contexto para Claude, index.
 - Anexos en `02-DOCS/attachments/validacion/` (ping y resultados reales). Vídeos fuera del repo: `TFM-UNITY\planta_real\videos\`.
 

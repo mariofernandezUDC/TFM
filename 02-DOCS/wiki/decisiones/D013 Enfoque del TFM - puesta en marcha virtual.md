@@ -32,7 +32,7 @@ En la reunión del 2026-11-17 ([[Reunión tutor 2026-11-17 - Acta]]), Javier (tu
 ## Por qué
 - Es lo que pide el tutor: si el mismo código funciona en las dos plantas, el trabajo está «medio hecho».
 - Encaja con [[D001 Sustituir el hardware, no la lógica]]: la lógica original no cambia, solo el hardware.
-- La prueba del 2026-11-17 ya lo demuestra a pequeña escala: el umbral de color hacía que un programa correcto en la virtual fallara en la real ([[D012 Umbral de color y sensor de color virtual realista]]).
+- La prueba del 2026-11-17 ya lo demuestra a pequeña escala: el umbral de color hacía que un programa correcto en la virtual fallara en la real ([[D012 Sensor de color virtual realista]]).
 - Validar al final deja los errores del modelo para cuando ya no hay tiempo de corregirlos.
 
 ## Consecuencias
@@ -40,4 +40,4 @@ En la reunión del 2026-11-17 ([[Reunión tutor 2026-11-17 - Acta]]), Javier (tu
 - Las sesiones de maqueta pasan a ser el recurso crítico: se reservan con antelación.
 - F4 (inyección de fallos), F5 ampliado y F6 (empaquetado) solo si sobra tiempo.
 
-Relacionado: [[D001 Sustituir el hardware, no la lógica]], [[D011 Validación con la planta real]], [[D012 Umbral de color y sensor de color virtual realista]], [[Reunión tutor 2026-11-17 - Acta]], [[Objetivo y alcance]].
+Relacionado: [[D001 Sustituir el hardware, no la lógica]], [[D011 Validación con la planta real]], [[D012 Sensor de color virtual realista]], [[Reunión tutor 2026-11-17 - Acta]], [[Objetivo y alcance]].

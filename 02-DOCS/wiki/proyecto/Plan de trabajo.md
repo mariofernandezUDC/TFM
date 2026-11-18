@@ -31,7 +31,7 @@ Detalle paso a paso: [[Guía - Índice]]. Riesgos: [[Riesgos]].
 - **F7 · 🚧 en curso**, adelantada el 2026-11-17 por petición del tutor ([[Reunión tutor 2026-11-17 - Acta]]).
   - ✅ Captura real con FactoryMain: 21 piezas con trazas `dt/sld/*` (blancas 5/5, azules 5/5, rojas 7/11 en su rampa).
   - ✅ Prueba del alumno en la maqueta: `soluciones/nivel4.py` **9/9 con umbral 1460** (con 1400, rojas 0/3).
-  - ✅ Causa de las rojas encontrada: umbral 1460 en `set_calib_data_SLD()` frente a 1400 en los ejercicios ([[D012 Umbral de color y sensor de color virtual realista]], propuesta).
+  - ✅ Causa de las rojas encontrada: umbral 1460 en `set_calib_data_SLD()` frente a 1400 en los ejercicios ([[D012 Sensor de color virtual realista]], propuesta).
   - ⏳ Sin maqueta: V3 (misma prueba en la virtual), V5 (comparación), modo «alumno» en `a_eventos.py` (sin evento de cilindro), decidir D012, calibración con medidas físicas.
   - ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, traza del programa del alumno (no se conectó al broker: averiguar por qué).
   - ⏳ Repetir la batería de `virtual/tests` con Unity parado (9 fallos con Unity en Play en el 1883).
