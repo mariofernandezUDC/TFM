@@ -4,7 +4,7 @@ tags: [planta, estación, F0]
 
 # SLD — Cinta clasificadora (TXT 5)
 
-> Estación elegida para la prueba de concepto: [[F0 - Prueba de concepto SLD]]. Es autocontenida, tiene un flujo claro y usa casi todos los tipos de componente.
+> Estación elegida para la prueba de concepto: [[F0 - Prueba de concepto SLD]]. Para cerrarla: [[Sesión de maqueta - Cerrar la SLD]] → [[Informe SLD - después de calibrar]]. Es autocontenida, tiene un flujo claro y usa casi todos los tipos de componente.
 
 ## Qué hace
 Recibe la pieza que sale de la cinta del [[MPO - Horno y mesa giratoria]], **lee su color** mientras avanza, la lleva hasta los cilindros y la **expulsa a la rampa de su color**. Después el [[VGR - Robot de vacío]] la recoge de la rampa.

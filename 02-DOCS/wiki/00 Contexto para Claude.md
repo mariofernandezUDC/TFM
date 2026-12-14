@@ -32,6 +32,7 @@ tags: [contexto, claude]
   - ✅ Prueba del alumno (`soluciones/nivel4.py`) en la maqueta: rojas 0/3 con 1400 y 3/3 con 1460; 9/9 con 1460. Causa: `set_calib_data_SLD()` fija 1460. Propuesta: [[D012 Sensor de color virtual realista]] (decide Mario).
   - ✅ (2026-12-14) V3.0 batería `virtual/tests` con Unity fuera de Play: 33/33 OK. V3.1 la virtual carga la calibración de fábrica como FactoryMain, umbral **1460** (`fc414a9`, 35/35 OK).
   - ⏳ V3.2 prueba con 1 pieza, V3.3 grabar 5+5+5, V5 comparación (antes corregir `clasificacion()` de `comparar_trazas.py`: compara con el color esperado y no con la decisión de la planta, como pide D011), modo «alumno» en `a_eventos.py`, medidas físicas y vídeo 🔧, traza del programa del alumno (no conectó al broker).
+  - Preparado (2026-12-14): [[Sesión de maqueta - Cerrar la SLD]] (lista de medidas, tensiones, trazas y vídeo), [[Informe SLD - después de calibrar]] (esbozo para después de V6) y [[Siguiente estación - propuesta]] (MPO antes que HBW; decide Mario).
   - Fuera del repo (llevan la IP del PC): `TFM-UNITY\planta_real\` (guía de conexión, `mosquitto_1884.conf`, `.ft` del TXT, vídeos).
 - **F5 (extra adelantado, parado desde el 2026-11-18), lanzador «Cargar programa» desde Unity.** Encargo: [[Encargo - Lanzador desde Unity]]. Último diario: [[2026-11-11]].
   - P1 ✅ [[D008 Lanzador desde Unity]] (`f14c4e8`). P2 ✅ `LanzadorPrograma.cs` y test automático (`752617f`, `d1ccf58`, `4bd36c4`, `027b87a`). P3 ✅ Parar y código de salida (`27defdc`).

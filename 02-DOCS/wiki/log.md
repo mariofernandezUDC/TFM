@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-14] guía | Cerrar la SLD y siguiente estación (planificación)
+- Nuevas en `proyecto/`: [Sesión de maqueta - Cerrar la SLD](proyecto/Sesi%C3%B3n%20de%20maqueta%20-%20Cerrar%20la%20SLD.md) (`9867ed8`), [Informe SLD - después de calibrar](proyecto/Informe%20SLD%20-%20despu%C3%A9s%20de%20calibrar.md) (`042630b`, esbozo), [Siguiente estación - propuesta](proyecto/Siguiente%20estaci%C3%B3n%20-%20propuesta.md) (`c745f2e`, propuesta).
+- Actualizadas: index, Plan de trabajo, 00 Contexto para Claude, SLD - Clasificadora y MPO - Horno y mesa giratoria (enlaces).
+
 ## [2026-12-14] guía | Sesión 8: retomar el TFM, CLAUDE.md, V3.0 y V3.1
 - Código fuera de la wiki: `CLAUDE.md` (`00594c2`); `virtual/run_virtual.py` carga la calibración de fábrica, umbral 1460, y tests (`fc414a9`).
 - Nuevo: diario [2026-12-14](diario/2026-12-14.md).

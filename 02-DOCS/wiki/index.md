@@ -15,12 +15,14 @@ Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es un
 - 🧭 [[Guía - Índice]]: los pasos concretos para ir desarrollando.
 - 📓 Diario: la última sesión está en [[2026-12-14]].
 - ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. En curso: cerrar la SLD.
+  - 🧪 Para la próxima sesión con la maqueta: [[Sesión de maqueta - Cerrar la SLD]]. Informe que se rellena después: [[Informe SLD - después de calibrar]].
+  - ➡️ Qué estación va después: [[Siguiente estación - propuesta]] (propuesta, decide Mario).
 - 💡 Extras para cuando la planta virtual sea fiable (alumno, inyección de fallos, empaquetado): [[Extras - ideas]].
 
 ## Mapa de la bóveda
 | Carpeta | Qué contiene |
 |---|---|
-| `proyecto/` | Objetivo, arquitectura, plan, riesgos, preguntas para el tutor |
+| `proyecto/` | Objetivo, arquitectura, plan, riesgos, preguntas para el tutor, sesiones de maqueta e informes de validación |
 | `planta/` | Una nota por estación: qué hace, su lógica y tus preguntas 🔧. Las E/S viven solo en [[Inventario de E-S]]. Hub: [[Learning Factory 4.0]] |
 | `software/` | Lo que ya hay hecho (Python y Unity). Hub: [[Mapa del código]] |
 | `conceptos/` | Ideas técnicas reutilizables ([[Motor con encoder]], [[Imagen de E-S]], [[Marioneta vs planta]]…) |

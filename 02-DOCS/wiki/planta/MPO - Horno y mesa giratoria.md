@@ -19,6 +19,8 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 
 ![[Inventario de E-S#MPO – Mesa giratoria, fresa y cinta (TXT 4)]]
 
+> Propuesta de hacerla la siguiente estación tras la SLD: [[Siguiente estación - propuesta]].
+
 ## Código
 - Python: `MPO.py`. Unity: `ControladorHornoMPO_mqtt.cs`, `ControladorBrazoMPO_mqtt.cs`, `ControladorTurntableMPO_mqtt.cs`, `ControladorCintaMPO_mqtt.cs` + proxies. Topics `dt/mpo/*`.
 

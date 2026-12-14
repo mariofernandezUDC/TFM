@@ -41,6 +41,7 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 - ✅ (2026-12-14) `virtual/tests` con Unity fuera de Play: 33/33 OK. Umbral 1460 en la virtual (D012, parte del umbral).
 - ⏳ Sin maqueta: V3 (grabar 5+5+5), V5 (comparar), modo «alumno» en `a_eventos.py`, calibración con medidas físicas. Plan paso a paso: [TFM · Plan para cerrar la SLD](https://claude.ai/artifact/51sFQeNddjTkMjq1rTT84n).
 - ⚠️ El calendario ponía la sesión de maqueta en nov–dic: hay que reservarla ya.
-- ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, `dt/#` de toda la fábrica con pedidos completos.
+- ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, `dt/#` de toda la fábrica con pedidos completos. Lista: [[Sesión de maqueta - Cerrar la SLD]]. Informe al terminar: [[Informe SLD - después de calibrar]].
+- 📝 Orden de las estaciones: propuesta de hacer el MPO antes que HBW y VGR, con el motor con encoder en paralelo en la mesa: [[Siguiente estación - propuesta]] (decide Mario; el calendario de arriba no cambia hasta que decida).
 - **F5 (extra adelantado):** F5.1 y F5.2 ✅; F5.4 P1–P3 y P4a ✅. Queda parado.
 - Detalle: [[D011 Validación con la planta real]], [[2026-11-17]], [[Guía - Índice]].
