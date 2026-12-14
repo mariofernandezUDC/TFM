@@ -36,9 +36,11 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 - F1 (librería virtual completa) y F3 (flujo completo) se hacen a medida que llegan las estaciones y en abril.
 - F4, F5 y F6 pasan a extras.
 
-## Estado real (2026-11-18)
+## Estado real (2026-12-14)
 - **SLD:** `SLD.py` original clasifica las tres piezas en la virtual. Captura real del 2026-11-17 con FactoryMain: 21 piezas con trazas `dt/sld/*` (blancas 5/5, azules 5/5, rojas 7/11). `soluciones/nivel4.py` en la maqueta: 9/9 con umbral 1460 (con 1400, rojas 0/3).
-- ⏳ Sin maqueta: V3, V5, modo «alumno» en `a_eventos.py`, decidir D012, calibración con medidas físicas, repetir `virtual/tests` con Unity parado (9 fallos con Unity en Play en el 1883).
+- ✅ (2026-12-14) `virtual/tests` con Unity fuera de Play: 33/33 OK. Umbral 1460 en la virtual (D012, parte del umbral).
+- ⏳ Sin maqueta: V3 (grabar 5+5+5), V5 (comparar), modo «alumno» en `a_eventos.py`, calibración con medidas físicas. Plan paso a paso: [TFM · Plan para cerrar la SLD](https://claude.ai/artifact/51sFQeNddjTkMjq1rTT84n).
+- ⚠️ El calendario ponía la sesión de maqueta en nov–dic: hay que reservarla ya.
 - ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, `dt/#` de toda la fábrica con pedidos completos.
 - **F5 (extra adelantado):** F5.1 y F5.2 ✅; F5.4 P1–P3 y P4a ✅. Queda parado.
 - Detalle: [[D011 Validación con la planta real]], [[2026-11-17]], [[Guía - Índice]].

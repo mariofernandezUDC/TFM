@@ -4,7 +4,7 @@ tags: [decisión, validación, SLD]
 
 # D012 · Sensor de color virtual realista
 
-- **Fecha:** 2026-11-17 (reducida al núcleo el 2026-11-18, por [[D013 Enfoque del TFM - puesta en marcha virtual]]) · **Estado:** 📝 **Propuesta** (decide Mario; no se aplica todavía)
+- **Fecha:** 2026-11-17 (reducida al núcleo el 2026-11-18, por [[D013 Enfoque del TFM - puesta en marcha virtual]]) · **Estado:** 🟡 **Umbral aplicado** (2026-12-14); sensor realista (opción B) en propuesta
 
 ## Contexto
 En la maqueta real ([[D011 Validación con la planta real]], [[2026-11-17]]):
@@ -28,7 +28,8 @@ En la virtual, el sensor de color da un valor fijo por color: `tensionRoja = 127
 - Es el criterio de [[D013 Enfoque del TFM - puesta en marcha virtual]]: mismo código → mismo resultado.
 
 ## Antes de aplicarla
-- [ ] Mario decide (B o A).
+- [x] Umbral: la virtual usa el 1460 de FactoryMain (2026-12-14, `fc414a9`): `run_virtual.py` carga la calibración de fábrica después de arrancar `thread_SLD`, como `FactoryMain.py:102`. Decidido por Mario.
+- [ ] Sensor realista: Mario decide (B o A) cuando haya tensiones reales medidas (después de V5).
 - [ ] Medir las tensiones reales por color: lanzar FactoryMain desde ROBO Pro Coding y apuntar los `Color: …` en `virtual/validacion/plantillas/real_consola.csv`.
 - [ ] Decidir el modelo de ruido (rango y reparto) a partir de esas medidas.
 

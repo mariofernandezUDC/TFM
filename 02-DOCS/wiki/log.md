@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-14] guía | Sesión 8: retomar el TFM, CLAUDE.md, V3.0 y V3.1
+- Código fuera de la wiki: `CLAUDE.md` (`00594c2`); `virtual/run_virtual.py` carga la calibración de fábrica, umbral 1460, y tests (`fc414a9`).
+- Nuevo: diario [2026-12-14](diario/2026-12-14.md).
+- Actualizadas: 00 Contexto para Claude, index, Plan de trabajo, D011 (pendientes V3 y clasificación), D012 (umbral aplicado).
+
 ## [2026-11-18] decision | Enfoque del TFM: puesta en marcha virtual (D013)
 - Sesión de planificación, sin código. Origen: reunión con el tutor del 2026-11-17.
 - Nuevas: [D013 Enfoque del TFM - puesta en marcha virtual](decisiones/D013%20Enfoque%20del%20TFM%20-%20puesta%20en%20marcha%20virtual.md) (aceptada), [Extras - ideas](proyecto/Extras%20-%20ideas.md).

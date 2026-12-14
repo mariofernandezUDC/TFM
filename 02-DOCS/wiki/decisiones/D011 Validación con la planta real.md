@@ -60,7 +60,8 @@ I1 → cinta ON (512) → I3 → cinta OFF → **cinta ON (350, contando C1)** �
 
 ## Pendientes
 - [ ] Método para escalar a todas las estaciones (registrador de E/S en el TXT, calibración automática por componentes, banco de pruebas con las trazas reales): [[D014 Método de calibración y validación por componentes]] (propuesta).
-- [ ] V3: misma prueba en la virtual (5 + 5 + 5, `run_virtual.py`, broker 1883). Antes, repetir la batería de `virtual/tests` con Unity parado (hoy 9 fallos por tener Unity en Play en el 1883 a la vez).
+- [ ] V3: misma prueba en la virtual (5 + 5 + 5, `run_virtual.py`, broker 1883). Hecho el 2026-12-14: batería con Unity fuera de Play 33/33 OK y umbral 1460 en la virtual (`fc414a9`). Falta grabar.
+- [ ] `comparar_trazas.clasificacion()`: comparar la rampa con la decisión de la planta (punto 4), no con el color esperado.
 - [ ] V5: `comparar_trazas.py` real vs virtual → `proyecto/Validación planta real.md`.
 - [ ] Medidas físicas y vídeo (`virtual/validacion/plantillas/medidas_fisicas.csv`, `video_real.csv`).
 - [ ] Sensor de color virtual con valores reales para las rojas: [[D012 Sensor de color virtual realista]] (propuesta, decide Mario). El umbral de los ejercicios pasa a [[Extras - ideas]].

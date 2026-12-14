@@ -13,7 +13,7 @@ Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es un
 - 🏗️ [[Arquitectura de la planta virtual]]: cómo se va a construir.
 - 🗺️ [[Plan de trabajo]]: calendario por estaciones hasta junio y estado.
 - 🧭 [[Guía - Índice]]: los pasos concretos para ir desarrollando.
-- 📓 Diario: la última sesión está en [[2026-11-17]].
+- 📓 Diario: la última sesión está en [[2026-12-14]].
 - ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. En curso: cerrar la SLD.
 - 💡 Extras para cuando la planta virtual sea fiable (alumno, inyección de fallos, empaquetado): [[Extras - ideas]].
 
