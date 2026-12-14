@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-14] validación | V3 y V5 «antes» de la SLD
+- Código: trazas virtuales 5+5+5 (`315df24`), `comparar_trazas.py` con el criterio de D011 (`c9beb15`).
+- Nuevo: [Validación SLD - antes](proyecto/Validaci%C3%B3n%20SLD%20-%20antes.md), gráfica `attachments/validacion/2026-12-14_V5_tiempos_antes.png`, captura `2026-12-14_V3_roja_en_rampa.jpg`.
+- Actualizadas: D011 (V3 y V5 hechos, V6 pendiente), 00 Contexto, Plan de trabajo, diario 2026-12-14.
+
 ## [2026-12-14] guía | Cerrar la SLD y siguiente estación (planificación)
 - Nuevas en `proyecto/`: [Sesión de maqueta - Cerrar la SLD](proyecto/Sesi%C3%B3n%20de%20maqueta%20-%20Cerrar%20la%20SLD.md) (`9867ed8`), [Informe SLD - después de calibrar](proyecto/Informe%20SLD%20-%20despu%C3%A9s%20de%20calibrar.md) (`042630b`, esbozo), [Siguiente estación - propuesta](proyecto/Siguiente%20estaci%C3%B3n%20-%20propuesta.md) (`c745f2e`, propuesta).
 - Actualizadas: index, Plan de trabajo, 00 Contexto para Claude, SLD - Clasificadora y MPO - Horno y mesa giratoria (enlaces).

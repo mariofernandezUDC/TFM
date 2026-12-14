@@ -60,9 +60,10 @@ I1 → cinta ON (512) → I3 → cinta OFF → **cinta ON (350, contando C1)** �
 
 ## Pendientes
 - [ ] Método para escalar a todas las estaciones (registrador de E/S en el TXT, calibración automática por componentes, banco de pruebas con las trazas reales): [[D014 Método de calibración y validación por componentes]] (propuesta).
-- [ ] V3: misma prueba en la virtual (5 + 5 + 5, `run_virtual.py`, broker 1883). Hecho el 2026-12-14: batería con Unity fuera de Play 33/33 OK y umbral 1460 en la virtual (`fc414a9`). Falta grabar.
-- [ ] `comparar_trazas.clasificacion()`: comparar la rampa con la decisión de la planta (punto 4), no con el color esperado.
-- [ ] V5: `comparar_trazas.py` real vs virtual → `proyecto/Validación planta real.md`.
+- [x] V3: misma prueba en la virtual (5 + 5 + 5, `run_virtual.py`, broker 1883). 2026-12-14: batería 33/33 OK, umbral 1460 (`fc414a9`), **15/15 con secuencia OK y en su rampa** (`315df24`). La rampa se vacía tras cada pieza, como cuando el VGR la recoge.
+- [x] `comparar_trazas.clasificacion()`: rampa = decisión de la planta (punto 4); acierto por color aparte; tiempos agrupados por el color decidido (`c9beb15`).
+- [x] V5 «antes»: [[Validación SLD - antes]] (2026-12-14). Transporte y secuencia iguales; tiempos NO CUMPLE (la virtual va ≈ 2 veces más rápida); rojas sin juzgar hasta tener tensiones.
+- [ ] V6: calibrar y repetir V3 y V5 «después» ([[Informe SLD - después de calibrar]]).
 - [ ] Medidas físicas y vídeo (`virtual/validacion/plantillas/medidas_fisicas.csv`, `video_real.csv`).
 - [ ] Sensor de color virtual con valores reales para las rojas: [[D012 Sensor de color virtual realista]] (propuesta, decide Mario). El umbral de los ejercicios pasa a [[Extras - ideas]].
 - [ ] Por qué el proyecto del alumno no se conectó al broker (falta la línea de consola `MQTT con el PC: ...`). Sin eso, V7 no tiene traza.

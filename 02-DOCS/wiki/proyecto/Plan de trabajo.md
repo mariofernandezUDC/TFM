@@ -39,7 +39,8 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 ## Estado real (2026-12-14)
 - **SLD:** `SLD.py` original clasifica las tres piezas en la virtual. Captura real del 2026-11-17 con FactoryMain: 21 piezas con trazas `dt/sld/*` (blancas 5/5, azules 5/5, rojas 7/11). `soluciones/nivel4.py` en la maqueta: 9/9 con umbral 1460 (con 1400, rojas 0/3).
 - ✅ (2026-12-14) `virtual/tests` con Unity fuera de Play: 33/33 OK. Umbral 1460 en la virtual (D012, parte del umbral).
-- ⏳ Sin maqueta: V3 (grabar 5+5+5), V5 (comparar), modo «alumno» en `a_eventos.py`, calibración con medidas físicas. Plan paso a paso: [TFM · Plan para cerrar la SLD](https://claude.ai/artifact/51sFQeNddjTkMjq1rTT84n).
+- ✅ (2026-12-14) V3 (15/15 en la virtual) y V5 «antes» ([[Validación SLD - antes]]): tiempos NO CUMPLE, la virtual va ≈ 2 veces más rápida.
+- ⏳ Sin maqueta: V6 (calibrar desde las trazas, D014), modo «alumno» en `a_eventos.py`. Plan paso a paso: [TFM · Plan para cerrar la SLD](https://claude.ai/artifact/51sFQeNddjTkMjq1rTT84n).
 - ⚠️ El calendario ponía la sesión de maqueta en nov–dic: hay que reservarla ya.
 - ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, `dt/#` de toda la fábrica con pedidos completos. Lista: [[Sesión de maqueta - Cerrar la SLD]]. Informe al terminar: [[Informe SLD - después de calibrar]].
 - 📝 Orden de las estaciones: propuesta de hacer el MPO antes que HBW y VGR, con el motor con encoder en paralelo en la mesa: [[Siguiente estación - propuesta]] (decide Mario; el calendario de arriba no cambia hasta que decida).
