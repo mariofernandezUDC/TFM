@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: ParametrosSLD
   m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.ParametrosSLD
   vMax:
-    valor: 100
+    valor: 46.6
     unidad: mm/s
     provisional: 1
-    origen: "Suposici\xF3n. v = (speed/512)\xB7vMax. A 350 da 68 mm/s: un cambio
-      de C1 cada 88 ms. L\xEDmite \u2248 290 mm/s para que cada estado de C1 dure
-      \u2265 30 ms (3 im\xE1genes in)."
+    origen: "Identificado de las trazas (V6, 2026-12-14, D014.2): de arranque de
+      la cinta a I3, real 4,47 s (n=21) y virtual 2,08 s con 100 mm/s: 100 / 2,146
+      = 46,6 mm/s. La fase 2 (350) da la misma raz\xF3n (2,17-2,26). Supone la distancia
+      I1-I3 de la escena (225 mm): falta medirla con regla."
   longitudCinta:
     valor: 420.8
     unidad: mm
