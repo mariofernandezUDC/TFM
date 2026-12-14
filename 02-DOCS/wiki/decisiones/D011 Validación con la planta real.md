@@ -63,7 +63,8 @@ I1 → cinta ON (512) → I3 → cinta OFF → **cinta ON (350, contando C1)** �
 - [x] V3: misma prueba en la virtual (5 + 5 + 5, `run_virtual.py`, broker 1883). 2026-12-14: batería 33/33 OK, umbral 1460 (`fc414a9`), **15/15 con secuencia OK y en su rampa** (`315df24`). La rampa se vacía tras cada pieza, como cuando el VGR la recoge.
 - [x] `comparar_trazas.clasificacion()`: rampa = decisión de la planta (punto 4); acierto por color aparte; tiempos agrupados por el color decidido (`c9beb15`).
 - [x] V5 «antes»: [[Validación SLD - antes]] (2026-12-14). Transporte y secuencia iguales; tiempos NO CUMPLE (la virtual va ≈ 2 veces más rápida); rojas sin juzgar hasta tener tensiones.
-- [ ] V6: calibrar y repetir V3 y V5 «después» ([[Informe SLD - después de calibrar]]).
+- [x] V6, cinta (2026-12-14): `vMax` 46,6 mm/s identificada de las trazas; [[Validación SLD - después]]: tiempos cumplen en los 12 tramos.
+- [ ] V6, resto: tensiones de color (D012 B), I1→I3 con regla, vídeo de control; cerrar con [[Informe SLD - después de calibrar]].
 - [ ] Medidas físicas y vídeo (`virtual/validacion/plantillas/medidas_fisicas.csv`, `video_real.csv`).
 - [ ] Sensor de color virtual con valores reales para las rojas: [[D012 Sensor de color virtual realista]] (propuesta, decide Mario). El umbral de los ejercicios pasa a [[Extras - ideas]].
 - [ ] Por qué el proyecto del alumno no se conectó al broker (falta la línea de consola `MQTT con el PC: ...`). Sin eso, V7 no tiene traza.

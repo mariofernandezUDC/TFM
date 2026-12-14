@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-14] validación | V6: cinta calibrada desde las trazas
+- `vMax` 100 → 46,6 mm/s en `ParametrosSLD.asset` (`80c1d43`). Trazas virtuales «después» 5+5+5.
+- Nuevo: [Validación SLD - después](proyecto/Validaci%C3%B3n%20SLD%20-%20despu%C3%A9s.md) (12/12 tramos de tiempo cumplen), gráfica `attachments/validacion/2026-12-14_V6_tiempos_despues.png`.
+- Actualizadas: D011, 00 Contexto, Plan de trabajo, diario 2026-12-14.
+
 ## [2026-12-14] validación | V3 y V5 «antes» de la SLD
 - Código: trazas virtuales 5+5+5 (`315df24`), `comparar_trazas.py` con el criterio de D011 (`c9beb15`).
 - Nuevo: [Validación SLD - antes](proyecto/Validaci%C3%B3n%20SLD%20-%20antes.md), gráfica `attachments/validacion/2026-12-14_V5_tiempos_antes.png`, captura `2026-12-14_V3_roja_en_rampa.jpg`.
