@@ -115,6 +115,9 @@ class TestHito1(unittest.TestCase):
     self.buscar(lambda img: m1(img).get("speed") == 512 and m1(img).get("running") is True, inicio_a)
     self.maqueta.poner("I1", False)        # la pieza ya ha pasado la barrera de entrada
     self.ver("a) I1 oscuro:", inicio_a)
+    # Mismo umbral rojo/azul que FactoryMain en el TXT (D011.5, D012): SLD.py lo imprime al arrancar la cinta.
+    self.assertTrue(esperar(lambda: self.lineas("Thresh_red_blue: 1460"), 2.0),
+                    "la SLD virtual no usa el umbral 1460 de FactoryMain")
 
     # b) I2 en blanco ANTES de I3 (el color se lee entre I1 e I3). Después I3 oscuro:
     #    M1 speed 0 con running true (setConvBeltSpeedSLD(0) hace set_speed(0) + start()),

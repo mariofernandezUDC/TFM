@@ -26,6 +26,7 @@ import os
 import runpy
 import sys
 import threading
+import time
 import traceback
 from pathlib import Path
 
@@ -101,15 +102,38 @@ def preparar(args):
 
 # --- Sin --programa: SLD.py original ---
 
+def aplicar_calibracion_de_fabrica(sld, timeout=5.0):
+  """Hace lo mismo que FactoryMain.py:102 en el TXT: cargar la calibración después de arrancar thread_SLD.
+
+  En el TXT, loadFileFactoryCalib() acaba en set_calib_data_SLD() (File.py:69), que fija
+  el umbral rojo/azul en 1460 (SLD.py:155-170). Sin esta llamada la virtual se queda con
+  el 1400 que pone thread_SLD al empezar (SLD.py:52-55) y no ejecuta el mismo código que
+  la maqueta (D011.5, D012).
+
+  Se espera a que thread_SLD haya puesto sus umbrales por defecto: si se llamara antes,
+  el hilo pisaría el 1460 con su 1400.
+  """
+  limite = time.monotonic() + timeout
+  while sld.thresh_red_blue is None:
+    if time.monotonic() > limite:
+      raise RuntimeError("thread_SLD no ha puesto sus umbrales en {} s".format(timeout))
+    time.sleep(0.01)
+  # set_calib_data_SLD ignora su argumento (SLD.py:167-168): el 1460 está escrito dentro.
+  sld.set_calib_data_SLD(None)
+
+
 def lanzar_sld(args):
   from fischertechnik import factories
 
   # Importar lib.SLD ejecuta lib.controller: crea las E/S de los 6 TXT y arranca vio.
   from lib.SLD import thread_SLD
 
+  import lib.SLD as sld
+
   print("SLD virtual en marcha. Broker {}:{}. Ctrl+C para parar.".format(args.broker, args.puerto))
   hilo = threading.Thread(target=thread_SLD, name="thread_SLD", daemon=True)
   hilo.start()
+  aplicar_calibracion_de_fabrica(sld)
   try:
     while hilo.is_alive():
       hilo.join(timeout=0.5)
