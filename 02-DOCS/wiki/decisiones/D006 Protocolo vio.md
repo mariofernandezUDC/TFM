@@ -4,7 +4,7 @@ tags: [decisión]
 
 # D006 · Protocolo `vio` de E/S (TXT 5, SLD)
 
-- **Fecha:** 2026-11-05 · **Estado:** ✅ Aceptada (de momento solo TXT 5, la [[SLD - Clasificadora]]) · **Ampliada:** 2026-11-05 con D006.5 y D006.6; 2026-11-06 con D006.7 y D006.8 · **D006.9 (TXT 3 y 4, MPO) en propuesta** desde el 2026-12-14
+- **Fecha:** 2026-11-05 · **Estado:** ✅ Aceptada (de momento solo TXT 5, la [[SLD - Clasificadora]]) · **Ampliada:** 2026-11-05 con D006.5 y D006.6; 2026-11-06 con D006.7 y D006.8 · **D006.9 (TXT 3 y 4, MPO)** el 2026-12-14: puntos 1 y 2 aceptados, punto 3 abierto 🔧
 
 ## Contexto
 La [[Librería fischertechnik virtual]] (Python) y la maqueta virtual (Unity) tienen que intercambiar el estado de las E/S del TXT 5 por MQTT. Hay que fijar cómo se empaquetan los mensajes, cada cuánto se envían, qué pasa si se corta la comunicación y en qué unidades viajan los valores. Es el paso F0.3 de [[F0 - Prueba de concepto SLD]]. Explicación y ejemplos: [[Protocolo vio]].
@@ -86,8 +86,8 @@ Para la prueba sin Unity (D006.6): una herramienta que haga de maqueta a mano, o
 - F0.4 suma una tarea: `maqueta_manual.py`.
 - El protocolo se ampliará a los demás TXT en F1 (`vio/txtN/in`, `vio/txtN/out`).
 
-## D006.9 · Ampliación a los TXT 3 y 4 para el MPO · 📝 Propuesta (2026-12-14)
-Paso **M1** del MPO ([[Siguiente estación - propuesta]], [[MPO - Horno y mesa giratoria]]). Decide Mario.
+## D006.9 · Ampliación a los TXT 3 y 4 para el MPO · ✅ 1 y 2 aceptados, 3 abierto (2026-12-14)
+Paso **M1** del MPO ([[Siguiente estación - propuesta]], [[MPO - Horno y mesa giratoria]]). **Decidido por Mario (2026-12-14): 1A y 2A.** El punto 3 espera a medir en la maqueta.
 
 ### Lo que ya está y no cambia
 - En Python, `EnlaceVio(numero_txt)` (`virtual/fischertechnik/vio.py:50-58`) ya arma `vio/txt{N}/in` y `vio/txt{N}/out` para cualquier número de TXT. Las reglas D006.1 a D006.8 valen tal cual para cada TXT.
@@ -111,8 +111,9 @@ Con un latido por TXT puede pasar esto: llega `vio/txt3/*` pero `vio/txt4/in` se
 - ❓ En la real, ¿el motor frena en seco o se pasa un poco? Se puede ver en vídeo (M7).
 
 ### Antes de aplicarla
-- [ ] Mario decide 1, 2 y 3.
-- [ ] Explicación con ejemplos en [[Protocolo vio]] (cuando esté decidida).
+- [x] Mario decide 1 (A, un par de topics por TXT) y 2 (A, «lazo sano» global) el 2026-12-14.
+- [ ] 🔧 Punto 3: frenada y frecuencia, tras medir en la maqueta (M7).
+- [ ] Explicación con ejemplos en [[Protocolo vio]].
 - [ ] Prueba sin Unity: ampliar `maqueta_manual.py` (D006.6) a los TXT 3 y 4, o una variante para el MPO.
 
 ## Puntos abiertos (cerrados el 2026-11-05)
