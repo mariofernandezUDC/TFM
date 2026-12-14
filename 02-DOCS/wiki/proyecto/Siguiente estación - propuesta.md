@@ -4,7 +4,7 @@ tags: [proyecto, plan, estación, propuesta]
 
 # Siguiente estación · Propuesta
 
-- **Fecha:** 2026-12-14 · **Estado:** 📝 **Propuesta** (decide Mario)
+- **Fecha:** 2026-12-14 · **Estado:** ✅ **Aceptada: opción A, MPO** (Mario, 2026-12-14: acepta la recomendada)
 - **Enfoque:** [[D013 Enfoque del TFM - puesta en marcha virtual]]. Mismo código Python, mismo resultado en las dos plantas, estación a estación. La [[SLD - Clasificadora]] es la plantilla.
 
 ## Qué dice hoy el plan
@@ -43,7 +43,7 @@ En la librería virtual, `EncoderMotorVirtual.set_distance()`, `start_sync()` y 
 2. **En paralelo, sin maqueta:** el modelo de motor con encoder en la librería virtual (`set_distance`, `start_sync`, `get_count`). Así el riesgo de los encoders avanza aunque la estación vaya después.
 3. **Feb–mar 2027 · HBW y VGR.** Marzo, DPS y SSC (baja prioridad). Abril, fábrica completa sin cambios.
 
-Si Mario la acepta, se actualiza el calendario del [[Plan de trabajo]] y se apunta en [[Riesgos]] que los encoders se adelantan en la mesa.
+Aceptada el 2026-12-14: calendario del [[Plan de trabajo]] actualizado y apuntado en [[Riesgos]] que los encoders avanzan en la mesa.
 
 ## Cómo plantear el MPO con la SLD como plantilla
 Mismos pasos que la SLD (V0…V7 de `virtual/validacion/README.md`), con los cambios de esta estación:
@@ -73,7 +73,7 @@ Al MPO no le pasa como a la SLD: no decide nada por color. Su resultado es **la 
 - ❓ ¿Cómo se modela que el compresor del TXT 4 dé aire al horno del TXT 3: un único «depósito» compartido, o el TXT 3 solo funciona si el TXT 4 tiene el compresor encendido?
 
 ## Antes de decidir
-- [ ] Mario elige A, B u otra.
+- [x] Mario elige A, MPO (2026-12-14).
 - [ ] Si A: ampliar [[D006 Protocolo vio]] a TXT 3 y 4 (decisión nueva o ampliación).
 - [ ] Comprobar que la sesión de maqueta de la SLD graba `dt/#` entero (bloque C de [[Sesión de maqueta - Cerrar la SLD]]): así el MPO ya tiene referencia real sin otra sesión.
 

@@ -15,8 +15,8 @@ Cada estación sigue el ciclo **modelar → validar con la maqueta → corregir*
 | Periodo | Contenido | Criterio de "hecho" | Estado |
 | --- | --- | --- | --- |
 | **Nov–dic 2026** | **Cerrar la [[SLD - Clasificadora]]:** V3 (misma prueba en la virtual), V5 (comparar real vs virtual), calibrar la velocidad de la cinta y el sensor de color ([[D012 Sensor de color virtual realista]]). Preparar el registrador de E/S del TXT (D014). **Sesión de maqueta:** grabar `dt/#` de **toda** la fábrica con FactoryMain haciendo pedidos completos (datos de referencia para las demás estaciones). | SLD con el mismo resultado en las dos plantas; trazas reales de toda la fábrica guardadas | 🚧 |
-| **Ene–feb 2027** | [[HBW - Almacén]] y [[VGR - Robot de vacío]]: ejes con encoder, `set_distance` / `start_sync`. **Riesgo principal** del plan ([[Riesgos]]). | HBW y VGR con el mismo resultado en las dos plantas | ⏳ |
-| **Mar 2027** | [[MPO - Horno y mesa giratoria]] y [[DPS - Entrada y salida]] / [[SSC - Cámara y semáforo]] | MPO, DPS y SSC con el mismo resultado en las dos plantas | ⏳ |
+| **Ene 2027** | [[MPO - Horno y mesa giratoria]] y la cadena MPO → SLD ([[Siguiente estación - propuesta]]). **En paralelo, sin maqueta:** motor con encoder en la librería virtual (`set_distance`, `start_sync`, `get_count`). | MPO con el mismo resultado en las dos plantas; la pieza llega a la SLD y se clasifica igual | 🚧 (M0) |
+| **Feb–mar 2027** | [[HBW - Almacén]] y [[VGR - Robot de vacío]]: ejes con encoder. **Riesgo principal** del plan ([[Riesgos]]). Después, [[DPS - Entrada y salida]] / [[SSC - Cámara y semáforo]] (baja prioridad) | HBW, VGR, DPS y SSC con el mismo resultado en las dos plantas | ⏳ |
 | **Abr 2027** | **Fábrica completa:** FactoryMain entero contra la planta virtual | Pedidos completos con el mismo resultado en las dos plantas | ⏳ |
 | **May–jun 2027** | Memoria (repaso y cierre) y margen | Memoria entregada | ⏳ |
 
@@ -43,6 +43,6 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 - ⏳ Sin maqueta: V6 (calibrar desde las trazas, D014), modo «alumno» en `a_eventos.py`. Plan paso a paso: [TFM · Plan para cerrar la SLD](https://claude.ai/artifact/51sFQeNddjTkMjq1rTT84n).
 - ⚠️ El calendario ponía la sesión de maqueta en nov–dic: hay que reservarla ya.
 - ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, `dt/#` de toda la fábrica con pedidos completos. Lista: [[Sesión de maqueta - Cerrar la SLD]]. Informe al terminar: [[Informe SLD - después de calibrar]].
-- 📝 Orden de las estaciones: propuesta de hacer el MPO antes que HBW y VGR, con el motor con encoder en paralelo en la mesa: [[Siguiente estación - propuesta]] (decide Mario; el calendario de arriba no cambia hasta que decida).
+- ✅ (2026-12-14) Orden de las estaciones: **MPO después de la SLD**, antes que HBW y VGR; el motor con encoder avanza en paralelo en la mesa ([[Siguiente estación - propuesta]], aceptada por Mario). Calendario de arriba actualizado.
 - **F5 (extra adelantado):** F5.1 y F5.2 ✅; F5.4 P1–P3 y P4a ✅. Queda parado.
 - Detalle: [[D011 Validación con la planta real]], [[2026-11-17]], [[Guía - Índice]].
