@@ -1,0 +1,111 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Dashboard.uss" />
+    <ui:VisualElement name="raiz" class="raiz" picking-mode="Ignore">
+
+        <!-- Etiquetas I1, I2… sobre la planta 3D (P4b). Va la primera para quedar debajo de los paneles. -->
+        <ui:VisualElement name="capaEtiquetas" class="capa-etiquetas" picking-mode="Ignore" />
+
+        <ui:VisualElement name="barra" class="panel barra">
+            <ui:Label text="Planta virtual · SLD" class="barra-titulo texto-fuerte" />
+            <ui:VisualElement class="selector">
+                <ui:Button name="programaSeleccionado" class="selector-boton" tooltip="Elige el programa que quieres cargar">
+                    <ui:Label name="programaTexto" text="Elige un programa" class="selector-texto" picking-mode="Ignore" />
+                    <ui:VisualElement name="programaFlecha" class="icono" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="recargarProgramas" class="boton-icono" tooltip="Volver a leer la carpeta virtual/alumno">
+                    <ui:VisualElement name="recargarIcono" class="icono" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:Button name="cargar" text="Cargar" class="pildora boton-cargar texto-fuerte" />
+            <ui:Button name="parar" text="Parar" class="pildora boton-parar texto-medio" />
+            <ui:VisualElement name="estado" class="estado">
+                <ui:VisualElement class="estado-punto" picking-mode="Ignore" />
+                <ui:Label name="estadoTexto" text="Parado" class="estado-texto texto-medio" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="cuerpo" class="cuerpo" picking-mode="Ignore">
+            <ui:VisualElement name="columnaIzquierda" class="columna" picking-mode="Ignore">
+                <ui:VisualElement name="tarjetaResultado" class="panel tarjeta">
+                    <ui:VisualElement class="tarjeta-cabecera">
+                        <ui:Label text="Resultado" class="tarjeta-titulo texto-fuerte" />
+                        <ui:Button text="−" class="boton-plegar" tooltip="Plegar o desplegar" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="tarjeta-cuerpo">
+                        <ui:VisualElement name="resultado" class="resultado" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="tarjetaRetos" class="panel tarjeta">
+                    <ui:VisualElement class="tarjeta-cabecera">
+                        <ui:Label text="Retos" class="tarjeta-titulo texto-fuerte" />
+                        <ui:Button text="−" class="boton-plegar" tooltip="Plegar o desplegar" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="tarjeta-cuerpo">
+                        <ui:VisualElement name="retos" class="retos" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Centro: píldoras para meter piezas (P4d) y, debajo, el hueco donde se ve la planta.
+                 Las píldoras quedan fuera de «hueco», así EncuadreCamara no deja que tapen la planta. -->
+            <ui:VisualElement name="centro" class="centro" picking-mode="Ignore">
+                <ui:VisualElement name="piezas" class="piezas" picking-mode="Ignore">
+                    <ui:Button name="pieza:Blanca" class="pieza-boton" tooltip="Pon una pieza blanca al principio de la cinta (tecla 1)">
+                        <ui:VisualElement class="pieza-punto pieza-punto--blanca" picking-mode="Ignore" />
+                        <ui:Label text="Blanca" class="pieza-texto texto-medio" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="pieza:Roja" class="pieza-boton" tooltip="Pon una pieza roja al principio de la cinta (tecla 2)">
+                        <ui:VisualElement class="pieza-punto pieza-punto--roja" picking-mode="Ignore" />
+                        <ui:Label text="Roja" class="pieza-texto texto-medio" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="pieza:Azul" class="pieza-boton" tooltip="Pon una pieza azul al principio de la cinta (tecla 3)">
+                        <ui:VisualElement class="pieza-punto pieza-punto--azul" picking-mode="Ignore" />
+                        <ui:Label text="Azul" class="pieza-texto texto-medio" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="pieza:Quitar" class="pieza-boton pieza-boton--quitar" tooltip="Quita todas las piezas de la planta (tecla 0)">
+                        <ui:VisualElement name="quitarIcono" class="icono pieza-icono" picking-mode="Ignore" />
+                        <ui:Label text="Quitar" class="pieza-texto texto-medio" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="hueco" class="hueco" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="columnaDerecha" class="columna columna-derecha" picking-mode="Ignore">
+                <ui:VisualElement name="tarjetaCiclo" class="panel tarjeta">
+                    <ui:VisualElement class="tarjeta-cabecera">
+                        <ui:Label text="Ciclo por pieza" class="tarjeta-titulo texto-fuerte" />
+                        <ui:Button text="−" class="boton-plegar" tooltip="Plegar o desplegar" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="tarjeta-cuerpo">
+                        <ui:VisualElement name="ciclo" class="ciclo" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="tarjetaSensores" class="panel tarjeta">
+                    <ui:VisualElement class="tarjeta-cabecera">
+                        <ui:Label text="Sensores y salidas" class="tarjeta-titulo texto-fuerte" />
+                        <ui:Button text="−" class="boton-plegar" tooltip="Plegar o desplegar" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="tarjeta-cuerpo">
+                        <ui:VisualElement name="listaES" class="lista-es" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="tarjetaSalida" class="panel tarjeta tarjeta-salida">
+            <ui:VisualElement class="tarjeta-cabecera">
+                <ui:Label text="Salida" class="tarjeta-titulo texto-fuerte" />
+                <ui:VisualElement class="cabecera-botones">
+                    <ui:Button name="verDetalle" text="Ver detalle" class="boton-detalle texto-medio" tooltip="Ver también los mensajes internos de la librería (fecha, hilo y archivo)" />
+                    <ui:Button name="ampliarSalida" text="+" class="boton-plegar" tooltip="Ver más líneas o menos" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:ScrollView name="salida" class="tarjeta-cuerpo salida-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="listaProgramas" class="panel lista-programas lista-programas--oculta">
+            <ui:ScrollView name="listaProgramasScroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
