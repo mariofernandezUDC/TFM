@@ -4,7 +4,7 @@ tags: [decisión]
 
 # D006 · Protocolo `vio` de E/S (TXT 5, SLD)
 
-- **Fecha:** 2026-11-05 · **Estado:** ✅ Aceptada (de momento solo TXT 5, la [[SLD - Clasificadora]]) · **Ampliada:** 2026-11-05 con D006.5 y D006.6; 2026-11-06 con D006.7 y D006.8
+- **Fecha:** 2026-11-05 · **Estado:** ✅ Aceptada (de momento solo TXT 5, la [[SLD - Clasificadora]]) · **Ampliada:** 2026-11-05 con D006.5 y D006.6; 2026-11-06 con D006.7 y D006.8 · **D006.9 (TXT 3 y 4, MPO) en propuesta** desde el 2026-12-14
 
 ## Contexto
 La [[Librería fischertechnik virtual]] (Python) y la maqueta virtual (Unity) tienen que intercambiar el estado de las E/S del TXT 5 por MQTT. Hay que fijar cómo se empaquetan los mensajes, cada cuánto se envían, qué pasa si se corta la comunicación y en qué unidades viajan los valores. Es el paso F0.3 de [[F0 - Prueba de concepto SLD]]. Explicación y ejemplos: [[Protocolo vio]].
@@ -85,6 +85,35 @@ Para la prueba sin Unity (D006.6): una herramienta que haga de maqueta a mano, o
 - Con D006.8, cualquier parada del hilo principal de Unity de más de 0,5 s corta `in` un momento. Pasa al entrar en Play (el primer fotograma tarda) y con cada `unity command script eval`. Python avisa de que las entradas caducan y se recupera solo.
 - F0.4 suma una tarea: `maqueta_manual.py`.
 - El protocolo se ampliará a los demás TXT en F1 (`vio/txtN/in`, `vio/txtN/out`).
+
+## D006.9 · Ampliación a los TXT 3 y 4 para el MPO · 📝 Propuesta (2026-12-14)
+Paso **M1** del MPO ([[Siguiente estación - propuesta]], [[MPO - Horno y mesa giratoria]]). Decide Mario.
+
+### Lo que ya está y no cambia
+- En Python, `EnlaceVio(numero_txt)` (`virtual/fischertechnik/vio.py:50-58`) ya arma `vio/txt{N}/in` y `vio/txt{N}/out` para cualquier número de TXT. Las reglas D006.1 a D006.8 valen tal cual para cada TXT.
+- Formatos (D006.4): motores `{"speed", "dir", "running"}`, válvulas y compresor `bool`, barreras y finales de carrera `bool`.
+- **Nuevo en el formato:** el LED del horno (`E3 O8`, `set_brightness(0 o 512)`) viaja como **entero 0–512**, igual que lo pide la API.
+- En Unity, `VirtualIO_TXT.cs` está escrito **solo para el TXT 5** (`EntradasTXT5`, línea 41). Habrá que hacer el equivalente para el 3 y el 4 (es código: va en M3, con su propio paso).
+
+### Lo nuevo que hay que decidir
+**1. Topics: uno por TXT o uno para toda la planta**
+- **A. Un par por TXT** (`vio/txt3/*`, `vio/txt4/*`), como ya anunciaba este documento (Consecuencias, «F1»). Reutiliza `EnlaceVio` sin cambios y se parece a la planta real, donde cada TXT tiene sus propias E/S. **Recomendada.**
+- B. Una sola imagen de toda la planta (`vio/planta/*`). Las entradas de todos los TXT serían del mismo instante, pero hay que rehacer lo del TXT 5 y la real no funciona así.
+
+**2. Un motor de un TXT que para con un sensor de otro** (`move2Ref(3)`: `E3 M2` para con `E4 I5`)
+Con un latido por TXT puede pasar esto: llega `vio/txt3/*` pero `vio/txt4/in` se retrasa o se corta. Por D006.3, `is_closed()` de `E4 I5` espera y avisa, pero `E3 M2` **sigue en marcha** en Unity, porque el lazo del TXT 3 está sano. El brazo seguiría hasta el tope.
+- **A. «Lazo sano» global** (**recomendada**): en Python, si caduca la imagen de **cualquier** TXT, ningún TXT envía `out` (es D006.7 aplicado a toda la planta). Unity pone todo en estado seguro. Es lo más seguro. En Unity, si las imágenes de los tres TXT salen del mismo hilo, también se cortan a la vez cuando Unity se para (D006.8).
+- B. Un lazo por TXT y, en Unity, un tope mecánico en cada eje que impida pasarse. Más parecido a la real, pero un fallo de un TXT dejaría el resto moviéndose.
+
+**3. Frecuencia y frenada al llegar al final de carrera** 🔧
+`move2Ref` lee el final de carrera cada ≈ 1 ms y llama a `stop()`. En la virtual, entre que el final de carrera se cierra en Unity y el `stop()` llega de vuelta pasan hasta ≈ 2 × 10 ms (imagen a 100 Hz, D006.2), más la frenada del motor.
+- ❓ A 512, ¿cuánto avanza cada eje en 20 ms? Si es menos que la holgura del final de carrera, 100 Hz basta. Si no, opciones: subir la frecuencia de `in` para los TXT 3 y 4, o que Unity pare el eje en el tope físico (como la mitigación de [[Riesgos]], «Sondeo con retraso»).
+- ❓ En la real, ¿el motor frena en seco o se pasa un poco? Se puede ver en vídeo (M7).
+
+### Antes de aplicarla
+- [ ] Mario decide 1, 2 y 3.
+- [ ] Explicación con ejemplos en [[Protocolo vio]] (cuando esté decidida).
+- [ ] Prueba sin Unity: ampliar `maqueta_manual.py` (D006.6) a los TXT 3 y 4, o una variante para el MPO.
 
 ## Puntos abiertos (cerrados el 2026-11-05)
 1. ~~¿Cómo sabe Unity que Python sigue vivo?~~ → D006.5.
