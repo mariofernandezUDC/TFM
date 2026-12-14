@@ -99,8 +99,13 @@ Igual que en la SLD, solo se publican 1, 2 y 4 (`_set_state_MPO`). Las fases int
 Tramos candidatos: I5→bandeja dentro, I5→bandeja fuera, bandeja fuera→pieza en la mesa, pieza en la mesa→expulsor, expulsor→I4, **I5→I1 de la SLD** (la cadena entera).
 
 ## 🔧 Diseño de Mario
-- ❓ El compresor del TXT 4 alimenta también la puerta y el brazo del horno (TXT 3): **dependencia neumática entre controladores**. ¿Cómo lo modelas?
-- ❓ ¿La puerta, el brazo y el expulsor son cilindros de simple efecto con muelle? Si lo son, con el compresor apagado y `E3 O7` ON, ¿la puerta baja sola? (Ver «La puerta se queda abierta sin aire».)
-- ❓ El vacío de la ventosa (`E3 O5`): ¿sigue agarrando la pieza entre `pickup` y `release` aunque el compresor esté ON todo ese rato? ¿Qué pasa si el compresor se apaga antes?
-- ❓ ¿Cómo se mueve la pieza: con la bandeja, con la ventosa, girando con la mesa y por la cinta? ¿Cinemática (pegada al que la lleva) o con física, como decidiste en la SLD?
-- ❓ Posiciones de los finales de carrera y tiempo de cada movimiento: se miden en la maqueta (M7).
+Respuestas de Mario del 2026-12-14. Las marcadas «provisional» se comprueban en la maqueta (M7).
+
+1. **Neumática (compresor del TXT 4 compartido con el TXT 3): opción A, provisional.** Un cilindro (puerta, brazo que baja, expulsor) solo se mueve si su válvula está en ON **y** el compresor está encendido. Sin aire, un muelle lo devuelve a su sitio: la puerta baja sola aunque `E3 O7` siga en ON.
+2. **Ventosa (`E3 O5`): opción A.** Agarra la pieza mientras la válvula de vacío está en ON **y** el compresor encendido. Si el compresor se apaga, la pieza se cae. (En el ciclo normal el compresor está ON de `pickup` a `release`, así que solo cambia algo al probar fallos.)
+3. **Movimiento de la pieza: opción A, cinemática.** La pieza va pegada a lo que la lleva (bandeja → ventosa → mesa → cinta de salida → cinta de la SLD), con un traspaso explícito entre uno y otro, como en la SLD (`SLD_Planta.cs`: posición en mm y estados de la pieza).
+4. **Medidas: opción A, traza `dt/mpo/*` de FactoryMain + vídeo a 60 fps.** Sin código nuevo en el TXT. El brazo y la mesa, que no salen en `dt/mpo/*`, se miden en el vídeo. El registrador de E/S de [[D014 Método de calibración y validación por componentes]] queda para más adelante, si hace falta. Qué medir:
+   - tiempo de cada movimiento hasta su final de carrera (bandeja dentro y fuera, brazo horno ↔ mesa, mesa al brazo, a la fresa y a la cinta);
+   - longitud de la cinta de salida y posición de su barrera del final (`E4 I4`);
+   - cuánto se pasa cada eje tras tocar el final de carrera (frenada, punto 3 de D006.9);
+   - cuánto tarda en bajar la puerta sin aire (para confirmar la respuesta 1).
