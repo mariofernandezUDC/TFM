@@ -68,10 +68,19 @@ def media_desv(valores):
   return m, math.sqrt(sum((v - m) ** 2 for v in valores) / (len(valores) - 1))
 
 
+def color_decidido(ciclo):
+  """Color que decidió la planta: el del cilindro que empujó (o, si no se vio, el esperado).
+
+  Los tiempos se agrupan por este color: una roja que la planta manda a la azul recorre
+  el camino de la azul (notas de real_roja_20261117_204204).
+  """
+  return ciclo.get("color_cilindro") or ciclo.get("esperado")
+
+
 def duraciones(ciclos, color, inicio, fin):
   out = []
   for c in ciclos:
-    if color and c.get("esperado") != color:
+    if color and color_decidido(c) != color:
       continue
     ev = c["eventos"]
     if inicio in ev and fin in ev:
@@ -80,18 +89,35 @@ def duraciones(ciclos, color, inicio, fin):
 
 
 def clasificacion(ciclos):
-  """(bien, total, sin_dato). Bien = la rampa (o, si no se vio, el cilindro) es la del color esperado."""
+  """Criterio de D011 (punto 4): (bien, total, sin_dato).
+
+  Bien = la pieza cae en la rampa del color que decidió la planta (el del cilindro que la
+  empujó). Mide que la planta lleva la pieza a donde ha decidido, se equivoque o no con el color.
+  Sin rampa o sin cilindro en la traza, el ciclo cuenta como sin dato.
+  """
   bien = total = sin_dato = 0
   for c in ciclos:
-    if not c.get("esperado"):
-      continue
-    resultado = c.get("color_rampa") or c.get("color_cilindro")
-    if resultado is None:
+    rampa, cilindro = c.get("color_rampa"), c.get("color_cilindro")
+    if rampa is None or cilindro is None:
       sin_dato += 1
       continue
     total += 1
-    bien += resultado == c["esperado"]
+    bien += rampa == cilindro
   return bien, total, sin_dato
+
+
+def acierto_color(ciclos, color=None):
+  """(bien, total): piezas cuyo resultado (rampa o, si no se vio, cilindro) es el color real de la pieza."""
+  bien = total = 0
+  for c in ciclos:
+    if not c.get("esperado") or (color and c["esperado"] != color):
+      continue
+    resultado = c.get("color_rampa") or c.get("color_cilindro")
+    if resultado is None:
+      continue
+    total += 1
+    bien += resultado == c["esperado"]
+  return bien, total
 
 
 def comparar_tramo(real, virtual, periodo, tolerancia):
@@ -124,22 +150,43 @@ def informe(real, virtual, video, periodo, tolerancia):
 
   # Clasificación y secuencia
   lineas.append("### Clasificación y secuencia\n")
-  lineas.append("| Origen | Clasificación correcta | Sin dato de rampa | Secuencia correcta | Rampa vista en la traza |")
-  lineas.append("|---|---|---|---|---|")
+  lineas.append("| Origen | Rampa = decisión de la planta (D011) | Sin dato | Acierto frente al color de la pieza | Secuencia correcta | Rampa vista en la traza |")
+  lineas.append("|---|---|---|---|---|---|")
   for nombre, ciclos in (("Real", real), ("Virtual", virtual), ("Vídeo", video)):
     if not ciclos:
       continue
     b, t, s = clasificacion(ciclos)
     seq = sum(secuencia_correcta(c) for c in ciclos) if nombre != "Vídeo" else None
     rampa = sum("rampa" in c["eventos"] for c in ciclos)
-    lineas.append("| {} | {} | {} | {} | {} |".format(nombre, pct(b, t), s,
-                                                    pct(seq, len(ciclos)) if seq is not None else "-",
-                                                    pct(rampa, len(ciclos))))
+    lineas.append("| {} | {} | {} | {} | {} | {} |".format(nombre, pct(b, t), s, pct(*acierto_color(ciclos)),
+                                                         pct(seq, len(ciclos)) if seq is not None else "-",
+                                                         pct(rampa, len(ciclos))))
     if t and b != t:
       cumple_todo = False
     if seq is not None and seq != len(ciclos):
       cumple_todo = False
   lineas.append("")
+
+  # Acierto por color: la virtual tiene que acertar donde la real acierta siempre. Donde la real
+  # falla, sin la tensión de cada pieza no se sabe si la virtual decidiría igual (D011, D012).
+  if real and virtual:
+    lineas.append("### Acierto por color (real frente a virtual)\n")
+    lineas.append("| Color | Real | Virtual | Cumple |")
+    lineas.append("|---|---|---|---|")
+    for color in COLORES:
+      br, tr = acierto_color(real, color)
+      bv, tv = acierto_color(virtual, color)
+      if not tr or not tv:
+        continue
+      if br == tr:
+        cumple = bv == tv
+        marca = "✅" if cumple else "❌"
+        if not cumple:
+          cumple_todo = False
+      else:
+        marca = "sin juzgar: la real falla y faltan las tensiones de cada pieza (D012)"
+      lineas.append("| {} | {} | {} | {} |".format(color, pct(br, tr), pct(bv, tv), marca))
+    lineas.append("")
 
   # Tiempos
   for ref_nombre, ref in (("real (dt/sld)", real), ("vídeo", video)):

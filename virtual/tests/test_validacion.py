@@ -222,9 +222,23 @@ class TestComparar(unittest.TestCase):
     with tempfile.TemporaryDirectory() as tmp:
       r, v = self._rutas(tmp, valvula_mal="O5")   # la roja virtual la empuja el cilindro blanco
       _, ok, _ = ct.informe(ct.cargar(r), ct.cargar(v), [], 0.2, 0.10)
-      b, t, _ = ct.clasificacion(ct.cargar([v[1]]))
+      b, t = ct.acierto_color(ct.cargar([v[1]]))
+      rampa_bien, rampa_total, _ = ct.clasificacion(ct.cargar([v[1]]))
+    # Falla porque la real acierta las 5 rojas y la virtual ninguna, no por la rampa:
+    # la roja virtual cae en la rampa del cilindro que la empujó.
     self.assertFalse(ok)
     self.assertEqual((b, t), (0, 5))
+    self.assertEqual((rampa_bien, rampa_total), (5, 5))
+
+  def test_roja_que_la_planta_manda_a_la_azul(self):
+    """D011: una roja que la planta decide azul y cae en la azul está bien clasificada
+    (rampa = decisión), cuenta como fallo de color y sus tiempos van con las azules."""
+    ciclo = {"esperado": "roja", "color_cilindro": "azul", "color_rampa": "azul",
+             "eventos": {"I1_on": 0.0, "I3_on": 4.8, "cilindro_on": 9.6}}
+    self.assertEqual(ct.clasificacion([ciclo]), (1, 1, 0))
+    self.assertEqual(ct.acierto_color([ciclo]), (0, 1))
+    self.assertEqual(ct.duraciones([ciclo], "azul", "I3_on", "cilindro_on"), [4.8])
+    self.assertEqual(ct.duraciones([ciclo], "roja", "I3_on", "cilindro_on"), [])
 
 
 if __name__ == "__main__":
