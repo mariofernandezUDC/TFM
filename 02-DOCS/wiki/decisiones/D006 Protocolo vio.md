@@ -112,9 +112,10 @@ Con un latido por TXT puede pasar esto: llega `vio/txt3/*` pero `vio/txt4/in` se
 
 ### Antes de aplicarla
 - [x] Mario decide 1 (A, un par de topics por TXT) y 2 (A, «lazo sano» global) el 2026-12-14.
-- [ ] 🔧 Punto 3: frenada y frecuencia, tras medir en la maqueta (M7).
+- [x] Aplicada en código el 2026-12-22 (M3): `PuenteVio.cs` y `VirtualIO_TXT3/4.cs` en Unity; `grupo` y `planta_sana()` en `vio.py`. Los tres TXT van a 100 Hz.
+- [ ] 🔧 Punto 3: frenada y frecuencia, tras medir en la maqueta (M7). Dato de la virtual a 100 Hz: los ejes se pasan 0,2–0,4 mm (bandeja y brazo) y 1–2° (mesa) desde que toca el final de carrera hasta que paran.
 - [ ] Explicación con ejemplos en [[Protocolo vio]].
-- [ ] Prueba sin Unity: ampliar `maqueta_manual.py` (D006.6) a los TXT 3 y 4, o una variante para el MPO.
+- [x] Prueba sin Unity: `virtual/tests/test_mpo.py` hace un ciclo entero con una planta falsa (2026-12-22).
 
 ## Puntos abiertos (cerrados el 2026-11-05)
 1. ~~¿Cómo sabe Unity que Python sigue vivo?~~ → D006.5.

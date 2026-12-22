@@ -19,10 +19,11 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 
 ![[Inventario de E-S#MPO – Mesa giratoria, fresa y cinta (TXT 4)]]
 
-> **Siguiente estación tras la SLD** (decidido el 2026-12-14): [[Siguiente estación - propuesta]]. En curso: **M0 · Entender**.
+> **Siguiente estación tras la SLD** (decidido el 2026-12-14): [[Siguiente estación - propuesta]]. ✅ M0 (entender), M1 (protocolo) y **M3 (código en Unity, 2026-12-22)**. Falta validar con la maqueta (M7).
 
 ## Código
-- Python: `MPO.py`. Unity: `ControladorHornoMPO_mqtt.cs`, `ControladorBrazoMPO_mqtt.cs`, `ControladorTurntableMPO_mqtt.cs`, `ControladorCintaMPO_mqtt.cs` + proxies. Topics `dt/mpo/*`.
+- **Planta virtual (M3):** `MPO_Planta.cs`, `EjeVirtual.cs`, `ParametrosMPO.asset`, `VirtualIO_TXT3.cs` y `VirtualIO_TXT4.cs`, en `Assets/Scripts/PlantaVirtual/`. Se lanza con `run_virtual.py --estacion mpo` o `mpo+sld`; teclas 4, 5 y 6 meten una pieza en el horno.
+- Python: `MPO.py`. Marionetas de Adrián (desactivadas en `PlantaVirtual.unity`): `ControladorHornoMPO_mqtt.cs`, `ControladorBrazoMPO_mqtt.cs`, `ControladorTurntableMPO_mqtt.cs`, `ControladorCintaMPO_mqtt.cs` + proxies. Topics `dt/mpo/*`.
 
 ## Lógica (`vscode/lib/MPO.py`, función `thread_MPO`) · M0
 Al arrancar, `moveRefMPO()` (`MPO.py:232`) abre la puerta y lleva a la vez la bandeja (fuera), el brazo (sobre la mesa) y la mesa (frente al brazo) a sus finales de carrera; después cierra la puerta y apaga el compresor. Estado 1 (reposo).
@@ -85,7 +86,7 @@ stateDiagram-v2
 Igual que en la SLD, solo se publican 1, 2 y 4 (`_set_state_MPO`). Las fases internas van dentro del estado 2.
 
 ### Qué publica para el gemelo (`Digital_Twin.py`)
-`dt/mpo/oven` (puerta, luz, bandeja dentro/fuera), `dt/mpo/arm` (bajado, vacío), `dt/mpo/turntable` (expulsor) y `dt/mpo/belt`. **No publica** la posición del brazo ni de la mesa, ni la fresa: en la traza real solo se ven indirectamente. ❓ Para M4: ¿basta, o hace falta el registrador de E/S de [[D014 Método de calibración y validación por componentes]] para ver los finales de carrera?
+`dt/mpo/oven` (puerta, luz, bandeja dentro/fuera), `dt/mpo/arm` (bajado, vacío), `dt/mpo/turntable` (expulsor) y `dt/mpo/belt`. **Corregido el 2026-12-22:** las grabaciones reales de `Unity/Assets/DatosSimulacion/datosPieza*.json` sí traen los `move2Ref` de la bandeja, el brazo y la mesa, así que se sabe cuándo empieza y acaba cada movimiento. No se publica la posición en mm. ❓ Para M4: ¿basta, o hace falta el registrador de E/S de [[D014 Método de calibración y validación por componentes]] para ver los finales de carrera?
 
 ### El código hace algo distinto de lo que parece (útil para la memoria)
 1. **Un TXT para el motor de otro.** `move2Ref(3)` mueve el brazo del TXT 3 y para con un final de carrera del TXT 4 (`E4 I5`). Y el paso 14 arranca la cinta de la SLD (TXT 5). Todo funciona porque **un solo programa** maneja todos los TXT. En la planta virtual, la librería tiene que servir varios controladores a la vez.
@@ -98,6 +99,20 @@ Igual que en la SLD, solo se publican 1, 2 y 4 (`_set_state_MPO`). Las fases int
 `I5_on` → `puerta_abre` → `bandeja_dentro` → `luz_1` … `luz_14` → `bandeja_fuera` → `brazo_baja` → `vacio_on` → `brazo_en_mesa` → `vacio_off` → `expulsor` → `cinta_mpo_on` → `I4_on` → `cinta_mpo_off` → (`I1` de la SLD).
 Tramos candidatos: I5→bandeja dentro, I5→bandeja fuera, bandeja fuera→pieza en la mesa, pieza en la mesa→expulsor, expulsor→I4, **I5→I1 de la SLD** (la cadena entera).
 
+## M3 · Planta virtual (2026-12-22)
+Todos los valores están en `ParametrosMPO.asset` con su origen, y **todos son provisionales**.
+
+| Qué | Valor | De dónde sale |
+|---|---|---|
+| Bandeja | 19,9 mm/s, 52,4 mm | tiempos: grabación real · carrera: escena |
+| Brazo | 20,4 mm/s, 197 mm | tiempos: grabación real · carrera: escena |
+| Mesa | 113 °/s; fresa a 176,85°, cinta a 267,18° | tiempos: grabación real · ángulos: escena |
+| Cinta de salida | 46,6 mm/s; `I4` a 105,6 mm | velocidad de la SLD (V6) · posición: escena |
+| Tiempos de puerta, brazo y expulsor; topes; altura del haz de `I5` | ver el `.asset` | suposición o ajuste a ojo |
+
+- Ciclo puerta → `I4`: 40,9 s en la virtual, 41,8 s en la real. No es validación independiente: las velocidades salen de esas mismas grabaciones.
+- Detalle, porqués y la incidencia abierta: [[2026-12-22]].
+
 ## 🔧 Diseño de Mario
 Respuestas de Mario del 2026-12-14. Las marcadas «provisional» se comprueban en la maqueta (M7).
 
@@ -108,4 +123,5 @@ Respuestas de Mario del 2026-12-14. Las marcadas «provisional» se comprueban e
    - tiempo de cada movimiento hasta su final de carrera (bandeja dentro y fuera, brazo horno ↔ mesa, mesa al brazo, a la fresa y a la cinta);
    - longitud de la cinta de salida y posición de su barrera del final (`E4 I4`);
    - cuánto se pasa cada eje tras tocar el final de carrera (frenada, punto 3 de D006.9);
-   - cuánto tarda en bajar la puerta sin aire (para confirmar la respuesta 1).
+   - cuánto tarda en bajar la puerta sin aire (para confirmar la respuesta 1);
+   - altura del haz de `E3 I5` sobre la bandeja (en la escena pasaría por encima de la pieza).

@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-22] estación | M3 del MPO: planta virtual del MPO en Unity
+- Código: `12c6091`, `f8c9614`, `c5f5a02`, `25ca712`, `905f7e4` (Unity, librería Python, `ciclo_mpo.py`, tests).
+- Nuevo: [diario 2026-12-22](diario/2026-12-22.md), foto `attachments/M3/2026-12-22_M3_brazo_con_pieza.jpg`.
+- Actualizadas: MPO - Horno y mesa giratoria (M3 y corrección de lo que publica `dt/mpo/*`), D006 (D006.9 aplicada), 00 Contexto, Plan de trabajo, index, README de `virtual/` y de `virtual/validacion/`.
+
 ## [2026-12-14] validación | V6: cinta calibrada desde las trazas
 - `vMax` 100 → 46,6 mm/s en `ParametrosSLD.asset` (`80c1d43`). Trazas virtuales «después» 5+5+5.
 - Nuevo: [Validación SLD - después](proyecto/Validaci%C3%B3n%20SLD%20-%20despu%C3%A9s.md) (12/12 tramos de tiempo cumplen), gráfica `attachments/validacion/2026-12-14_V6_tiempos_despues.png`.

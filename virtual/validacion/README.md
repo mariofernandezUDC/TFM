@@ -10,6 +10,7 @@ tutor, reunión del 2026-11-17). Decisión: D011 «Validación con la planta rea
 | `grabar_trazas.py` | Graba en JSONL los mensajes MQTT de la SLD, real (`dt/sld/#`, 1884) o virtual (`vio/txt5/*`, 1883) |
 | `a_eventos.py` | Convierte una traza (o el CSV del vídeo) en ciclos de eventos, uno por pieza |
 | `comparar_trazas.py` | Calcula clasificación, secuencia y tiempos, y dice CUMPLE / NO CUMPLE |
+| `ciclo_mpo.py` | MPO: compara los tramos de un ciclo virtual con las tres grabaciones reales de `Unity/Assets/DatosSimulacion`. `--solo-real` enseña solo las reales |
 | `medir_ping.py` | Latencia PC ↔ TXT con `dt/ping` → `dt/pong` |
 | `plantillas/*.csv` | Para apuntar a mano: vídeo, consola de ROBO Pro y medidas físicas. Separador `;` (Excel en español) |
 | `config_local.example.json` | Copia a `config_local.json` si el broker real necesita otra IP o usuario. No va al repo |

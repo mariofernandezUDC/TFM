@@ -99,12 +99,19 @@ En `virtual/alumno/ejercicios/`: cuatro niveles cortos. Empieza por su `LEEME.md
 - Una plantilla sin rellenar se ejecuta sin errores y avisa de que falta código.
 - En Unity: tecla **1** pieza blanca, **2** roja, **3** azul y **0** quita todas.
 
+## El MPO y la cadena MPO → SLD (M3)
+1. Unity: `Assets/Scenes/PlantaVirtual.unity` y Play.
+2. `py -3.12 virtual/run_virtual.py --estacion mpo+sld` (o `mpo` para el MPO solo).
+3. En la ventana Game, tecla **4** (blanca), **5** (roja) o **6** (azul): pone la pieza en el horno. **0** las quita todas.
+4. Tiempos frente a la planta real: `py -3.12 virtual/validacion/ciclo_mpo.py`, lanzado antes de meter la pieza.
+
 ## Prueba automática
 ```powershell
 py -3.12 -m unittest discover -s virtual/tests -v
 ```
 - `test_vio.py`: reglas del protocolo sin broker (mensajes inválidos, caducidad, D006.7).
 - `test_hito1.py`: lanza `run_sld_virtual.py`, lo maneja con la misma clase que la maqueta y comprueba los pasos de arriba. Si Mosquitto no responde, se salta.
+- `test_mpo.py`: el lazo sano global (D006.9) y un ciclo entero de `MPO.py` con una planta falsa (unos 35 s; necesita Mosquitto).
 - `test_ejercicios.py`: cada solución de `alumno/ejercicios/` hace lo que pide su nivel, y cada plantilla sin rellenar se ejecuta sin errores.
 - **Con Unity en Play, los tests con maqueta fallan:** Unity también publica `vio/txt5/in` y se mezcla con la maqueta falsa. Sal de Play antes de lanzarlos.
 - `test_programa_alumno.py`: lanza `run_virtual.py --programa`. Comprueba que la plantilla arranca y para la cinta y que el ejemplo clasifica una blanca. Con los programas de `tests/programas/`, que fallan a mitad (en el hilo principal o en un hilo del alumno), comprueba que la cinta se para, que deja de llegar `out` en menos de 1 s, que el código de salida es 1 y que el error se ve claro.
@@ -115,11 +122,11 @@ py -3.12 -m unittest discover -s virtual/tests -v
 |---|---|
 | `fischertechnik/factories.py` | Lo que llama `vscode/lib/controller.py`: `init_*`, `*_factory.create_*`, `initialized()` |
 | `fischertechnik/dispositivos.py` | Los bornes: sensores, válvulas, motores y contadores |
-| `fischertechnik/vio.py` | Enlace MQTT del TXT 5: imagen de entradas, caducidad de 0,5 s y latido de 100 ms |
+| `fischertechnik/vio.py` | Enlace MQTT de cada TXT conectado: imagen de entradas, caducidad de 0,5 s y latido de 100 ms |
 | `fischertechnik/controller/Motor.py` | `Motor.CW` y `Motor.CCW` |
 | `fischertechnik/mqtt/` | `Constants.CONTROLLER_ID` y un `FTCloudClient` desactivado |
 | `lib/display.py` | `display.set_attr()` imprime. En el TXT lo pone el sistema |
-| `run_virtual.py` | Prepara `sys.path`, los niveles de log y el reloj de 1 ms. Sin argumento lanza `thread_SLD`. Con `--programa` ejecuta el programa del alumno y, si falla, para la planta |
+| `run_virtual.py` | Prepara `sys.path`, los niveles de log y el reloj de 1 ms. Sin argumento lanza `thread_SLD`; con `--estacion mpo` o `mpo+sld`, también el MPO. Con `--programa` ejecuta el programa del alumno y, si falla, para la planta |
 | `run_sld_virtual.py` | Lo mismo que `run_virtual.py` sin `--programa`. Se mantiene para los comandos del hito 1 |
 | `alumno/plantilla_sld.py`, `alumno/ejemplos/` | Plantilla comentada y ejemplo resuelto para el alumno |
 | `maqueta_manual.py` | Maqueta falsa con teclado. Publica `vio/txt5/in` a 100 Hz |
@@ -132,7 +139,8 @@ py -3.12 -m unittest discover -s virtual/tests -v
 4. Sigue los mismos pasos de la tabla de arriba: `I1`, `I2` = 675 (blanco), `I3` y seis cambios de `C1`.
 5. Para medir los 100 Hz: `py -3.12 virtual/medir_vio.py` (60 s; `--segundos 20` para menos).
 
-- **Solo el TXT 5 está conectado.** Los demás TXT se crean igual, porque `controller.py` crea los 6 al importarse. Son "tontos": las entradas dan `False` o 0 y las salidas no hacen nada.
+- **Solo se conectan los TXT de la estación elegida:** el 5 con `sld` (por defecto), el 3 y el 4 con `mpo`, los tres con `mpo+sld`. Los demás TXT se crean igual, porque `controller.py` crea los 6 al importarse. Son "tontos": las entradas dan `False` o 0 y las salidas no hacen nada.
+- **Aviso «sin procesar imágenes».** Sale si pasan entre 0,15 y 0,5 s sin una imagen `in`. Si se paró Python, `SLD.py` puede haber perdido cuentas de `C1` y la pieza se pasa de su cilindro.
 - **`lib.display` y el namespace package.** `vscode/lib/` no tiene `__init__.py`, y `virtual/lib/` tampoco. Por eso Python junta las dos carpetas en un solo paquete `lib`: `lib.display` sale de `virtual/` y el resto de `vscode/`. **Si algún día se añade `vscode/lib/__init__.py`, esto deja de funcionar.** El plan B es meter el módulo a mano desde el lanzador: `sys.modules["lib.display"] = ...`.
 - **Reloj de 1 ms en Windows.** Por defecto Windows despierta los `sleep` cada unos 15,6 ms. La imagen salía a unos 50 Hz en vez de 100, y `SLD.py` perdía cambios de `C1` (medido: 26 de 30). Los dos scripts piden un reloj de 1 ms (`timeBeginPeriod(1)`) mientras funcionan.
 - **No se escribe nada en `vscode/`.** El lanzador desactiva los `.pyc` (`sys.dont_write_bytecode`).
