@@ -1,6 +1,9 @@
 """Lanzador de la planta virtual: ejecuta un programa de control sobre la librería virtual.
 
-- Sin `--programa`: lanza `thread_SLD` de vscode/lib/SLD.py, sin cambiarlo (hito 1).
+- Sin `--programa`: lanza el código original de la fábrica, sin cambiarlo. Qué estación:
+    --estacion sld      `thread_SLD` de vscode/lib/SLD.py (hito 1, por defecto)
+    --estacion mpo      `thread_MPO` de vscode/lib/MPO.py (M3; TXT 3 y 4)
+    --estacion mpo+sld  las dos a la vez: la pieza pasa del MPO a la SLD (TXT 3, 4 y 5)
 - Con `--programa ruta.py`: ejecuta el programa de un alumno, de arriba abajo,
   igual que el TXT ejecuta un `main.py` de ROBO Pro Coding (`__name__ == "__main__"`).
 
@@ -17,7 +20,7 @@ cerradas), enseña el error y termina con código 1. Sin latido, Unity pasa a
 estado seguro (D006.5). Si el programa acaba o se para con Ctrl+C, también se
 paran las salidas: la cinta nunca se queda en marcha.
 
-Uso:  py -3.12 virtual/run_virtual.py [--programa ruta.py] [--broker localhost] [--puerto 1883] [--log INFO]
+Uso:  py -3.12 virtual/run_virtual.py [--estacion sld|mpo|mpo+sld] [--programa ruta.py] [--broker localhost] [--puerto 1883] [--log INFO]
 """
 
 import argparse
@@ -48,7 +51,14 @@ NIVELES_LOG = {
   "TRACE0_FCL": 4,
   "TRACE_FCL": 0,
   "DEBUG_FCL": 0,
+  # initlog_A2R(2, 0, 0): ejes con finales de carrera (Axes2Ref.py), los usa el MPO
+  "TRACE0_A2R": 2,
+  "TRACE_A2R": 0,
+  "DEBUG_A2R": 0,
 }
+
+# Qué TXT se conectan por vio en cada caso. El resto son tontos (D006.9).
+ESTACIONES = {"sld": {5}, "mpo": {3, 4}, "mpo+sld": {3, 4, 5}}
 
 # Mismo formato que Log.py
 FORMATO_LOG = "%(asctime)s [%(threadName)s] %(levelname)-10s %(funcName)3s %(message)s   #%(filename)3s:%(lineno)d"
@@ -100,7 +110,7 @@ def preparar(args):
   vio.configurar(args.broker, args.puerto)
 
 
-# --- Sin --programa: SLD.py original ---
+# --- Sin --programa: el código original de la fábrica ---
 
 def aplicar_calibracion_de_fabrica(sld, timeout=5.0):
   """Hace lo mismo que FactoryMain.py:102 en el TXT: cargar la calibración después de arrancar thread_SLD.
@@ -122,25 +132,50 @@ def aplicar_calibracion_de_fabrica(sld, timeout=5.0):
   sld.set_calib_data_SLD(None)
 
 
-def lanzar_sld(args):
+def preparar_ejes_mpo():
+  """Lo que FactoryMain.py hace antes de lanzar thread_MPO, y un arreglo para Windows.
+
+  initlib_Axes2Ref() pone la velocidad y los timeouts de los ejes (FactoryMain.py:79). Si un eje
+  no llega a su final de carrera a tiempo, Axes2Ref.py cierra el programa con os._exit(os.EX_OK),
+  y EX_OK solo existe en Linux (el TXT): sin definirlo, en Windows fallaría el hilo y el motor
+  se quedaría en marcha.
+  """
+  if not hasattr(os, "EX_OK"):
+    os.EX_OK = 0
+  from lib.Axes2Ref import initlib_Axes2Ref
+  initlib_Axes2Ref()
+
+
+def lanzar_fabrica(args):
   from fischertechnik import factories
+  factories.usar_controladores(ESTACIONES[args.estacion])
 
   # Importar lib.SLD ejecuta lib.controller: crea las E/S de los 6 TXT y arranca vio.
-  from lib.SLD import thread_SLD
-
   import lib.SLD as sld
 
-  print("SLD virtual en marcha. Broker {}:{}. Ctrl+C para parar.".format(args.broker, args.puerto))
-  hilo = threading.Thread(target=thread_SLD, name="thread_SLD", daemon=True)
-  hilo.start()
-  aplicar_calibracion_de_fabrica(sld)
+  hilos = []
+  if "mpo" in args.estacion:
+    preparar_ejes_mpo()
+    from lib.MPO import thread_MPO
+    hilos.append(threading.Thread(target=thread_MPO, name="thread_MPO", daemon=True))
+  if "sld" in args.estacion:
+    hilos.append(threading.Thread(target=sld.thread_SLD, name="thread_SLD", daemon=True))
+
+  print("{} virtual en marcha. Broker {}:{}. Ctrl+C para parar.".format(
+    args.estacion.upper(), args.broker, args.puerto))
+  for hilo in hilos:
+    hilo.start()
+  if "sld" in args.estacion:
+    aplicar_calibracion_de_fabrica(sld)
   try:
-    while hilo.is_alive():
-      hilo.join(timeout=0.5)
-    print("thread_SLD ha terminado.")
+    # Si se cae un hilo se para todo: es más claro que media fábrica en marcha.
+    while all(hilo.is_alive() for hilo in hilos):
+      hilos[0].join(timeout=0.5)
+    print("{} ha terminado.".format(", ".join(h.name for h in hilos if not h.is_alive())))
   except KeyboardInterrupt:
-    print("Parando la SLD virtual...")
+    print("Parando {} virtual...".format(args.estacion.upper()))
   finally:
+    factories.parar_salidas()
     factories.cerrar()
   return 0
 
@@ -236,7 +271,9 @@ def lanzar_programa(args):
 
 def main(argv=None):
   parser = argparse.ArgumentParser(description="Programa de control sobre la librería fischertechnik virtual")
-  parser.add_argument("--programa", help="programa del alumno (.py). Sin él se lanza SLD.py original")
+  parser.add_argument("--programa", help="programa del alumno (.py). Sin él se lanza el código original de la fábrica")
+  parser.add_argument("--estacion", choices=sorted(ESTACIONES), default="sld",
+                      help="qué estación original se lanza sin --programa (por defecto sld)")
   parser.add_argument("--broker", default="localhost", help="host del broker MQTT (por defecto localhost)")
   parser.add_argument("--puerto", type=int, default=1883, help="puerto del broker (por defecto 1883)")
   parser.add_argument("--log", default="INFO", choices=["WARNING", "INFO", "DEBUG", "TRACE", "TRACE0"],
@@ -246,7 +283,7 @@ def main(argv=None):
   preparar(args)
   if args.programa:
     return lanzar_programa(args)
-  return lanzar_sld(args)
+  return lanzar_fabrica(args)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 """Bornes virtuales del TXT: sensores, actuadores, motores y contadores.
 
 Cada borne pertenece a un controlador. Hay dos casos:
-- Controlador con enlace `vio` (de momento solo el TXT 5): las entradas leen
-  de la última imagen de `vio/txt5/in` y las salidas avisan al enlace al
-  cambiar, para que publique `vio/txt5/out`.
+- Controlador con enlace `vio` (el TXT 5, y los TXT 3 y 4 para el MPO): las
+  entradas leen de la última imagen de `vio/txtN/in` y las salidas avisan al
+  enlace al cambiar, para que publique `vio/txtN/out`.
 - Controlador "tonto" (los demás): las entradas devuelven un valor neutro y
   las salidas guardan el valor sin efecto.
 

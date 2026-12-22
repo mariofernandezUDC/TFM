@@ -10,6 +10,9 @@ Implementa el protocolo de D006 (02-DOCS/wiki/decisiones/D006 Protocolo vio.md):
 - D006.5  `out` se envía cuando cambia alguna salida y además cada 100 ms.
 - D006.7  Mientras las entradas están caducadas, `out` deja de enviarse,
           latido incluido. El latido significa "lazo de control sano".
+- D006.9  Con varios TXT, el lazo sano es GLOBAL: si caducan las entradas de
+          uno, ninguno envía `out`. Un motor de un TXT puede parar con un final
+          de carrera de otro (move2Ref(3): E3 M2 para con E4 I5).
 
 Las lecturas se responden desde memoria (la última imagen recibida). Las
 salidas las guardan los propios bornes; el enlace solo las empaqueta y las
@@ -29,6 +32,7 @@ from paho.mqtt.enums import CallbackAPIVersion
 # Reglas de D006. No son configurables a propósito: D006.6 dice que la regla
 # de 0,5 s no se desactiva ni en pruebas.
 CADUCIDAD_S = 0.5   # D006.3: edad máxima de la imagen de entradas
+HUECO_AVISO_S = 0.15 # Diagnóstico: a 100 Hz, un hueco así entre imágenes ya puede perder cuentas de C1
 LATIDO_S = 0.1      # D006.5: periodo del latido de `out`
 QOS = 0             # Sin confirmación: a 100 Hz el siguiente mensaje ya corrige
 RETAIN = False      # Un `in` retenido sería un dato viejo
@@ -50,8 +54,10 @@ def configurar(host="localhost", puerto=1883):
 class EnlaceVio:
   """Conecta los bornes de un TXT con los topics `vio/txtN/in` y `vio/txtN/out`."""
 
-  def __init__(self, numero_txt, host=None, puerto=None):
+  def __init__(self, numero_txt, host=None, puerto=None, grupo=None):
+    """`grupo`: lista (viva) con los enlaces de toda la planta, para el lazo sano global (D006.9)."""
     self.numero_txt = numero_txt
+    self._grupo = grupo if grupo is not None else [self]
     self.host = host if host is not None else _config["host"]
     self.puerto = puerto if puerto is not None else _config["puerto"]
     self.topic_in = "vio/txt{}/in".format(numero_txt)
@@ -186,9 +192,16 @@ class EnlaceVio:
       imagen[clave] = valor
     # Las claves de más se ignoran.
 
+    ahora = time.monotonic()
+    anterior = self._foto
     with self._cond:
-      self._foto = (imagen, time.monotonic())
+      self._foto = (imagen, ahora)
       self._cond.notify_all()
+    # Solo avisa, no cambia nada. Sirve para saber si una pieza mal clasificada fue por un parón:
+    # si se para Unity la planta también espera; si se para Python, la cinta sigue y se pierden cuentas.
+    if anterior is not None and HUECO_AVISO_S < ahora - anterior[1] <= CADUCIDAD_S:
+      log.warning("TXT %d: %.0f ms sin procesar imágenes de %s (parón de Unity, del broker o de Python).",
+                  self.numero_txt, (ahora - anterior[1]) * 1000, self.topic_in)
 
   def _descartar(self, motivo):
     self._descartes += 1
@@ -208,6 +221,10 @@ class EnlaceVio:
   def lazo_sano(self):
     """El lazo de control está sano si la imagen de entradas está fresca (D006.7)."""
     return self._es_fresca(self._foto)
+
+  def planta_sana(self):
+    """Todos los TXT de la planta tienen entradas frescas (D006.9, lazo sano global)."""
+    return all(enlace.lazo_sano() for enlace in self._grupo)
 
   def leer(self, clave):
     """Devuelve el valor de una entrada. Si la imagen está caducada, espera a una nueva.
@@ -256,8 +273,8 @@ class EnlaceVio:
     with self._lock_out:
       if self._salidas_bloqueadas:
         return
-      # D006.7: sin entradas frescas no se envía nada, ni cambios ni latido.
-      if not self.lazo_sano():
+      # D006.7 y D006.9: sin entradas frescas de TODOS los TXT no se envía nada, ni cambios ni latido.
+      if not self.planta_sana():
         return
       imagen = self.imagen_salidas()
       if solo_si_cambia and imagen == self._ultima_out:
@@ -272,7 +289,7 @@ class EnlaceVio:
     t_caducada = None
     t_latido = 0.0
     while not self._parar.is_set():
-      sano = self.lazo_sano()
+      sano = self.planta_sana()
       ahora = time.monotonic()
       if sano != sano_antes:
         if sano:
@@ -285,9 +302,13 @@ class EnlaceVio:
           t_latido = 0.0   # publica ya, sin esperar al siguiente latido
         else:
           t_caducada = ahora
-          log.warning("TXT %d: imagen de entradas caducada (más de %.1f s). Las lecturas esperan "
-                      "una nueva y %s deja de enviarse (D006.3, D006.7).",
-                      self.numero_txt, CADUCIDAD_S, self.topic_out)
+          if self.lazo_sano():
+            log.warning("TXT %d: han caducado las entradas de otro TXT. %s deja de enviarse (D006.9).",
+                        self.numero_txt, self.topic_out)
+          else:
+            log.warning("TXT %d: imagen de entradas caducada (más de %.1f s). Las lecturas esperan "
+                        "una nueva y %s deja de enviarse (D006.3, D006.7).",
+                        self.numero_txt, CADUCIDAD_S, self.topic_out)
         sano_antes = sano
       if sano and ahora - t_latido >= LATIDO_S:
         self._publicar_salidas(solo_si_cambia=False)

@@ -12,10 +12,22 @@ de los 6 TXT al importarse.
 from fischertechnik import dispositivos as _d
 from fischertechnik import vio as _vio
 
-CONTROLADORES_VIO = {5}   # F0: solo el TXT 5 (SLD), D006
+CONTROLADORES_VIO = {5}   # Por defecto, solo el TXT 5 (SLD), D006
 
 _enlaces = []
 _inicializado = False
+
+
+def usar_controladores(numeros):
+  """Elige qué TXT hablan por `vio` (el resto son tontos). Antes de importar `lib.controller`.
+
+  Hace falta elegir porque el lazo sano es global (D006.9): si se conectara un TXT que
+  nadie simula, nunca llegarían sus entradas y no se movería nada.
+  """
+  global CONTROLADORES_VIO
+  if _enlaces:
+    raise RuntimeError("usar_controladores() tiene que llamarse antes de crear los controladores")
+  CONTROLADORES_VIO = set(numeros)
 
 
 def init():
@@ -80,7 +92,7 @@ class _ControllerFactory:
     # controller.py llama al TXT 0 (master) sin número.
     enlace = None
     if numero in CONTROLADORES_VIO:
-      enlace = _vio.EnlaceVio(numero)
+      enlace = _vio.EnlaceVio(numero, grupo=_enlaces)
       _enlaces.append(enlace)
     return _d.Controlador(numero, enlace)
 
