@@ -486,7 +486,9 @@ namespace PlantaVirtual.Tests
 
         /// <summary>
         /// nivel4 con blanca, roja y azul: 3 bien, 0 mal, 0 en cinta y un ciclo por pieza
-        /// parecido al del test de P2 (2,7 / 4,3 / 5,3 s). Cada pieza se cuenta una sola vez,
+        /// parecido al esperado. Con vMax = 100 mm/s eran 2,7 / 4,3 / 5,3 s (P2); con los 46,6 mm/s de V6
+        /// la parte de cinta tarda 2,146 veces más: 5,6 / 8,1 / 10,2 s (roja y azul llevan ≈ 1 s fijo, porque
+        /// el programa aún está recogiendo el cilindro de la anterior). Cada pieza se cuenta una sola vez,
         /// aunque su barrera de rampa siga tapada los frames siguientes.
         /// </summary>
         [UnityTest]
@@ -518,7 +520,7 @@ namespace PlantaVirtual.Tests
             Assert.AreEqual(0, (int)Leer(resultado, "enCinta"), "Piezas en cinta");
             var llegadas = ((IEnumerable)Leer(resultado, "Llegadas")).Cast<object>().ToList();
             Assert.AreEqual(3, llegadas.Count, "Cada pieza se cuenta una sola vez");
-            var esperados = new[] { 2.7f, 4.3f, 5.3f };
+            var esperados = new[] { 5.6f, 8.1f, 10.2f };
             for (int i = 0; i < 3; i++)
             {
                 float ciclo = (float)Leer(llegadas[i], "ciclo_s");
