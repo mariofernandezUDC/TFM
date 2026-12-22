@@ -1,4 +1,4 @@
-// VirtualIO_TXTEditor.cs · Inspector de VirtualIO_TXT (F0.6).
+// VirtualIO_TXTEditor.cs · Inspector de los puentes vio: VirtualIO_TXT, TXT3 y TXT4 (F0.6).
 // Igual que el normal, pero en modo "Planta" las entradas se ven en gris y no se
 // pueden editar: las escribe la planta virtual. En modo "Manual" se editan como siempre.
 
@@ -6,14 +6,14 @@ using UnityEditor;
 
 namespace PlantaVirtual
 {
-    [CustomEditor(typeof(VirtualIO_TXT))]
+    [CustomEditor(typeof(PuenteVio), true)] // true: vale para todas las clases hijas
     public class VirtualIO_TXTEditor : Editor
     {
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
             var origen = serializedObject.FindProperty("origenEntradas");
-            bool modoPlanta = origen.enumValueIndex == (int)VirtualIO_TXT.OrigenEntradas.Planta;
+            bool modoPlanta = origen.enumValueIndex == (int)PuenteVio.OrigenEntradas.Planta;
 
             var it = serializedObject.GetIterator();
             bool entrar = true;
@@ -25,7 +25,7 @@ namespace PlantaVirtual
                     EditorGUILayout.PropertyField(it, true);
             }
             if (modoPlanta)
-                EditorGUILayout.HelpBox("Modo Planta: las entradas las escribe SLD_Planta. Cambia a Manual para editarlas a mano.", MessageType.Info);
+                EditorGUILayout.HelpBox("Modo Planta: las entradas las escribe la planta (SLD_Planta o MPO_Planta). Cambia a Manual para editarlas a mano.", MessageType.Info);
 
             serializedObject.ApplyModifiedProperties();
             if (UnityEngine.Application.isPlaying) Repaint();
