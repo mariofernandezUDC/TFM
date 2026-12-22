@@ -44,25 +44,33 @@ namespace PlantaVirtual
         /// <summary>Apunta una línea "estado" si cambió alguna E/S desde la última vez.</summary>
         public void Muestrear(double t, EntradasTXT5 e, SalidasTXT5 s, bool seguro)
         {
+            if (activo) Muestrear(t, Firma(e, s, seguro));
+        }
+
+        /// <summary>Lo mismo para cualquier estación: 'firma' son sus E/S separadas por punto y coma.</summary>
+        public void Muestrear(double t, string firma)
+        {
             if (!activo) return;
-            string firma = Firma(e, s, seguro);
             if (firma == _firmaAnterior) return;
             _firmaAnterior = firma;
             Anadir(t, "estado", firma, "");
         }
 
         /// <summary>Apunta un evento con texto libre (sin punto y coma).</summary>
-        public void Evento(double t, EntradasTXT5 e, SalidasTXT5 s, bool seguro, string detalle)
+        public void Evento(double t, EntradasTXT5 e, SalidasTXT5 s, bool seguro, string detalle) =>
+            Evento(t, Firma(e, s, seguro), detalle);
+
+        public void Evento(double t, string firma, string detalle)
         {
             ultimoEvento = $"{t.ToString("F3", Inv)} s · {detalle}";
             if (!activo) return;
-            Anadir(t, "evento", Firma(e, s, seguro), detalle.Replace(';', ','));
+            Anadir(t, "evento", firma, detalle.Replace(';', ','));
         }
 
-        public string Volcar(string ruta)
+        public string Volcar(string ruta, string cabecera = Cabecera)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(ruta));
-            var sb = new StringBuilder(Cabecera).Append('\n');
+            var sb = new StringBuilder(cabecera).Append('\n');
             foreach (var l in _lineas) sb.Append(l).Append('\n');
             File.WriteAllText(ruta, sb.ToString(), new UTF8Encoding(false));
             return ruta;
@@ -79,6 +87,6 @@ namespace PlantaVirtual
             $"{B(e.I1)};{e.I2};{B(e.I3)};{B(e.I6)};{B(e.I7)};{B(e.I8)};{B(e.C1)};" +
             $"{s.M1_speed};{s.M1_dir};{B(s.M1_running)};{B(s.O5)};{B(s.O6)};{B(s.O7)};{B(s.O8)};{B(seguro)}";
 
-        private static string B(bool b) => b ? "1" : "0";
+        public static string B(bool b) => b ? "1" : "0";
     }
 }

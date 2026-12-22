@@ -233,6 +233,25 @@ namespace PlantaVirtual
             return true;
         }
 
+        /// <summary>
+        /// Traspaso desde otra estación (M3): la pieza pasa de la cinta de salida del MPO al inicio de
+        /// esta. false si el sitio está ocupado; entonces se queda donde estaba.
+        /// </summary>
+        public bool RecibirPieza(Pieza pieza)
+        {
+            if (!enabled || _contenedor == null || pieza == null || pieza.estado != EstadoPieza.EnCinta) return false;
+            foreach (var otra in _piezas)
+                if (otra != null && otra.estado == EstadoPieza.EnCinta && otra.posicion_mm < parametros.diametroPieza)
+                    return false;
+            pieza.transform.SetParent(_contenedor, true);
+            pieza.posicion_mm = 0f;
+            pieza.lateral_mm = 0f;
+            pieza.altura_mm = parametros.alturaPieza * 0.5f;
+            _piezas.Add(pieza);
+            Evento($"recibida {pieza.name} de otra estación");
+            return true;
+        }
+
         public void QuitarTodas()
         {
             foreach (var p in _piezas) if (p != null) Destroy(p.gameObject);
@@ -240,15 +259,8 @@ namespace PlantaVirtual
             Evento("quitar todas");
         }
 
-        private void ColocarEnMundo(Pieza p)
-        {
-            Vector3 centro = cinta.PuntoMundo(p.posicion_mm, p.lateral_mm, p.altura_mm);
-            Transform t = p.transform;
-            t.rotation = Quaternion.identity;
-            // La malla no tiene el origen en su centro: se corrige con el centro de sus bounds.
-            Vector3 desfase = mallaPieza != null ? t.TransformVector(mallaPieza.bounds.center) : Vector3.zero;
-            t.position = centro - desfase;
-        }
+        private void ColocarEnMundo(Pieza p) =>
+            p.ColocarCentro(cinta.PuntoMundo(p.posicion_mm, p.lateral_mm, p.altura_mm));
 
         private void LeerTeclas()
         {

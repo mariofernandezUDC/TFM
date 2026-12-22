@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 533b1a2a56cbee4429bdc8d5333a1a76, type: 3}
+  m_Name: ParametrosMPO
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.ParametrosMPO
+  vMaxBandeja:
+    valor: 19.9
+    unidad: mm/s
+    provisional: 1
+    origen: "Grabaci\xF3n real: 52,4 mm en 2,81/2,61/2,71 s (entrar) y 2,63/2,49/2,60
+      s (salir). Media 2,64 s."
+  carreraBandeja:
+    valor: 52.4
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: de posPlataformaFuera a posPlataformaDentro (ControladorHorno_mqtt),
+      sobre el eje z.'
+  vMaxBrazo:
+    valor: 20.4
+    unidad: mm/s
+    provisional: 1
+    origen: "Grabaci\xF3n real: 197 mm en 9,61/9,98/9,87 s (hacia el horno) y 9,42/9,59/9,40
+      s (hacia la mesa). Media 9,64 s."
+  carreraBrazo:
+    valor: 197
+    unidad: mm
+    provisional: 1
+    origen: "Escena: de zTurntable a zHorno (ControladorBrazoMPO), \xD7 100."
+  bajadaBrazo:
+    valor: 26.8
+    unidad: mm
+    provisional: 1
+    origen: "Escena: de xReposo a xPickup (ControladorBrazoMPO), \xD7 100. La ventosa
+      queda justo sobre la pieza."
+  vMaxMesa:
+    valor: 113
+    unidad: "\xB0/s"
+    provisional: 1
+    origen: "Grabaci\xF3n real: brazo \u2192 fresa en 1,73/1,50/1,52 s y fresa \u2192
+      cinta en 0,61/0,78/0,85 s."
+  anguloFresa:
+    valor: 176.85
+    unidad: "\xB0"
+    provisional: 1
+    origen: 'Escena: TurntableSierra (ControladorTurntableMPO_mqtt).'
+  anguloCinta:
+    valor: 267.18
+    unidad: "\xB0"
+    provisional: 1
+    origen: 'Escena: TurntableCinta (ControladorTurntableMPO_mqtt).'
+  zonaFinalFresa:
+    valor: 4
+    unidad: "\xB0"
+    provisional: 1
+    origen: "Suposici\xF3n: I2 est\xE1 cerrado a \xB1 este \xE1ngulo de la fresa.
+      La mesa pasa de largo si nadie la para."
+  sobrecarrera:
+    valor: 1
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: lo que la bandeja y el brazo pueden pasarse tras tocar
+      el final de carrera antes del tope."
+  sobrecarreraMesa:
+    valor: 2
+    unidad: "\xB0"
+    provisional: 1
+    origen: "Suposici\xF3n: lo mismo, para la mesa."
+  tiempoPresion:
+    valor: 0.2
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n, igual que en la SLD. Tiene que ser < 0,4 s, lo que espera
+      eject() con el compresor encendido (MPO.py)."
+  tiempoPuerta:
+    valor: 0.5
+    unidad: s
+    provisional: 1
+    origen: "Escena: duracionMovimientoPuerta, ajustada a ojo por Adri\xE1n."
+  carreraPuerta:
+    valor: 22.8
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: de posPuertaCerrada a posPuertaAbierta (eje y).'
+  tiempoBajadaBrazo:
+    valor: 0.2
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n. Tiene que ser < 0,4 s, lo que espera release() antes
+      de soltar (MPO.py)."
+  tiempoExpulsor:
+    valor: 0.05
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n. Tiene que ser < 0,1 s, el pulso de la v\xE1lvula en eject()
+      (MPO.py)."
+  tiempoRetornoExpulsor:
+    valor: 0.15
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n: retorno por muelle, como en la SLD."
+  carreraExpulsor:
+    valor: 24.5
+    unidad: mm
+    provisional: 1
+    origen: "Escena: de posEjectRetraido a posEjectExtendido (ControladorTurntableMPO_mqtt),
+      \xD7 100."
+  velocidadDeslizamiento:
+    valor: 300
+    unidad: mm/s
+    provisional: 1
+    origen: "Suposici\xF3n: tras el golpe del expulsor, la pieza se desliza a esta
+      velocidad hasta el eje de la cinta (\u2248 26 mm)."
+  toleranciaAgarre:
+    valor: 10
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: la ventosa agarra si su centro est\xE1 a menos de esta
+      distancia (en planta) del centro de la pieza."
+  toleranciaApoyo:
+    valor: 12.5
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: al soltarla, la pieza se queda en la bandeja o en la
+      mesa si cae a menos de esta distancia del centro del plato. Si no, se cae."
+  toleranciaExpulsion:
+    valor: 10
+    unidad: "\xB0"
+    provisional: 1
+    origen: "Suposici\xF3n: el expulsor solo deja la pieza en la cinta si la mesa
+      est\xE1 a menos de este \xE1ngulo de la cinta."
+  vMaxCinta:
+    valor: 46.6
+    unidad: mm/s
+    provisional: 1
+    origen: "La misma que la cinta de la SLD (calibrada en V6). Coincide con la grabaci\xF3n
+      real: de cinta ON a I4 en 1,05/1,43/1,09 s."
+  longitudCinta:
+    valor: 134.8
+    unidad: mm
+    provisional: 1
+    origen: "Escena: tama\xF1o z de CintaTransportadora_EntradaSLD."
+  anchoCinta:
+    valor: 29.5
+    unidad: mm
+    provisional: 1
+    origen: "Escena: tama\xF1o x de la misma malla."
+  posI4:
+    valor: 105.6
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: centro de SensorSalidaCinta (z 2,2638), desde el inicio de la
+      cinta.'
+  alturaHaz:
+    valor: 7.2
+    unidad: mm
+    provisional: 1
+    origen: "Altura de los haces de I4 e I5 sobre la superficie de apoyo. I4: escena.
+      I5: suposici\xF3n; en la escena el haz queda a 15,8 mm del plato y pasar\xEDa
+      por encima de la pieza (12,5 mm)."
+  medioHaz:
+    valor: 35
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: distancia del centro a cada extremo del haz."
+  diametroPieza:
+    valor: 25
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: malla de PiezaBase.prefab, como en la SLD.'
+  alturaPieza:
+    valor: 12.5
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: malla de PiezaBase.prefab, como en la SLD.'
+  velocidadFresa:
+    valor: 512
+    unidad: "\xB0/s"
+    provisional: 1
+    origen: "Escena: VelocidadSierra, ajustada a ojo por Adri\xE1n."

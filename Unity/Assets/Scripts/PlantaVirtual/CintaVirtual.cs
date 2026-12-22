@@ -9,7 +9,8 @@
 // recibe de fuera, de ParametrosSLD, para tener los valores en un solo sitio.
 //
 // En los dos extremos hay un tope (suposición): la pieza no se cae de la cinta,
-// se queda parada contra el final.
+// se queda parada contra el final. Si la cinta sigue en otra (la del MPO en la de la
+// SLD), topeFinal = false: la pieza llega hasta el borde y la planta la traspasa.
 
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,6 +23,8 @@ namespace PlantaVirtual
         public Transform objetoCinta;
         [Tooltip("Sentido CW en el mundo: del inicio (entrada) hacia el final. Suposición: +z en la SLD.")]
         public Vector3 eje = Vector3.forward;
+        [Tooltip("true: la pieza para contra el final. false: llega hasta el borde, para pasar a otra cinta (MPO → SLD).")]
+        public bool topeFinal = true;
 
         [Header("Calculado al empezar")]
         [SoloLectura] public Vector3 inicioMundo;
@@ -71,11 +74,12 @@ namespace PlantaVirtual
             float ds = v * dt;
             recorrido_mm += ds;
 
+            float final_mm = topeFinal ? _longitud_mm - radioPieza_mm : _longitud_mm;
             foreach (var p in piezas)
             {
                 if (p == null || p.estado != EstadoPieza.EnCinta || !EstaEncima(p)) continue;
                 // Topes en los dos extremos (suposición).
-                p.posicion_mm = Mathf.Clamp(p.posicion_mm + ds, 0f, _longitud_mm - radioPieza_mm);
+                p.posicion_mm = Mathf.Clamp(p.posicion_mm + ds, 0f, final_mm);
             }
         }
 

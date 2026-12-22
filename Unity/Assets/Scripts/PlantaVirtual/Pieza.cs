@@ -10,6 +10,10 @@
 //   EnCinta ──(la empuja un cilindro)──▶ Empujada ──(cae en una rampa)──▶ EnRampa
 //      Empujada retorna a EnCinta si el empuje termina antes de alcanzar el borde.
 //      cualquier estado ──(Quitar todas)──▶ se destruye
+//
+// En el MPO (M3) hay estados propios, porque la pieza va pegada a lo que la lleva:
+//   EnBandeja ⇄ EnVentosa ⇄ EnMesa ──(expulsor)──▶ Deslizando ──▶ EnCinta (la de salida, y después la SLD)
+//      si algo la suelta donde no hay apoyo ──▶ Caida
 
 using UnityEngine;
 
@@ -19,7 +23,8 @@ namespace PlantaVirtual
 
     public enum ResultadoCaptura { SinIntento, EnCurso, Capturada, NoCapturada }
 
-    public enum EstadoPieza { EnCinta, Empujada, EnRampa }
+    // Los valores nuevos van al final: Unity guarda los enum por su número.
+    public enum EstadoPieza { EnCinta, Empujada, EnRampa, EnBandeja, EnVentosa, EnMesa, Deslizando, Caida }
 
     [DisallowMultipleComponent]
     public class Pieza : MonoBehaviour
@@ -33,6 +38,9 @@ namespace PlantaVirtual
         public float lateral_mm;
         [SoloLectura, Tooltip("Altura del centro de la pieza sobre la superficie de la cinta, en mm")]
         public float altura_mm;
+
+        [SoloLectura, Tooltip("MPO: lo que lleva la pieza (bandeja, ventosa o mesa)")] public Transform portador;
+        [SoloLectura, Tooltip("MPO: centro de la pieza en coordenadas del portador")] public Vector3 centroEnPortador;
 
         [SoloLectura] public ResultadoCaptura resultadoCaptura;
         [SoloLectura] public ColorPieza cilindroIntentado;
@@ -64,12 +72,32 @@ namespace PlantaVirtual
             }
         }
 
+        /// <summary>Estado con el que nace la pieza (EnCinta en la SLD, EnBandeja en el MPO). Solo antes de moverla.</summary>
+        public void EmpezarEn(EstadoPieza inicial) => estado = inicial;
+
+        /// <summary>Coloca el centro de la malla en un punto del mundo (la malla no tiene el origen en su centro).</summary>
+        public void ColocarCentro(Vector3 centro)
+        {
+            var filtro = GetComponent<MeshFilter>();
+            transform.rotation = Quaternion.identity;
+            Vector3 desfase = filtro != null && filtro.sharedMesh != null
+                ? transform.TransformVector(filtro.sharedMesh.bounds.center) : Vector3.zero;
+            transform.position = centro - desfase;
+        }
+
         /// <summary>Cambia de estado. Solo se permiten los pasos del diagrama de arriba.</summary>
         public bool CambiarEstado(EstadoPieza nuevo)
         {
-            bool permitido =
-                (estado == EstadoPieza.EnCinta && nuevo == EstadoPieza.Empujada) ||
-                (estado == EstadoPieza.Empujada && (nuevo == EstadoPieza.EnRampa || nuevo == EstadoPieza.EnCinta));
+            bool permitido = estado switch
+            {
+                EstadoPieza.EnCinta => nuevo == EstadoPieza.Empujada,
+                EstadoPieza.Empujada => nuevo == EstadoPieza.EnRampa || nuevo == EstadoPieza.EnCinta,
+                EstadoPieza.EnBandeja => nuevo == EstadoPieza.EnVentosa,
+                EstadoPieza.EnVentosa => nuevo == EstadoPieza.EnMesa || nuevo == EstadoPieza.EnBandeja || nuevo == EstadoPieza.Caida,
+                EstadoPieza.EnMesa => nuevo == EstadoPieza.EnVentosa || nuevo == EstadoPieza.Deslizando || nuevo == EstadoPieza.Caida,
+                EstadoPieza.Deslizando => nuevo == EstadoPieza.EnCinta,
+                _ => false,
+            };
             if (!permitido)
             {
                 Debug.LogWarning($"[Pieza] {name}: paso no permitido {estado} → {nuevo}.");
