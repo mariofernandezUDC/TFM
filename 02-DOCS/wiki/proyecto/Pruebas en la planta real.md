@@ -60,7 +60,7 @@ Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`
 | ⭐ | ¿Dónde cae la pieza en la **salida**? | la ventosa llega a 18 mm del centro y la pieza se centra sola | foto desde arriba al soltarla. Es donde peor cuadra la escena |
 | ⭐ | Tensión del sensor de color para cada pieza | 675 / 1225 / 1650 mV (centro de cada rango) | consola del TXT. La roja es la delicada: su rango solo tiene 150 mV |
 | | Tensión sin pieza delante | 2500 mV (suposición) | consola del TXT |
-| | Lectura y escritura del chip | instantánea; en la grabación el robot está parado 7,6 s | cronometrar en el vídeo, al guardar y al sacar |
+| | Lectura y escritura del chip | imita a julio: 1,1 s en detectarlo y un primer intento que falla (3,6 s más la espera) | cronometrar en el vídeo, al guardar y al sacar |
 | | ¿A qué distancia agarra la ventosa? | 17,5 mm de lado y 12 mm de alto | mirar si toca la pieza en la entrada, la caja y las tres rampas |
 | | ¿Cuánto tarda en agarrar y soltar? | 0,2 s | vídeo |
 | | Tiempo en subir hasta arriba al arrancar | ≈ 5,5 s, y el programa se para a los 7 s | cronometrar desde la posición de aparcado |

@@ -30,7 +30,7 @@ Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es un
 | `decisiones/` | Por qué se hizo cada cosa (D001, D002…). Imprescindible para la defensa |
 | `diario/` | Una nota por sesión de trabajo |
 | `guia/` | Paso a paso por fases: qué hacer, dónde y cómo comprobarlo |
-| `memoria/` | Estructura de la memoria del TFM enlazada con las notas |
+| `memoria/` | Estructura de la memoria del TFM enlazada con las notas, y borradores base del método y de la clasificadora |
 | `plantillas/` | Plantillas para notas nuevas |
 | `harness/` | Configuración del asistente (perfil, plan instalado). No son decisiones del TFM |
 

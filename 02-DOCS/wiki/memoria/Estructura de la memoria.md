@@ -17,4 +17,6 @@ Cada capítulo enlaza con las notas que lo alimentan. Cuando llegue el momento d
 9. **Conclusiones y trabajo futuro**
 - **Anexos:** [[Inventario de E-S]], protocolo `vio`, guía del alumno, declaración de uso de IA ([[D003 Forma de trabajo con Claude]])
 
+**Borradores base** (material para que Mario lo escriba con sus palabras): [[Borrador - Método]] (capítulos 4 y 8) y [[Borrador - Clasificadora (SLD)]] (capítulos 5 y 8).
+
 Cronología del desarrollo: notas de `diario/`.
