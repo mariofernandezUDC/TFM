@@ -16,6 +16,9 @@
 //      si algo la suelta donde no hay apoyo ──▶ Caida
 //
 // En el HBW la pieza va dentro de una caja (EnCaja) y no cambia de estado: se mueve la caja.
+//
+// El robot (VGR) la lleva de una estación a otra, siempre pasando por su ventosa:
+//   EnEntrada, EnCaja, EnRampa, EnSalida ──▶ EnVentosa ──▶ EnCaja, EnBandeja, EnSalida, EnEntrada, EnCesta (no válida) o Caida
 
 using UnityEngine;
 
@@ -26,7 +29,7 @@ namespace PlantaVirtual
     public enum ResultadoCaptura { SinIntento, EnCurso, Capturada, NoCapturada }
 
     // Los valores nuevos van al final: Unity guarda los enum por su número.
-    public enum EstadoPieza { EnCinta, Empujada, EnRampa, EnBandeja, EnVentosa, EnMesa, Deslizando, Caida, EnCaja }
+    public enum EstadoPieza { EnCinta, Empujada, EnRampa, EnBandeja, EnVentosa, EnMesa, Deslizando, Caida, EnCaja, EnEntrada, EnSalida, EnCesta }
 
     [DisallowMultipleComponent]
     public class Pieza : MonoBehaviour
@@ -52,6 +55,9 @@ namespace PlantaVirtual
 
         public ColorPieza ColorReal => colorReal;
 
+        /// <summary>Número del chip NFC. 14 cifras, como los de verdad: con 8, VGR.py la tomaría por la tarjeta que vacía el almacén.</summary>
+        public string Uid { get; private set; }
+
         /// <summary>Fija el color real y el aspecto. Solo se puede llamar una vez.</summary>
         public void Inicializar(ColorPieza color, Material materialBase)
         {
@@ -62,6 +68,7 @@ namespace PlantaVirtual
             }
             _inicializada = true;
             colorReal = color;
+            Uid = "04" + System.Guid.NewGuid().ToString("N").Substring(0, 12);
 
             var renderer = GetComponent<MeshRenderer>();
             if (renderer != null && materialBase != null)
@@ -95,7 +102,10 @@ namespace PlantaVirtual
                 EstadoPieza.EnCinta => nuevo == EstadoPieza.Empujada,
                 EstadoPieza.Empujada => nuevo == EstadoPieza.EnRampa || nuevo == EstadoPieza.EnCinta,
                 EstadoPieza.EnBandeja => nuevo == EstadoPieza.EnVentosa,
-                EstadoPieza.EnVentosa => nuevo == EstadoPieza.EnMesa || nuevo == EstadoPieza.EnBandeja || nuevo == EstadoPieza.Caida,
+                EstadoPieza.EnVentosa => nuevo == EstadoPieza.EnMesa || nuevo == EstadoPieza.EnBandeja || nuevo == EstadoPieza.Caida ||
+                                         nuevo == EstadoPieza.EnCaja || nuevo == EstadoPieza.EnSalida || nuevo == EstadoPieza.EnEntrada ||
+                                         nuevo == EstadoPieza.EnCesta,
+                EstadoPieza.EnEntrada or EstadoPieza.EnSalida or EstadoPieza.EnCaja or EstadoPieza.EnRampa => nuevo == EstadoPieza.EnVentosa,
                 EstadoPieza.EnMesa => nuevo == EstadoPieza.EnVentosa || nuevo == EstadoPieza.Deslizando || nuevo == EstadoPieza.Caida,
                 EstadoPieza.Deslizando => nuevo == EstadoPieza.EnCinta,
                 _ => false,

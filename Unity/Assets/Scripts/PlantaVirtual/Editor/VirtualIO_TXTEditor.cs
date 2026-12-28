@@ -25,7 +25,7 @@ namespace PlantaVirtual
                     EditorGUILayout.PropertyField(it, true);
             }
             if (modoPlanta)
-                EditorGUILayout.HelpBox("Modo Planta: las entradas las escribe la planta (SLD_Planta o MPO_Planta). Cambia a Manual para editarlas a mano.", MessageType.Info);
+                EditorGUILayout.HelpBox("Modo Planta: las entradas las escribe la planta de su estación. Cambia a Manual para editarlas a mano.", MessageType.Info);
 
             serializedObject.ApplyModifiedProperties();
             if (UnityEngine.Application.isPlaying) Repaint();

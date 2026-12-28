@@ -9,9 +9,11 @@
 // Aquí cada apoyo (los 9 huecos y la cinta) tiene una altura. Con la horquilla extendida y alineada,
 // si cruza esa altura subiendo coge la caja, y si la cruza bajando la deja. Todo cinemático.
 //
-// El VGR virtual aún no existe. Mientras tanto hay un «VGR fingido»: los pedidos salen de aquí
-// (teclas 7, 8 y 9 para guardar blanca, roja y azul; con Mayús, para sacarlas), los atiende
-// virtual/vgr_fingido.py, y la pieza aparece o desaparece cuando la caja espera fuera.
+// Quién pone y quita las piezas de la caja que espera fuera:
+//   - VGR_Planta, si su programa está en marcha (--estacion vgr+hbw o fabrica). Mayús + 7, 8 y 9 piden
+//     una pieza blanca, roja o azul; sin Mayús, VGR_Planta la deja en la entrada.
+//   - Si no (--estacion hbw), un «VGR fingido»: las mismas teclas piden guardar o sacar, lo atiende
+//     virtual/vgr_fingido.py, y la pieza aparece o desaparece sola.
 //
 // Mismo paso de simulación que la SLD: 5 ms como máximo, y 20 ms como máximo por frame.
 
@@ -47,6 +49,7 @@ namespace PlantaVirtual
         [Header("Referencias")]
         public ParametrosHBW parametros;
         public VirtualIO_TXT1 io;
+        [Tooltip("El robot. Con su programa en marcha, sustituye al VGR fingido")] public VGR_Planta vgr;
         [Tooltip("Cinta de entrada y salida. Su inicio es el extremo de dentro (I4) y CW lleva hacia fuera (I1)")] public CintaVirtual cinta;
 
         [Header("Objetos de la escena (guardados con los tres ejes en 0)")]
@@ -67,7 +70,7 @@ namespace PlantaVirtual
         public EjeVirtual ejeHorquilla = new EjeVirtual("horquilla");
 
         [Header("VGR fingido")]
-        [Tooltip("Pone y quita la pieza cuando la caja espera fuera. Desactivarlo cuando exista el VGR virtual")] public bool vgrFingido = true;
+        [Tooltip("Sin el programa del VGR, pone y quita la pieza cuando la caja espera fuera")] public bool vgrFingido = true;
         [SoloLectura] public int pedidosPendientes;
 
         [Header("Diagnóstico")]
@@ -90,6 +93,7 @@ namespace PlantaVirtual
         private int _contadorPiezas;
 
         public CajaVirtual CajaEnHorquilla => _llevada;
+        private bool HayVgr => vgr != null && vgr.Conectado;
 
         void Start()
         {
@@ -319,7 +323,7 @@ namespace PlantaVirtual
         /// <summary>Pide guardar o sacar una pieza. false si no se puede (almacén lleno de ese color, o no hay ninguna).</summary>
         public bool Pedir(bool guardar, ColorPieza color)
         {
-            if (!Application.isPlaying || !vgrFingido) return false;
+            if (!Application.isPlaying || !(HayVgr ? !guardar : vgrFingido)) return false;   // con el VGR, guardar es dejarla en la entrada
             if (io.estadoSeguro)
             {
                 Debug.LogWarning("[HBW_Planta] No hay programa: lanza antes  py -3.12 virtual/run_virtual.py --estacion hbw");
@@ -335,14 +339,14 @@ namespace PlantaVirtual
             }
             string c3 = color == ColorPieza.Blanca ? "WHITE" : color == ColorPieza.Roja ? "RED" : "BLUE";
             if (!io.Publicar(TopicPedidos, $"{{\"accion\": \"{(guardar ? "guardar" : "sacar")}\", \"color\": \"{c3}\"}}")) return false;
-            _pedidos.Enqueue(new Pedido { guardar = guardar, color = color });
+            if (!HayVgr) _pedidos.Enqueue(new Pedido { guardar = guardar, color = color });
             Evento($"pedido: {(guardar ? "guardar" : "sacar")} {color}");
             return true;
         }
 
         private void VgrFingido(float dt)
         {
-            if (io.estadoSeguro) _pedidos.Clear();       // sin programa nadie los va a atender
+            if (io.estadoSeguro || HayVgr) _pedidos.Clear();       // sin programa nadie los va a atender
             pedidosPendientes = _pedidos.Count;
             if (!vgrFingido || _pedidos.Count == 0) return;
             Pedido q = _pedidos.Peek();
@@ -368,6 +372,31 @@ namespace PlantaVirtual
             c.pieza = null;
         }
 
+        // ── VGR virtual ───────────────────────────────────────────────────────
+
+        /// <summary>El VGR coge la pieza de la caja que está en la cinta, si alcanza su centro. null si no hay.</summary>
+        public Pieza DarPieza(System.Predicate<Vector3> alcanza)
+        {
+            CajaVirtual c = cajas.Find(x => x.estado == EstadoCaja.EnCinta && x.pieza != null && alcanza(CentroPieza(x)));
+            if (c == null) return null;
+            Pieza pieza = c.pieza;
+            c.pieza = null;
+            Evento($"{c.nombre}: el VGR se lleva la pieza {pieza.ColorReal}");
+            return pieza;
+        }
+
+        /// <summary>El VGR deja una pieza en la caja vacía que está en la cinta. false si no hay ninguna cerca.</summary>
+        public bool RecibirPieza(Pieza pieza, System.Predicate<Vector3> cerca)
+        {
+            CajaVirtual c = cajas.Find(x => x.estado == EstadoCaja.EnCinta && x.pieza == null && cerca(CentroPieza(x)));
+            if (c == null || !pieza.CambiarEstado(EstadoPieza.EnCaja)) return false;
+            pieza.transform.SetParent(transform, true);
+            c.pieza = pieza;
+            Colocar(c);
+            Evento($"{c.nombre}: el VGR deja una pieza {pieza.ColorReal}");
+            return true;
+        }
+
         private Pieza CrearPieza(ColorPieza color)
         {
             var go = new GameObject($"Pieza{color}_HBW{++_contadorPiezas}");
@@ -375,6 +404,7 @@ namespace PlantaVirtual
             go.transform.localScale = Vector3.one * escalaMallaPieza;
             go.AddComponent<MeshFilter>().sharedMesh = mallaPieza;
             go.AddComponent<MeshRenderer>();
+            go.AddComponent<BoxCollider>(); // para las barreras de las demás estaciones, si se la lleva el VGR
             var pieza = go.AddComponent<Pieza>();
             pieza.Inicializar(color, materialPieza);
             pieza.EmpezarEn(EstadoPieza.EnCaja);

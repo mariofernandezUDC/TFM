@@ -1,10 +1,12 @@
-// PlantaHBWTest.cs · Tests de PlayMode del almacén virtual (HBW).
+// PlantaHBWTest.cs · Tests de PlayMode del almacén virtual (HBW) y del robot (VGR).
 //
 // Encoder_*            El eje con encoder solo: para en el paso exacto, cuenta igual en los dos
 //                      sentidos, no cuenta contra el tope y se pone a cero con cada orden (D006.10).
 // Out_*                Un out del TXT 1 sin distance u orden no se acepta.
 // Hbw_GuardaYSaca…     Ciclo completo con el HBW.py original: guarda una pieza roja y la saca.
 //                      Tarda ~100 s y necesita Mosquitto en el 1883.
+// Vgr_DeLaEntrada…     Ciclo completo con VGR.py, DPS.py y HBW.py originales: una pieza roja va de la entrada
+//                      al almacén y, al pedirla, al horno. Tarda ~140 s.
 //
 // Usa reflexión por lo mismo que LanzadorProgramaTest.cs.
 
@@ -99,6 +101,20 @@ namespace PlantaVirtual.Tests
                 Assert.IsNull(LeerOut(malo, out _), malo);
         }
 
+        [Test]
+        public void OutDelVgr_LeeLosTresEjesYLaVentosa()
+        {
+            string Eje(string clave, int orden) => $"\"{clave}\":{{\"speed\":512,\"dir\":\"CW\",\"running\":true,\"distance\":107,\"orden\":{orden}}}";
+            string bueno = $"{{{Eje("M1", 1)},{Eje("M2", 2)},{Eje("M3", 3)},\"O7\":true,\"O8\":false}}";
+            MethodInfo leer = Tipo("VirtualIO_TXT2").GetMethod("LeerSalidas");
+            object s = leer.Invoke(null, new object[] { bueno, null });
+            Assert.IsNotNull(s);
+            Assert.AreEqual(3, (int)Leer(Leer(s, "M3"), "orden"));
+            Assert.IsTrue((bool)Leer(s, "O7"));
+            Assert.IsFalse((bool)Leer(s, "O8"));
+            Assert.IsNull(leer.Invoke(null, new object[] { bueno.Replace(",\"O8\":false", ""), null }), "sin O8");
+        }
+
         private static object LeerOut(string json, out string motivo)
         {
             var args = new object[] { json, null };
@@ -122,26 +138,8 @@ namespace PlantaVirtual.Tests
         [Timeout(240000)]
         public IEnumerator Hbw_GuardaYSacaUnaPiezaRoja_ConElProgramaOriginal()
         {
-            LogAssert.ignoreFailingMessages = true;    // la escena de Adrián escribe errores de MQTT sin configurar
-#if UNITY_EDITOR
-            var carga = EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Scenes/PlantaVirtual.unity", new LoadSceneParameters(LoadSceneMode.Single));
-            while (!carga.isDone) yield return null;
-#endif
-            yield return null;
-            object planta = Object.FindFirstObjectByType(Tipo("HBW_Planta"));
-            Assert.IsNotNull(planta, "No hay HBW_Planta en la escena");
-            object io = Leer(planta, "io");
-
-            var inicio = new ProcessStartInfo(RutaPython(), "virtual/run_virtual.py --estacion hbw")
-            {
-                WorkingDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..")),
-                UseShellExecute = false, CreateNoWindow = true,
-            };
-            inicio.EnvironmentVariables["PYTHONDONTWRITEBYTECODE"] = "1";
-            _python = Process.Start(inicio);
-            yield return Esperar(() => !(bool)Leer(io, "estadoSeguro"), 20f, "No llega el latido de Python. ¿Está Mosquitto en marcha en el 1883?");
-            yield return new WaitForSecondsRealtime(1f);    // que el VGR fingido se haya suscrito
-
+            yield return Lanzar("hbw");
+            object planta = Planta("HBW_Planta");
             object roja = Enum.Parse(Tipo("ColorPieza"), "Roja");
             Assert.IsFalse((bool)Llamar(planta, "Pedir", false, roja), "Saca una pieza de un almacén vacío");
 
@@ -152,6 +150,65 @@ namespace PlantaVirtual.Tests
             Assert.IsTrue((bool)Llamar(planta, "Pedir", false, roja));
             yield return Esperar(() => TodasEnSuHueco(planta) && HuecoDeLaPieza(planta) == -1, 80f, "La caja vacía no vuelve a su hueco");
             Assert.AreEqual(0, (int)Leer(planta, "choques"), "choques");
+        }
+
+        [UnityTest]
+        [Timeout(240000)]
+        public IEnumerator Vgr_DeLaEntradaAlAlmacenYAlHorno_ConElProgramaOriginal()
+        {
+            yield return Lanzar("vgr+hbw");
+            object robot = Planta("VGR_Planta"), almacen = Planta("HBW_Planta"), horno = Planta("MPO_Planta");
+            yield return Esperar(() => (bool)Leer(robot, "Conectado"), 10f, "El TXT 2 no recibe salidas");
+
+            object roja = Enum.Parse(Tipo("ColorPieza"), "Roja");
+            Assert.IsTrue((bool)Llamar(robot, "DejarEnEntrada", roja));
+            Assert.IsFalse((bool)Llamar(robot, "DejarEnEntrada", roja), "Deja dos piezas en el mismo sitio");
+            yield return Esperar(() => HuecoDeLaPieza(almacen) >= 0, 110f, "La pieza no llega a su hueco");
+            Assert.AreEqual(0, HuecoDeLaPieza(almacen), "Con el almacén vacío va al primer hueco (1-1)");
+            string uid = null;
+            foreach (object caja in (IEnumerable)Leer(almacen, "cajas"))
+                if ((Object)Leer(caja, "pieza") != null) uid = (string)Leer(Leer(caja, "pieza"), "Uid");
+
+            Assert.IsTrue((bool)Llamar(almacen, "Pedir", false, roja));
+            object enHorno = null;
+            yield return Esperar(() =>
+            {
+                foreach (object p in (IEnumerable)Leer(horno, "Piezas")) enHorno = p;
+                return enHorno != null;
+            }, 100f, "La pieza no llega al horno");
+            Assert.AreEqual("EnBandeja", Leer(enHorno, "estado").ToString());
+            Assert.AreEqual(uid, (string)Leer(enHorno, "Uid"), "No es la misma pieza");
+            Assert.AreEqual(0, (int)Leer(robot, "fallos"), "fallos de la ventosa");
+            Assert.AreEqual(0, (int)Leer(almacen, "choques"), "choques");
+        }
+
+        private static object Planta(string nombre)
+        {
+            object planta = Object.FindFirstObjectByType(Tipo(nombre));
+            Assert.IsNotNull(planta, $"No hay {nombre} en la escena");
+            return planta;
+        }
+
+        /// <summary>Abre la escena y lanza el programa original de una estación. Vuelve cuando hay latido.</summary>
+        private IEnumerator Lanzar(string estacion)
+        {
+            LogAssert.ignoreFailingMessages = true;    // la escena de Adrián escribe errores de MQTT sin configurar
+#if UNITY_EDITOR
+            var carga = EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Scenes/PlantaVirtual.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            while (!carga.isDone) yield return null;
+#endif
+            yield return null;
+            object io = Leer(Planta("HBW_Planta"), "io");
+
+            var inicio = new ProcessStartInfo(RutaPython(), "virtual/run_virtual.py --estacion " + estacion)
+            {
+                WorkingDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..")),
+                UseShellExecute = false, CreateNoWindow = true,
+            };
+            inicio.EnvironmentVariables["PYTHONDONTWRITEBYTECODE"] = "1";
+            _python = Process.Start(inicio);
+            yield return Esperar(() => !(bool)Leer(io, "estadoSeguro"), 20f, "No llega el latido de Python. ¿Está Mosquitto en marcha en el 1883?");
+            yield return new WaitForSecondsRealtime(1f);    // que se haya suscrito a los pedidos
         }
 
         private IEnumerator Esperar(Func<bool> condicion, float maximo_s, string mensaje)

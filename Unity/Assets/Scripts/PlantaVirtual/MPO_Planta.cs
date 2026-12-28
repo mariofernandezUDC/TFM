@@ -10,7 +10,7 @@
 //   3. Pieza cinemática: va pegada a lo que la lleva, con un traspaso explícito entre uno y otro:
 //      bandeja → ventosa → mesa → (expulsor) → cinta de salida → cinta de la SLD.
 //
-// Las piezas aparecen SOLO en la bandeja, con ella fuera (donde las deja el VGR en la real): con los
+// Las piezas entran SOLO por la bandeja, con ella fuera: las deja el VGR (RecibirPieza), o a mano con los
 // botones del Inspector o las teclas 4 (blanca), 5 (roja) y 6 (azul). La 0 quita todas.
 //
 // Mismo paso de simulación que la SLD: 5 ms como máximo, y 20 ms como máximo por frame.
@@ -421,6 +421,21 @@ namespace PlantaVirtual
             _piezas.Add(pieza);
             ColocarEnMundo(pieza);
             Evento($"colocada {go.name} en la bandeja");
+            return true;
+        }
+
+        /// <summary>El VGR deja una pieza en la bandeja. false si está dentro del horno, ocupada o lejos.</summary>
+        public bool RecibirPieza(Pieza pieza, System.Predicate<Vector3> cerca)
+        {
+            if (!enabled || _contenedor == null || !cerca(Apoyo(platoBandeja))) return false;
+            if (ejeBandeja.posicion > 1f || ejeBandeja.enMarcha || _piezas.Exists(p => p != null && p.estado == EstadoPieza.EnBandeja)) return false;
+            if (!pieza.CambiarEstado(EstadoPieza.EnBandeja)) return false;
+            pieza.transform.SetParent(_contenedor, true);
+            // La bandeja tiene bordes: la pieza queda centrada, como al ponerla a mano.
+            Pegar(pieza, platoBandeja, Apoyo(platoBandeja) + Vector3.up * (parametros.alturaPieza * 0.0005f));
+            _piezas.Add(pieza);
+            ColocarEnMundo(pieza);
+            Evento($"{pieza.name}: el VGR la deja en la bandeja");
             return true;
         }
 

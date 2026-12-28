@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22b75b7fd89125d4b969bbfc184bc150, type: 3}
+  m_Name: ParametrosVGR
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.ParametrosVGR
+  gradosPorPasoGiro:
+    valor: 0.19588
+    unidad: "\xB0/paso"
+    provisional: 1
+    origen: "Escena: de 267,63\xB0 a \u22125,63\xB0 (unityRot_Min y unityRot_Max)
+      en 1395 pasos."
+  mmPorPasoVertical:
+    valor: 0.1279
+    unidad: mm/paso
+    provisional: 1
+    origen: 'Escena: 143,3 mm entre unityVert_Min y unityVert_Max / 1120 pasos.'
+  mmPorPasoExtension:
+    valor: 0.1294
+    unidad: mm/paso
+    provisional: 1
+    origen: 'Escena: 132,0 mm entre unityExt_Min y unityExt_Max / 1020 pasos.'
+  vGiroCW:
+    valor: 159
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512."
+  vGiroCCW:
+    valor: 178
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512."
+  maxGiro:
+    valor: 1510
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (1500,
+      Axes1Ref.py)."
+  vVerticalCW:
+    valor: 191
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512, bajando."
+  vVerticalCCW:
+    valor: 157
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512, subiendo."
+  maxVertical:
+    valor: 910
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (900,
+      Axes1Ref.py)."
+  vExtensionCW:
+    valor: 183
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512."
+  vExtensionCCW:
+    valor: 167
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512."
+  maxExtension:
+    valor: 960
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (950,
+      Axes1Ref.py)."
+  sobrecarreraEjes:
+    valor: 20
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: lo que pueden pasarse del final de carrera antes del
+      tope."
+  inicialGiro:
+    valor: 445
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: donde aparca parkVGR() (VGR.py).'
+  inicialVertical:
+    valor: 865
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: donde aparca parkVGR() (VGR.py).'
+  inicialExtension:
+    valor: 10
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: donde aparca parkVGR() (VGR.py).'
+  tiempoPresion:
+    valor: 0.2
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n, como en la SLD y el MPO. VGR.py enciende el compresor
+      2 s antes de abrir la v\xE1lvula."
+  toleranciaAgarre:
+    valor: 17.5
+    unidad: mm
+    provisional: 1
+    origen: "Escena: radioBusquedaVentosa de Adri\xE1n. Distancia m\xE1xima, vista
+      desde arriba, entre la ventosa y el centro de la pieza."
+  alturaAgarre:
+    valor: 12
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: distancia m\xE1xima en altura entre la punta y la cara
+      de arriba de la pieza. En las rampas de la SLD quedan 8 mm; en la maqueta la
+      ventosa toca."
+  toleranciaDejar:
+    valor: 30
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: lo lejos del centro de un apoyo que se puede soltar la
+      pieza; el apoyo tiene bordes y queda centrada. Es grande por la salida (DSO):
+      con la escena de Adri\xE1n la ventosa llega a 18 mm de su centro, m\xE1s lo
+      descentrada que vaya la pieza."
+  tensionBlanca:
+    valor: 675
+    unidad: mV
+    provisional: 1
+    origen: "Suposici\xF3n: centro del rango blanco de DPS.py, 200 \u2264 v < 1150."
+  tensionRoja:
+    valor: 1225
+    unidad: mV
+    provisional: 1
+    origen: "Suposici\xF3n: centro del rango rojo de DPS.py, 1150 \u2264 v < 1300.
+      Solo tiene 150 mV de ancho."
+  tensionAzul:
+    valor: 1650
+    unidad: mV
+    provisional: 1
+    origen: "Suposici\xF3n: centro del rango azul de DPS.py, 1300 \u2264 v < 2000."
+  tensionSinPieza:
+    valor: 2500
+    unidad: mV
+    provisional: 1
+    origen: "Suposici\xF3n: fuera de los tres rangos, como en la SLD."
+  radioColor:
+    valor: 12.5
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: el sensor ve la pieza si su centro est\xE1 a menos de
+      esto, visto desde arriba."
+  alcanceColor:
+    valor: 25
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: altura m\xE1xima de la pieza sobre el sensor. En la posici\xF3n
+      del programa quedan 19 mm."
+  radioNfc:
+    valor: 20
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: el lector (60 \xD7 60 mm) ve el chip si el centro de
+      la pieza est\xE1 a menos de esto."
+  alcanceNfc:
+    valor: 20
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: altura m\xE1xima de la pieza sobre el lector. En la posici\xF3n
+      del programa quedan 5 mm."
+  medioHaz:
+    valor: 20
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: el emisor y el receptor de las barreras quedan a esta
+      distancia del centro del apoyo."
+  alturaPieza:
+    valor: 12.5
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: malla de PiezaBase.prefab, como en la SLD.'

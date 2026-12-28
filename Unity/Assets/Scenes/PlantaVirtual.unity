@@ -802,6 +802,86 @@ Transform:
   - {fileID: 1300229249477336472}
   m_Father: {fileID: 709316285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &34832877
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 34832879}
+  - component: {fileID: 34832878}
+  m_Layer: 0
+  m_Name: VirtualIO_TXT2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &34832878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34832877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c86ae58048a9e7448865a1d3d408fc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.VirtualIO_TXT2
+  broker: localhost
+  puerto: 1883
+  numeroTxt: 2
+  origenEntradas: 1
+  conectado: 0
+  estadoSeguro: 1
+  hzIn: 0
+  outPorSegundo: 0
+  edadUltimoOutMs: -1
+  edadAlEntrarEnSeguroMs: -1
+  enviandoIn: 0
+  outDescartados: 0
+  entradas:
+    I1: 0
+    I2: 0
+    I3: 0
+    I7: 0
+    I8: 0
+    C1:
+      count: 0
+      orden: 0
+      fin: 0
+    C2:
+      count: 0
+      orden: 0
+      fin: 0
+    C3:
+      count: 0
+      orden: 0
+      fin: 0
+    C4: 0
+  M1: 0
+  M2: 0
+  M3: 0
+  O7: 0
+  O8: 0
+--- !u!4 &34832879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34832877}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &52224791
 GameObject:
   m_ObjectHideFlags: 0
@@ -8862,7 +8942,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 384571945}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62bb778931dc44b4baf71d86a6b406c0, type: 3}
   m_Name: 
@@ -9825,7 +9905,7 @@ Transform:
   m_GameObject: {fileID: 434229839}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000045122256, y: -0.69678605, z: -0.000000047688577, w: -0.717279}
-  m_LocalPosition: {x: -0.000975, y: -0.000096, z: 0.002111}
+  m_LocalPosition: {x: -0.00089, y: -0.000096, z: 0.002111}
   m_LocalScale: {x: 0.009999998, y: 0.009999997, z: 0.009999996}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16722,7 +16802,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 806027736}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.000000048500908, y: -0.7219607, z: -0.000000046483724, w: 0.6919341}
+  m_LocalRotation: {x: 0, y: 0.7215796, z: 0, w: -0.6923315}
   m_LocalPosition: {x: -0.00042927795, y: 0.0005713549, z: 0.002732129}
   m_LocalScale: {x: 0.009999998, y: 0.009999998, z: 0.009999997}
   m_ConstrainProportionsScale: 0
@@ -25518,7 +25598,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243185281}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9b84a1f8dfa27b0478393833cfb3a0b3, type: 3}
   m_Name: 
@@ -31519,7 +31599,7 @@ Transform:
   m_GameObject: {fileID: 1568875942}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000004748847, y: -0.71727914, z: -0.00000004800146, w: 0.69678605}
-  m_LocalPosition: {x: 0.000298, y: 0.001718, z: 0.000909}
+  m_LocalPosition: {x: 0.000298, y: 0.002085, z: 0.000909}
   m_LocalScale: {x: 0.009999997, y: 0.009999997, z: 0.009999995}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -38024,6 +38104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.HBW_Planta
   parametros: {fileID: 11400000, guid: 4d3f67baf2c3c6545a963f14a487ec33, type: 2}
   io: {fileID: 230846893}
+  vgr: {fileID: 1972792063}
   cinta: {fileID: 1886442266}
   ejeHorizontal: {fileID: 6084714690604744264}
   ejeVertical: {fileID: 22816313}
@@ -39635,6 +39716,107 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1971119390}
   m_CullTransparentMesh: 1
+--- !u!1 &1972792062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1972792064}
+  - component: {fileID: 1972792063}
+  m_Layer: 0
+  m_Name: VGR_Planta
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1972792063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972792062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b6e8c9b00cbb764c9cae5ad51288645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.VGR_Planta
+  parametros: {fileID: 11400000, guid: d41f53101ef8c0e43935589fe8bc5aff, type: 2}
+  io: {fileID: 34832878}
+  hbw: {fileID: 1886442265}
+  mpo: {fileID: 1276603480}
+  sld: {fileID: 1332950607}
+  ejeRotacion: {fileID: 806027737}
+  ejeVertical: {fileID: 1568875943}
+  ejeExtension: {fileID: 434229840}
+  ventosa: {fileID: 5006385553080741934}
+  apoyoEntrada: {fileID: 855946275347201994}
+  apoyoSalida: {fileID: 7450882977553463189}
+  apoyoCesta: {fileID: 2810664085947923676}
+  sensorColor: {fileID: 4118646510830902877}
+  lectorNfc: {fileID: 6664518171698525344}
+  giro:
+    nombre: giro
+    posicion: 0
+    enMarcha: 0
+    cuenta:
+      count: 0
+      orden: 0
+      fin: 0
+  vertical:
+    nombre: vertical
+    posicion: 0
+    enMarcha: 0
+    cuenta:
+      count: 0
+      orden: 0
+      fin: 0
+  extension:
+    nombre: brazo
+    posicion: 0
+    enMarcha: 0
+    cuenta:
+      count: 0
+      orden: 0
+      fin: 0
+  vacio: 0
+  I7entrada:
+    nombre: I7 entrada (DSI)
+    oscura: 0
+    emisor: {x: 0, y: 0, z: 0}
+    receptor: {x: 0, y: 0, z: 0}
+  C4salida:
+    nombre: C4 salida (DSO)
+    oscura: 0
+    emisor: {x: 0, y: 0, z: 0}
+    receptor: {x: 0, y: 0, z: 0}
+  uidNfc: 
+  fallos: 0
+  tiempoPlanta_s: 0
+  framesRecortados: 0
+  registro:
+    activo: 1
+    lineas: 0
+    ultimoEvento: '-'
+--- !u!4 &1972792064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972792062}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1973397145
 GameObject:
   m_ObjectHideFlags: 0
@@ -198467,7 +198649,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3867308440309460824}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96926708277f50e4eac03f73ddcf1615, type: 3}
   m_Name: 
@@ -310494,7 +310676,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2699666962978310460}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2c72d96b488f494f982ab366f5a7c08, type: 3}
   m_Name: 
@@ -324862,3 +325044,5 @@ SceneRoots:
   - {fileID: 1276603482}
   - {fileID: 230846894}
   - {fileID: 1886442267}
+  - {fileID: 34832879}
+  - {fileID: 1972792064}

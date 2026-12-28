@@ -252,6 +252,17 @@ namespace PlantaVirtual
             return true;
         }
 
+        /// <summary>El VGR coge una pieza de una rampa: la primera que ya ha bajado y cuyo centro alcanza. null si no hay.</summary>
+        public Pieza DarPieza(System.Predicate<Vector3> alcanza)
+        {
+            Pieza pieza = _piezas.Find(p => p != null && p.estado == EstadoPieza.EnRampa &&
+                                            alcanza(cinta.PuntoMundo(p.posicion_mm, p.lateral_mm, p.altura_mm)));
+            if (pieza == null) return null;
+            _piezas.Remove(pieza);
+            Evento($"{pieza.name}: se la lleva el VGR");
+            return pieza;
+        }
+
         public void QuitarTodas()
         {
             foreach (var p in _piezas) if (p != null) Destroy(p.gameObject);

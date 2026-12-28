@@ -1,7 +1,7 @@
-// EjeEncoder.cs · Eje movido por un motor CON encoder (D006.10). Lo usa el HBW; servirá para el VGR.
+// EjeEncoder.cs · Eje movido por un motor CON encoder (D006.10). Lo usan el HBW y el VGR.
 //
 // La posición va en PASOS de encoder, que es lo que cuenta el programa original. Pasarla a mm de la
-// escena es cosa de la planta (ParametrosHBW).
+// escena es cosa de la planta (ParametrosHBW, ParametrosVGR).
 //
 // Hace el trabajo que en el TXT hace el firmware: cuenta los pasos de cada movimiento y para en el
 // paso exacto. Si parase Python, llegaría tarde y el eje perdería pasos en cada movimiento.

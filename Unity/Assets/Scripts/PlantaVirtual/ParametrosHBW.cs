@@ -71,7 +71,7 @@ namespace PlantaVirtual
         public Parametro alturaPieza = new Parametro(12.5f, "mm", "Escena: malla de PiezaBase.prefab, como en la SLD.");
         public Parametro fondoCaja = new Parametro(2f, "mm", "Suposición: grosor del fondo de la caja. Solo se ve.");
 
-        [Header("VGR fingido (hasta que exista el VGR virtual)")]
+        [Header("VGR fingido (solo sin el programa del VGR)")]
         public Parametro esperaDejar = new Parametro(0.5f, "s",
             "Suposición. Tiene que ser < 1 s: es lo que espera thread_HBW tras el acuse 2 antes de meter la caja.");
         public Parametro esperaCoger = new Parametro(2f, "s", "Suposición. El almacén tarda más de 8 s en volver a por la caja.");
