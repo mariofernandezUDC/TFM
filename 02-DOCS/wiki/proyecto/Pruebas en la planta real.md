@@ -11,10 +11,38 @@ tags: [proyecto, validación, maqueta]
 - [ ] Reservar la maqueta.
 - [ ] Llevar: regla o calibre, móvil que grabe a 60 fps, cinta de carrocero, 5 piezas de cada color numeradas por debajo y esta lista impresa.
 - [ ] Repasar `virtual/validacion/README.md`, pasos V0 y V2 (dos brokers: **no parar el 1883**).
-- [ ] Preparar antes la grabación de **toda** la fábrica: `grabar_trazas.py` hoy solo escucha a la SLD. Sirve `mosquitto_sub -t "#" -v` a un archivo, con la hora en cada línea. *(Claude puede dejarlo hecho.)*
+- [x] Preparar la grabación de toda la fábrica: `virtual/validacion/grabar_fabrica.py` (2026-12-28). Cómo se usa, en el apartado 1.
+- [ ] La víspera, ensayar en casa el paso 3 del apartado 1. Sin el broker 1884 abierto dirá «No se puede conectar»: con eso basta para saber que arranca.
+- [ ] Quitar la suspensión automática del PC. Si se duerme, la grabación se corta.
 
 ## 1. Fábrica completa ⭐
 Un solo rato de grabación sirve para todas las estaciones.
+
+### Cómo grabar
+El grabador **solo escucha**: no manda nada a la planta. Los comandos se escriben en PowerShell, en la carpeta `Github/TFM`.
+
+1. **Conecta la maqueta** como la otra vez: pasos 1 a 3 de V0 en `virtual/validacion/README.md` (broker 1884, IP del PC y FactoryMain).
+2. **Comprueba** que en la ventana del broker sale `New client connected from 10.x.x.x`. Ese es el TXT.
+3. **Empieza a grabar**, antes de meter la primera pieza:
+   ```powershell
+   py -3.12 virtual/validacion/grabar_fabrica.py --nombre entradas
+   ```
+   Tiene que salir `Conectado a localhost:1884`.
+4. **Mira la línea que sale cada 5 segundos.** Es la cuenta de datos de cada estación, por ejemplo `VGR 152  DPS 4  HBW 121…`. Con el robot en marcha, su número tiene que subir. Si pone `!! 20 s sin recibir nada` y la fábrica está quieta, es normal; si se está moviendo, repasa el paso 2.
+5. **Apunta lo que haces:** escribe en esa misma ventana `entra blanca 1` y pulsa Intro. Queda guardado con la hora, y luego sabremos qué pieza es cada una.
+6. **Para con Ctrl+C.** Sale un resumen con `OK` o `FALTA` en cada estación. Míralo antes de seguir: si falta algo que sí se ha movido, repite allí mismo.
+
+**Haz tres grabaciones**, cambiando el nombre en el paso 3:
+
+| Nombre | Qué haces | Qué puede salir en FALTA |
+|---|---|---|
+| `entradas` | meter una pieza de cada color | horno, clasificadora, salida y cámara |
+| `pedidos` | pedir una de cada color, hasta la salida | entrada y cámara |
+| `camara` | mover la cámara desde el panel | todo menos la cámara |
+
+Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`. Para volver a ver el resumen de uno: `--revisar` y la ruta del archivo. Las fotos de la cámara no se guardan, solo su tamaño.
+
+### Qué grabar
 
 - [ ] ⭐ Con FactoryMain, **meter una pieza de cada color por la entrada** y esperar a que se guarden. *Para qué: las grabaciones que tenemos son de sacar piezas; de guardar no hay ninguna.*
 - [ ] ⭐ **Pedir una pieza de cada color**, hasta la salida. Repetir 3 veces si da tiempo.
@@ -75,7 +103,7 @@ No hay ninguna grabación de la cámara moviéndose, así que aquí casi todo es
 | | ¿Parpadea en verde el semáforo a mitad de un pedido? | sí, 0,2 s, entre la clasificadora y el robot | vídeo del semáforo durante un pedido |
 | | LED de conexión | apagado | ¿cuándo se enciende? |
 
-- [ ] En la grabación del apartado 1, **mover la cámara un rato desde el panel**, para tener su traza.
+- [ ] Grabación `camara` del apartado 1: **mover la cámara un rato desde el panel**, para tener su traza.
 
 ## Al volver
 1. Apuntar aquí cada resultado, con la fecha, y guardar trazas, fotos y vídeos en `02-DOCS/attachments/validacion/`.

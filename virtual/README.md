@@ -141,6 +141,7 @@ py -3.12 -m unittest discover -s virtual/tests -v
 - `test_hbw.py`: `HBW.py` original guarda y saca una pieza contra una planta falsa (unos 25 s; necesita Mosquitto).
 - `test_vgr.py`: `VGR.py`, `DPS.py` y `HBW.py` originales llevan una pieza de la entrada al almacén y al horno contra una planta falsa (unos 40 s; necesita Mosquitto).
 - `test_ssc.py`: `SSC_PTU.py` y `SSC_Lights.py` originales mueven una cámara falsa y encienden las luces (unos 10 s; necesita Mosquitto).
+- `test_grabar_fabrica.py`: el grabador del día de la maqueta no pierde mensajes de una grabación real (unos 6 s; necesita Mosquitto).
 - `test_ejercicios.py`: cada solución de `alumno/ejercicios/` hace lo que pide su nivel, y cada plantilla sin rellenar se ejecuta sin errores.
 - **Con Unity en Play, los tests con maqueta fallan:** Unity también publica `vio/txt5/in` y se mezcla con la maqueta falsa. Sal de Play antes de lanzarlos.
 - `test_programa_alumno.py`: lanza `run_virtual.py --programa`. Comprueba que la plantilla arranca y para la cinta y que el ejemplo clasifica una blanca. Con los programas de `tests/programas/`, que fallan a mitad (en el hilo principal o en un hilo del alumno), comprueba que la cinta se para, que deja de llegar `out` en menos de 1 s, que el código de salida es 1 y que el error se ve claro.

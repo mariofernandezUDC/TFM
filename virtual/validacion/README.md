@@ -8,6 +8,7 @@ tutor, reunión del 2026-11-17). Decisión: D011 «Validación con la planta rea
 | Archivo | Para qué |
 |---|---|
 | `grabar_trazas.py` | Graba en JSONL los mensajes MQTT de la SLD, real (`dt/sld/#`, 1884) o virtual (`vio/txt5/*`, 1883) |
+| `grabar_fabrica.py` | Graba **todas** las estaciones a la vez en la maqueta, con notas y un resumen de lo que falta. Solo escucha. Pasos: «Pruebas en la planta real» en la wiki, apartado 1 |
 | `a_eventos.py` | Convierte una traza (o el CSV del vídeo) en ciclos de eventos, uno por pieza |
 | `comparar_trazas.py` | Calcula clasificación, secuencia y tiempos, y dice CUMPLE / NO CUMPLE |
 | `ciclo_mpo.py` | MPO: compara los tramos de un ciclo virtual con las tres grabaciones reales de `Unity/Assets/DatosSimulacion`. `--solo-real` enseña solo las reales |

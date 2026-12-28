@@ -38,7 +38,7 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 
 ## Estado real (2026-12-28)
 - ✅ (2026-12-28) **Motor con encoder en la librería virtual** (`set_distance`, `start_sync`, `get_count`), D006.10.
-- ⏳ 🔧 **Día de maqueta:** [[Pruebas en la planta real]], lista única de todas las estaciones.
+- ⏳ 🔧 **Día de maqueta:** [[Pruebas en la planta real]], lista única de todas las estaciones. El grabador de toda la fábrica ya está preparado y ensayado en el PC.
 - ✅ (2026-12-28) **VGR y DPS en Unity:** `VGR.py` original, con medidas provisionales. Las cinco estaciones juntas llevan una pieza de cada color de la entrada a la salida ([[VGR - Robot de vacío]]). Falta medir en la maqueta.
 - ✅ (2026-12-28) **SSC en Unity:** cámara y semáforo originales, con valores provisionales ([[SSC - Cámara y semáforo]]). Con ella están las seis estaciones en la virtual; lo que queda es medir y validar en la maqueta.
 - ✅ (2026-12-28) **HBW en Unity:** `HBW.py` original guarda y saca piezas, con medidas provisionales. Falta medir los mm por paso en la maqueta 🔧 y validar ([[HBW - Almacén]]).
