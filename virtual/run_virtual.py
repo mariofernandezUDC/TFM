@@ -96,6 +96,17 @@ def reloj_de_1_ms():
     ctypes.windll.winmm.timeBeginPeriod(1)
     atexit.register(ctypes.windll.winmm.timeEndPeriod, 1)
 
+    # Windows 11 puede dejar de respetar ese reloj si la ventana del proceso no se ve. Se le pide que no:
+    # ProcessPowerThrottling (4), control = IGNORE_TIMER_RESOLUTION (4), estado = 0. Si falla, no pasa
+    # nada grave: vio._ceder() evita que se amontonen las imágenes también en ese caso.
+    class _Ahorro(ctypes.Structure):
+      _fields_ = [("version", ctypes.c_ulong), ("control", ctypes.c_ulong), ("estado", ctypes.c_ulong)]
+    k32 = ctypes.WinDLL("kernel32")
+    k32.GetCurrentProcess.restype = ctypes.c_void_p
+    k32.SetProcessInformation.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_ulong]
+    ahorro = _Ahorro(1, 4, 0)
+    k32.SetProcessInformation(k32.GetCurrentProcess(), 4, ctypes.byref(ahorro), ctypes.sizeof(ahorro))
+
 
 def preparar(args):
   # Una línea por print, aunque la salida vaya a un archivo o a otro proceso.

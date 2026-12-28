@@ -90,6 +90,30 @@ class TestEntradas(unittest.TestCase):
     hilo.join(timeout=0.3)
     self.assertEqual(resultado, [True], "la lectura debe devolver el valor de la imagen NUEVA")
 
+  def test_un_bucle_sin_pausa_deja_entrar_las_imagenes(self):
+    """SLD.py lee C1 sin pausa. Aunque Python casi no cambie de hilo, las imágenes tienen que entrar."""
+    enlace, b = txt5()
+    enlace.procesar_entrada(json.dumps(IMAGEN_OK).encode())
+    fin, vueltas = threading.Event(), []
+
+    def sondear():
+      while not fin.is_set():
+        vueltas.append(b["C1"].get_state())
+    antes = sys.getswitchinterval()
+    sys.setswitchinterval(5)              # peor caso: nadie quita el turno al bucle hasta pasados 5 s
+    self.addCleanup(sys.setswitchinterval, antes)
+    hilo = threading.Thread(target=sondear, daemon=True)
+    t0 = time.perf_counter()
+    hilo.start()
+    for i in range(20):                   # 20 imágenes, una cada 10 ms
+      enlace.procesar_entrada(json.dumps(dict(IMAGEN_OK, C1=bool(i % 2))).encode())
+      time.sleep(0.01)
+    tardado = time.perf_counter() - t0
+    fin.set()
+    hilo.join(1)
+    self.assertLess(tardado, 0.6, "el bucle no deja entrar las imágenes")
+    self.assertGreater(len(vueltas), 100)
+
 
 class TestSalidas(unittest.TestCase):
 

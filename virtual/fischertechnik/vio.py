@@ -41,6 +41,10 @@ LATIDO_S = 0.1      # D006.5: periodo del latido de `out`
 QOS = 0             # Sin confirmación: a 100 Hz el siguiente mensaje ya corrige
 RETAIN = False      # Un `in` retenido sería un dato viejo
 
+# Quien lee en un bucle sin pausa (SLD.py contando C1) deja paso cada poco al hilo de MQTT. Ver _ceder().
+_CEDER_CADA_S = 0.002
+_CEDER_S = 0.0005
+
 _INTERVALO_AVISO_DESCARTE_S = 2.0   # Como mucho un aviso de descarte cada 2 s
 _PASO_VIGILANCIA_S = 0.01           # Cada cuánto mira el hilo vigilante
 
@@ -77,6 +81,7 @@ class EnlaceVio:
     # lectura sin cerrojo nunca ve una imagen nueva con una hora vieja.
     self._cond = threading.Condition()
     self._foto = None
+    self._t_cedido = 0.0
 
     # Publicación de salidas
     self._lock_out = threading.Lock()
@@ -246,6 +251,7 @@ class EnlaceVio:
     si cada lectura tomara el cerrojo, el hilo de MQTT tardaría en poder guardar
     la imagen nueva. Entonces se podrían perder cambios de C1.
     """
+    self._ceder()
     foto = self._foto
     if self._es_fresca(foto):
       return foto[0][clave]
@@ -254,6 +260,20 @@ class EnlaceVio:
         # Se despierta al llegar una imagen o cada 50 ms para volver a mirar.
         self._cond.wait(timeout=0.05)
       return self._foto[0][clave]
+
+  def _ceder(self):
+    """Suelta el GIL un instante, como mucho cada 2 ms, para que entren las imágenes nuevas.
+
+    Sin esto, un bucle sin pausa solo lo suelta cuando otro hilo se lo pide, y esa petición espera
+    sys.setswitchinterval() con el reloj de Windows. Si Windows deja de respetar el reloj de 1 ms
+    (lo hace a ratos con procesos en segundo plano), cada cambio de hilo tarda 15,6 ms, las
+    imágenes se amontonan y SLD.py pierde cuentas de C1: la pieza se pasa de su cilindro.
+    time.sleep() no depende de ese reloj desde Python 3.11.
+    """
+    ahora = time.perf_counter()
+    if ahora - self._t_cedido >= _CEDER_CADA_S:
+      time.sleep(_CEDER_S)
+      self._t_cedido = time.perf_counter()
 
   # --- Salidas ---
 
