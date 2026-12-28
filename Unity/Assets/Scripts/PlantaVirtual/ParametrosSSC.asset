@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1339a12ce6ff448a7d92beffcb5f48, type: 3}
+  m_Name: ParametrosSSC
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.ParametrosSSC
+  anguloGiro0:
+    valor: 263.28
+    unidad: "\xB0"
+    provisional: 1
+    origen: "Escena: unityPanMinY, el \xE1ngulo con el giro en la referencia."
+  gradosPorPasoGiro:
+    valor: 0.09466
+    unidad: "\xB0/paso"
+    provisional: 1
+    origen: "Escena: 146,7\xB0 en 1550 pasos. El programa cuenta 10 pasos por grado
+      (0,1), que es casi lo mismo."
+  vGiro:
+    valor: 170
+    unidad: pasos/s
+    provisional: 1
+    origen: "Suposici\xF3n, a 512: como los motores con encoder del VGR y el HBW
+      (156 a 191). En las grabaciones la c\xE1mara no se mueve."
+  maxGiro:
+    valor: 1560
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (1550,
+      Axes1Ref.py)."
+  anguloInclinacion0:
+    valor: 250
+    unidad: "\xB0"
+    provisional: 1
+    origen: "Escena: unityTiltMinZ, el \xE1ngulo con la inclinaci\xF3n en la referencia."
+  gradosPorPasoInclinacion:
+    valor: 0.17857
+    unidad: "\xB0/paso"
+    provisional: 1
+    origen: "Escena: 125\xB0 en 700 pasos. NO CUADRA con el programa, que cuenta
+      10 pasos por grado (ser\xEDan 70\xB0). Hay que medirlo."
+  vInclinacion:
+    valor: 170
+    unidad: pasos/s
+    provisional: 1
+    origen: "Suposici\xF3n, a 512: igual que el giro."
+  maxInclinacion:
+    valor: 710
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (700,
+      Axes1Ref.py)."
+  sobrecarreraEjes:
+    valor: 20
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: lo que pueden pasarse del final de carrera antes del
+      tope."
+  inicialGiro:
+    valor: 925
+    unidad: pasos
+    provisional: 1
+    origen: "Programa: posici\xF3n aparcada (Park)."
+  inicialInclinacion:
+    valor: 100
+    unidad: pasos
+    provisional: 1
+    origen: "Programa: posici\xF3n aparcada (Park)."
+  resistenciaLdr:
+    valor: 5300
+    unidad: "\u03A9"
+    provisional: 1
+    origen: "Grabaci\xF3n real: entre 4734 y 5927. Ninguna estaci\xF3n decide nada
+      con este valor."
+  campoVision:
+    valor: 50
+    unidad: "\xB0"
+    provisional: 1
+    origen: "Suposici\xF3n: campo de visi\xF3n vertical de la c\xE1mara. Solo afecta
+      a la vista que se ense\xF1a con la tecla C."

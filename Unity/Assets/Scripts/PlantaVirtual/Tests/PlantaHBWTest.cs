@@ -1,4 +1,4 @@
-// PlantaHBWTest.cs · Tests de PlayMode del almacén virtual (HBW) y del robot (VGR).
+// PlantaHBWTest.cs · Tests de PlayMode del almacén virtual (HBW), del robot (VGR) y de la cámara (SSC).
 //
 // Encoder_*            El eje con encoder solo: para en el paso exacto, cuenta igual en los dos
 //                      sentidos, no cuenta contra el tope y se pone a cero con cada orden (D006.10).
@@ -7,6 +7,8 @@
 //                      Tarda ~100 s y necesita Mosquitto en el 1883.
 // Vgr_DeLaEntrada…     Ciclo completo con VGR.py, DPS.py y HBW.py originales: una pieza roja va de la entrada
 //                      al almacén y, al pedirla, al horno. Tarda ~140 s.
+// Ssc_…                SSC_PTU.py y SSC_Lights.py originales: la cámara mira al almacén, obedece una orden y se
+//                      encienden las luces. Tarda ~25 s.
 //
 // Usa reflexión por lo mismo que LanzadorProgramaTest.cs.
 
@@ -115,6 +117,20 @@ namespace PlantaVirtual.Tests
             Assert.IsNull(leer.Invoke(null, new object[] { bueno.Replace(",\"O8\":false", ""), null }), "sin O8");
         }
 
+        [Test]
+        public void OutDeLaSsc_LeeLosDosEjesYLasLuces()
+        {
+            const string eje = "{\"speed\":512,\"dir\":\"CCW\",\"running\":true,\"distance\":null,\"orden\":2}";
+            const string bueno = "{\"M1\":" + eje + ",\"M2\":" + eje + ",\"O5\":0,\"O6\":0,\"O7\":512,\"O8\":100}";
+            MethodInfo leer = Tipo("VirtualIO_TXT0").GetMethod("LeerSalidas");
+            object s = leer.Invoke(null, new object[] { bueno, null });
+            Assert.IsNotNull(s);
+            Assert.AreEqual(2, (int)Leer(Leer(s, "M2"), "orden"));
+            Assert.AreEqual(512, (int)Leer(s, "O7"));
+            Assert.AreEqual(100, (int)Leer(s, "O8"));
+            Assert.IsNull(leer.Invoke(null, new object[] { bueno.Replace(",\"O6\":0", ""), null }), "sin O6");
+        }
+
         private static object LeerOut(string json, out string motivo)
         {
             var args = new object[] { json, null };
@@ -182,6 +198,25 @@ namespace PlantaVirtual.Tests
             Assert.AreEqual(0, (int)Leer(almacen, "choques"), "choques");
         }
 
+        [UnityTest]
+        [Timeout(90000)]
+        public IEnumerator Ssc_MiraAlAlmacenYObedece_ConElProgramaOriginal()
+        {
+            yield return Lanzar("ssc", "SSC_Planta");
+            object camara = Planta("SSC_Planta"), giro = Leer(camara, "giro"), inclinacion = Leer(camara, "inclinacion");
+            // La referencia puede quedar unos pasos después del final de carrera: de ahí el margen.
+            Func<double, double, bool> en = (g, i) => !(bool)Leer(camara, "EnMarcha") &&
+                Math.Abs((double)Leer(giro, "posicion") - g) < 15 && Math.Abs((double)Leer(inclinacion, "posicion") - i) < 15;
+            yield return Esperar(() => en(1450, 290), 40f, "La cámara no llega a mirar al almacén");
+            // Con las demás estaciones sin arrancar, el programa original enciende amarillo y verde.
+            Assert.IsTrue(((Light)Leer(camara, "ledAmarillo")).enabled && ((Light)Leer(camara, "ledVerde")).enabled, "amarillo y verde");
+            Assert.IsFalse(((Light)Leer(camara, "ledRojo")).enabled, "rojo");
+
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.IsTrue((bool)Llamar(camara, "Ordenar", "relmove_left", 20));
+            yield return Esperar(() => en(1250, 290), 10f, "No gira 200 pasos a la izquierda");
+        }
+
         private static object Planta(string nombre)
         {
             object planta = Object.FindFirstObjectByType(Tipo(nombre));
@@ -190,7 +225,7 @@ namespace PlantaVirtual.Tests
         }
 
         /// <summary>Abre la escena y lanza el programa original de una estación. Vuelve cuando hay latido.</summary>
-        private IEnumerator Lanzar(string estacion)
+        private IEnumerator Lanzar(string estacion, string planta = "HBW_Planta")
         {
             LogAssert.ignoreFailingMessages = true;    // la escena de Adrián escribe errores de MQTT sin configurar
 #if UNITY_EDITOR
@@ -198,7 +233,7 @@ namespace PlantaVirtual.Tests
             while (!carga.isDone) yield return null;
 #endif
             yield return null;
-            object io = Leer(Planta("HBW_Planta"), "io");
+            object io = Leer(Planta(planta), "io");
 
             var inicio = new ProcessStartInfo(RutaPython(), "virtual/run_virtual.py --estacion " + estacion)
             {
