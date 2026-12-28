@@ -117,8 +117,8 @@ Con un latido por TXT puede pasar esto: llega `vio/txt3/*` pero `vio/txt4/in` se
 - [ ] Explicación con ejemplos en [[Protocolo vio]].
 - [x] Prueba sin Unity: `virtual/tests/test_mpo.py` hace un ciclo entero con una planta falsa (2026-12-22).
 
-## D006.10 · Motores con encoder (HBW, VGR y SSC) · 🟡 Aplicada en Python y en Unity (TXT 1), pendiente de que Mario la repase (2026-12-28)
-Elegida por Claude para poder avanzar. En Unity la usa el HBW: `EjeEncoder.cs` cuenta y para, `VirtualIO_TXT1.cs` lee y escribe los mensajes.
+## D006.10 · Motores con encoder (HBW, VGR y SSC) · 🟡 Aplicada en Python y en Unity (TXT 1 y 2), pendiente de que Mario la repase (2026-12-28)
+Elegida por Claude para poder avanzar. En Unity la usan el HBW y el VGR: `EjeEncoder.cs` cuenta y para; `VirtualIO_TXT1.cs` y `VirtualIO_TXT2.cs` leen y escriben los mensajes.
 
 **El problema.** `set_distance(n)` mueve el eje `n` pasos y para solo. En el TXT, contar y parar lo hace el firmware. `Axes1Ref.py` se fía del todo: al terminar apunta `abspos = inicio + n`, sin mirar el contador.
 
@@ -139,6 +139,16 @@ Elegida por Claude para poder avanzar. En Unity la usa el HBW: `EjeEncoder.cs` c
 **Supuesto por comprobar en la maqueta 🔧:** que el contador del TXT se pone a cero al empezar cada movimiento. Se deduce de `Axes1Ref.py`, que usa la cuenta como distancia recorrida. No he encontrado documentación oficial que lo diga.
 
 Prueba: `virtual/tests/test_encoder.py`. Detalle: [[2026-12-28]].
+
+## D006.11 · TXT 2 (VGR y DPS), lector NFC y pedidos · 🟡 Aplicada, pendiente de que Mario la repase (2026-12-28)
+Elegida por Claude para poder avanzar.
+
+- **`vio/txt2/in` y `out`:** como los demás TXT, con los tres motores de D006.10. `C4` viaja como estado de barrera (`true`/`false`), no como cuenta, porque el programa original solo mira su estado.
+- **`vio/nfc`** (Unity → Python): `{"uid": "04…"}` si hay un chip sobre el lector y `{"uid": ""}` si no. Unity lo repite; si calla 2 s, Python entiende que no hay chip. Va aparte porque en la maqueta el lector no es un borne: va por I2C.
+- **La memoria de cada chip está en Python** (`nfc_virtual.py`). Unity solo dice qué chip hay. Alternativa descartada: guardarla en Unity, que obligaba a pasar los bytes por MQTT en los dos sentidos.
+- **`vio/hbw/pedido`** (Unity → Python): pedir una pieza. Con el VGR en marcha, `pedidos.py` llama a la función original que en la maqueta atiende `f/o/order`.
+
+Prueba: `virtual/tests/test_vgr.py`. Detalle: [[VGR - Robot de vacío]].
 
 ## Puntos abiertos (cerrados el 2026-11-05)
 1. ~~¿Cómo sabe Unity que Python sigue vivo?~~ → D006.5.

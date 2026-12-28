@@ -4,6 +4,8 @@ tags: [proyecto, SLD, validación, maqueta]
 
 # Sesión de maqueta · Cerrar la SLD
 
+> Es el detalle de la SLD. La lista general, con todas las estaciones: [[Pruebas en la planta real]].
+
 > Lista para llevar a la próxima sesión con la maqueta real. Con lo que se apunte aquí se hace **V6** (calibrar la planta virtual y repetir V3 y V5) y se decide el sensor de color realista de [[D012 Sensor de color virtual realista]].
 > Las mediciones 🔧 las decide Mario: aquí van las opciones, no la respuesta.
 

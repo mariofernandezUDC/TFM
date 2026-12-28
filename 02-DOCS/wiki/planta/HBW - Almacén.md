@@ -38,7 +38,7 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 
 **Cómo coge y deja una caja.** La horquilla entra por debajo, sube 40 pasos y se la lleva; para dejarla, baja 40. En la planta, la caja cambia de manos a mitad de ese recorrido, si la horquilla está extendida y alineada. Si el carro se mueve de lado con la horquilla fuera, o deja una caja donde ya hay otra, se apunta un choque y sale un aviso.
 
-**VGR fingido.** `HBW.py` espera a que el VGR le pida cosas. Hasta que exista el VGR virtual, `vgr_fingido.py` hace las mismas llamadas de `Factory.py`, y Unity pone o quita la pieza. Se apaga con la casilla `vgrFingido`.
+**VGR fingido.** `HBW.py` espera a que el VGR le pida cosas. Con `--estacion hbw` (el almacén solo), `vgr_fingido.py` hace las mismas llamadas de `Factory.py`, y Unity pone o quita la pieza. Con el [[VGR - Robot de vacío]] en marcha se aparta solo.
 
 ![[2026-12-28_hbw_guardar.jpg]]
 ![[2026-12-28_hbw_sacar.jpg]]

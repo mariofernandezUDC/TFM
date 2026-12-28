@@ -17,6 +17,50 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 - Posiciones de destino en `data/FactoryCalibDefault.json` → `VGR.poslist` (DSI, DSO, HBW, MPO, lector de color…).
 - Unity: `ControladorVGR_mqtt.cs`, `GripVGR_proxy.cs`. Topics: `dt/vgr/pos`, `dt/vgr/grip`.
 
+## Planta virtual (2026-12-28) · 🟡 provisional
+`VGR.py`, `DPS.py` y `Nfc.py` originales, sin tocar, mueven el robot en `PlantaVirtual.unity`. Con las cinco estaciones a la vez, una pieza hace el recorrido entero: **entrada → color → chip → almacén**, y al pedirla, **almacén → horno → clasificadora → chip → salida**. Código: `VGR_Planta.cs`, `EjeEncoder.cs`, `VirtualIO_TXT2.cs`, `virtual/nfc_virtual.py` y `virtual/pedidos.py`. Cómo usarlo: `virtual/README.md`.
+
+![[2026-12-28_vgr_guardar.jpg]]
+![[2026-12-28_vgr_sacar.jpg]]
+*Arriba, guardar una pieza blanca. Abajo, pedirla.*
+
+**Todos los valores están en `ParametrosVGR.asset`** (clic en el archivo y se cambian en el Inspector), cada uno con su origen.
+
+| Qué | Valor provisional | De dónde sale |
+|---|---|---|
+| Giro | 0,196° por paso; 159 / 178 pasos/s | ángulo: escena · velocidad: grabación real |
+| Subida | 0,128 mm por paso; 191 bajando, 157 subiendo | ídem |
+| Brazo | 0,129 mm por paso; 183 / 167 pasos/s | ídem |
+| Posiciones de cada estación, en pasos | las de `FactoryCalibDefault.json` | programa original |
+| Distancia para agarrar | hasta 17,5 mm de lado y 12 mm de alto | radio: escena · altura: suposición |
+| Distancia para soltar | hasta 30 mm del centro del apoyo | suposición, por la salida (abajo) |
+| Tensiones de color | 675 / 1225 / 1650 mV | centro de cada rango de `DPS.py` |
+
+**Cómo agarra.** La ventosa coge la pieza si hay vacío (compresor y válvula encendidos), está cerca y la pieza está debajo. Al quitar el vacío, la suelta: si hay un apoyo debajo, queda en él; si no, se cae y se apunta un fallo.
+
+**Decisiones de Claude, fáciles de cambiar**
+- **La pieza queda centrada al dejarla.** Los apoyos tienen bordes que la guían. Sin esto, los pocos milímetros de cada paso se irían sumando.
+- **La salida es donde peor cuadra la escena.** Con la calibración de fábrica, la ventosa llega a 18 mm del centro. En la primera prueba la pieza cayó fuera; se subió la tolerancia de 25 a 30 mm. Es un parche hasta medir en la maqueta.
+- **La pieza de la salida se retira a mano** (tecla R), como en la maqueta.
+- **El chip se lee y se escribe al instante.** En la maqueta el robot está parado unos 7,6 s.
+- **Pedidos en fila y con aviso.** En la maqueta, pedir un color que no hay deja al robot 50 s esperando y acaba en error.
+- **Cámara, altavoz y sensor ambiental:** no hacen nada. El programa los pide para arrancar.
+
+**Comparado con la grabación real,** desde que coge la pieza en el almacén:
+
+| | Blanca | Roja | Azul |
+|---|---|---|---|
+| La deja en el horno: virtual / real | 12,1 / 12,4 s | 12,2 / 12,1 s | 12,2 / 12,4 s |
+| La recoge de la rampa | 65,0 / 67,4 s | 67,1 / 69,6 s | 69,1 / 71,3 s |
+| La deja en la salida | 81,5 / 91,5 s | 83,7 / 90,6 s | 85,7 / 93,1 s |
+
+![[2026-12-28_vgr_real_vs_virtual.png]]
+*El orden y las posiciones coinciden. En la blanca, casi toda la diferencia del final son los 7,6 s del chip.*
+
+⚠️ No es una validación: las velocidades salen de esas mismas grabaciones. Lo que falta medir está en [[Pruebas en la planta real]].
+
+⚠️ Al arrancar, el robot tarda unos 5,5 s en subir a su referencia y el programa original se para a los 7 s. Si el PC se atasca justo entonces, sale `timeout 7.0s`: hay que reiniciar Play y el programa.
+
 ## 🔧 Diseño de Mario
-- ❓ Cinemática de 3 ejes: pasos de encoder → ángulo y desplazamientos → posición de la ventosa.
-- ❓ ¿Cuándo "agarra" la ventosa? (contacto + vacío). Ver [[Neumática - válvula y compresor]].
+- ❓ Cinemática de 3 ejes: pasos de encoder → ángulo y desplazamientos → posición de la ventosa. (Provisional, arriba.)
+- ❓ ¿Cuándo "agarra" la ventosa? (contacto + vacío). (Provisional, arriba.) Ver [[Neumática - válvula y compresor]].

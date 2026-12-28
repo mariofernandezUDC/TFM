@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-28] estación | VGR y DPS: robot virtual en Unity y fábrica entera (medidas provisionales)
+- Código: `31e19df` (virtual), `d48ed6c` (Unity). Capturas en `attachments/VGR`.
+- Nuevo: [Pruebas en la planta real](proyecto/Pruebas%20en%20la%20planta%20real.md), lista única para el día de la maqueta.
+- Actualizadas: diario 2026-12-28, VGR, DPS, HBW, D006 (D006.10 y D006.11), 00 Contexto, Plan de trabajo, index, README de `virtual/`.
+
 ## [2026-12-28] estación | HBW: planta virtual del almacén en Unity (medidas provisionales)
 - Código: `HBW_Planta.cs`, `EjeEncoder.cs`, `VirtualIO_TXT1.cs`, `ParametrosHBW`, `PlantaHBWTest.cs`, `vgr_fingido.py`, `run_virtual.py --estacion hbw`, `test_hbw.py`.
 - Capturas en `attachments/HBW`. Serie larga de azules MPO → SLD: 12 de 12.

@@ -15,7 +15,7 @@ Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es un
 - 🧭 [[Guía - Índice]]: los pasos concretos para ir desarrollando.
 - 📓 Diario: la última sesión está en [[2026-12-28]].
 - ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. En curso: cerrar la SLD.
-  - 🧪 Para la próxima sesión con la maqueta: [[Sesión de maqueta - Cerrar la SLD]]. Informe que se rellena después: [[Informe SLD - después de calibrar]].
+  - 🧪 Para el día de la maqueta: [[Pruebas en la planta real]] (todas las estaciones). Detalle de la SLD: [[Sesión de maqueta - Cerrar la SLD]]. Informe que se rellena después: [[Informe SLD - después de calibrar]].
   - ➡️ Qué estación va después: [[Siguiente estación - propuesta]] (propuesta, decide Mario).
 - 💡 Extras para cuando la planta virtual sea fiable (alumno, inyección de fallos, empaquetado): [[Extras - ideas]].
 
