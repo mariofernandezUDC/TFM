@@ -6,7 +6,8 @@
     --estacion mpo+sld  las dos a la vez: la pieza pasa del MPO a la SLD (TXT 3, 4 y 5)
     --estacion hbw      `thread_HBW` de vscode/lib/HBW.py (TXT 1), con un VGR fingido que le hace los pedidos
     --estacion vgr+hbw  `thread_VGR` y `thread_DPS` originales con el almacén (TXT 1 y 2)
-    --estacion fabrica  las cinco estaciones a la vez (TXT 1 a 5)
+    --estacion ssc      la cámara y el semáforo: `init_SSC_PTU` y `thread_lights` originales (TXT 0)
+    --estacion fabrica  las seis estaciones a la vez (TXT 0 a 5)
 - Con `--programa ruta.py`: ejecuta el programa de un alumno, de arriba abajo,
   igual que el TXT ejecuta un `main.py` de ROBO Pro Coding (`__name__ == "__main__"`).
 
@@ -23,7 +24,7 @@ cerradas), enseña el error y termina con código 1. Sin latido, Unity pasa a
 estado seguro (D006.5). Si el programa acaba o se para con Ctrl+C, también se
 paran las salidas: la cinta nunca se queda en marcha.
 
-Uso:  py -3.12 virtual/run_virtual.py [--estacion sld|mpo|mpo+sld|hbw|vgr+hbw|fabrica] [--programa ruta.py] [--broker localhost] [--puerto 1883] [--log INFO]
+Uso:  py -3.12 virtual/run_virtual.py [--estacion sld|mpo|mpo+sld|hbw|vgr+hbw|ssc|fabrica] [--programa ruta.py] [--broker localhost] [--puerto 1883] [--log INFO]
 """
 
 import argparse
@@ -81,7 +82,10 @@ NIVELES_LOG = {
 
 # Qué TXT se conectan por vio en cada caso. El resto son tontos (D006.9).
 ESTACIONES = {"sld": {5}, "mpo": {3, 4}, "mpo+sld": {3, 4, 5}, "hbw": {1},
-              "vgr+hbw": {1, 2}, "fabrica": {1, 2, 3, 4, 5}}
+              "vgr+hbw": {1, 2}, "ssc": {0}, "fabrica": {0, 1, 2, 3, 4, 5}}
+
+# Órdenes de mover la cámara, con el formato de la maqueta: {"cmd": "relmove_left", "degree": 10}
+TOPIC_CAMARA = "vio/ssc/orden"
 
 # Mismo formato que Log.py
 FORMATO_LOG = "%(asctime)s [%(threadName)s] %(levelname)-10s %(funcName)3s %(message)s   #%(filename)3s:%(lineno)d"
@@ -201,18 +205,24 @@ def preparar_almacen(args):
   HBW_Storage.subprocess = SimpleNamespace(Popen=lambda *a, **k: None)   # el chmod 777 de Linux
 
 
+def sin_camara():
+  """`cv2` y `lib.camera` (las imágenes de la cámara) no están en el PC: módulos vacíos."""
+  import types
+  for nombre in ("cv2", "lib.camera"):
+    sys.modules.setdefault(nombre, types.ModuleType(nombre))
+
+
 def preparar_vgr(args):
   """Lo que necesita thread_VGR además de sus E/S, en el orden de FactoryMain.py. VGR.py y DPS.py no se tocan.
 
-  - VGR.py importa media fábrica, y con ella la cámara (`cv2` y `lib.camera`), que aquí no hay: módulos vacíos.
+  - VGR.py importa media fábrica, y con ella la cámara: sin_camara().
   - El lector NFC: nfc_virtual.py (FactoryMain.py:80).
   - thread_DPS pone los umbrales de color, arranca dos hilos y se queda en `while True: pass`. En el PC
     esa vuelta sin pausa quitaría tiempo a los demás hilos, así que se le corta justo antes.
   """
   import types
   import nfc_virtual
-  for nombre in ("cv2", "lib.camera"):
-    sys.modules.setdefault(nombre, types.ModuleType(nombre))
+  sin_camara()
   nfc_virtual.arrancar(args.broker, args.puerto)
   from lib import DPS, Nfc
   from lib.Factory import init_VGRHBW
@@ -229,6 +239,49 @@ def preparar_vgr(args):
         raise SystemExit                                     # acaba solo thread_DPS, sin avisos
   DPS.threading = types.SimpleNamespace(Thread=HiloQueCorta)
   return threading.Thread(target=DPS.thread_DPS, name="thread_DPS", daemon=True)
+
+
+def preparar_camara(args):
+  """La cámara y el semáforo (SSC), como en FactoryMain.py. Devuelve los hilos que hay que lanzar.
+
+  - thread_lights: el semáforo. Mira el estado de las cuatro estaciones, así que con la SSC sola se
+    queda en amarillo y verde a la vez, que es su «no lo sé».
+  - init_SSC_PTU: busca la referencia y apunta la cámara al almacén. Al acabar, el hilo termina.
+    Entre medias se carga la calibración de fábrica, como hace loadFileFactoryCalib().
+  - Las órdenes de mover la cámara llegan por `vio/ssc/orden` y las atiende el mqtt_callback4 original.
+  """
+  import json
+  from types import SimpleNamespace
+  from escucha import escuchar
+  sin_camara()
+  if "pynfc" not in sys.modules:      # la SSC sola: VGR.py también importa el lector NFC
+    import nfc_virtual
+    nfc_virtual.instalar(nfc_virtual.Lector())
+  import lib.VGR   # noqa: F401
+  from lib import SSC_PTU_Axes1Ref as ptu
+  from lib.Factory_Variables import set_init_finished
+  from lib.SSC_Lights import thread_lights
+  from lib.SSC_Subscriber import mqtt_callback4
+
+  def camara():
+    calibracion = json.loads((VSCODE / "data" / "FactoryCalibDefault.json").read_text(encoding="utf-8"))
+    def calibrar():
+      while ptu.poslist_SSC is None:
+        time.sleep(0.01)
+      ptu.set_calib_data_SSC([calibracion["SSC"]["poslist"]])
+    threading.Thread(target=calibrar, daemon=True).start()
+    ptu.init_SSC_PTU()
+    set_init_finished(True)     # antes de esto, el programa original no hace caso a las órdenes
+    print("[camara] Lista.")
+
+  def orden(texto):
+    try:
+      mqtt_callback4(SimpleNamespace(payload=texto))
+    except (ValueError, KeyError, TypeError):
+      logging.warning("Orden de cámara no válida: %r", texto[:100])
+
+  escuchar(args.broker, args.puerto, "camara", TOPIC_CAMARA, orden)
+  return threading.Thread(target=thread_lights, name="thread_lights", daemon=True), threading.Thread(target=camara, name="init_SSC_PTU", daemon=True)
 
 
 def lanzar_fabrica(args):
@@ -255,6 +308,13 @@ def lanzar_fabrica(args):
   elif args.estacion == "hbw":
     import vgr_fingido
     vgr_fingido.arrancar(args.broker, args.puerto)
+  if toda or args.estacion == "ssc":
+    if args.estacion == "ssc":
+      from lib.Axes1Ref import initlib_Axes1Ref
+      initlib_Axes1Ref()
+    luces, camara = preparar_camara(args)
+    camara.start()                # acaba al dejar la cámara en su sitio: no se vigila
+    hilos.append(luces)
   if toda or "mpo" in args.estacion:
     from lib.MPO import thread_MPO
     hilos.append(threading.Thread(target=thread_MPO, name="thread_MPO", daemon=True))

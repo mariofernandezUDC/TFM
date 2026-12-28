@@ -47,17 +47,6 @@ class _Borne:
     self.enlace = controlador.enlace
 
 
-class _SoloTonto(_Borne):
-  """Borne que el protocolo `vio` aún no define. Solo existe en controladores tontos."""
-
-  def __init__(self, controlador, puerto, prefijo):
-    super().__init__(controlador, puerto, prefijo)
-    if self.enlace is not None:
-      raise NotImplementedError(
-        "{} ({}) en el TXT {} no está en el protocolo vio (D006)".format(
-          self.clave, type(self).__name__, controlador.numero))
-
-
 # --- Entradas ---
 
 class _Entrada(_Borne):
@@ -105,14 +94,13 @@ class ColorSensor(_Entrada):
     return self._leer()
 
 
-class PhotoResistor(_SoloTonto):
-  """LDR del TXT 0. Solo tonto: no está en vio."""
-
-  def __init__(self, controlador, puerto):
-    super().__init__(controlador, puerto, "I")
+class PhotoResistor(_Entrada):
+  """LDR del TXT 0: resistencia en ohmios. Más luz, menos ohmios."""
+  TIPO = int
+  NEUTRO = 0
 
   def get_resistance(self):
-    return 0
+    return self._leer()
 
 
 # --- Salidas ---
@@ -349,10 +337,14 @@ class PhotoTransistorCounter(_Entrada):
     return 0
 
 
-# --- I2C y USB (solo tontos) ---
+# --- I2C y USB: no viajan por vio ---
 
-class EnvironmentSensor(_SoloTonto):
-  """Sensor ambiental BME680 del TXT 0."""
+class EnvironmentSensor(_Borne):
+  """Sensor ambiental BME680 del TXT 0. Mide siempre lo mismo: ninguna estación decide nada con él.
+
+  Valores de las grabaciones reales (i/bme680, julio de 2026). Son 4 °C más que lo publicado, porque
+  SSC_Publisher.py resta 4: el sensor está junto al procesador y se calienta.
+  """
 
   def __init__(self, controlador, puerto):
     super().__init__(controlador, puerto, "I2C")
@@ -361,23 +353,23 @@ class EnvironmentSensor(_SoloTonto):
     """SSC_Publisher.py lo llama al importarse. Aquí la medida no cambia nunca."""
 
   def get_temperature(self):
-    return 0.0
+    return 32.5
 
   def get_humidity(self):
-    return 0.0
+    return 42.0
 
   def get_pressure(self):
-    return 0.0
+    return 1017.8
 
   def get_indoor_air_quality_as_number(self):
     return 0
 
   def get_accuracy(self):
-    return 0
+    return 2
 
 
-class Camera(_SoloTonto):
-  """Cámara USB del TXT 0. Sin funciones: la SLD no la usa."""
+class Camera(_Borne):
+  """Cámara USB del TXT 0. Se mueve (SSC), pero no da imágenes a Python."""
 
   def __init__(self, controlador, puerto):
     super().__init__(controlador, puerto, "USB")

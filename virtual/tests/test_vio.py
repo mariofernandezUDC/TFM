@@ -157,9 +157,12 @@ class TestTontos(unittest.TestCase):
     motor.start()
     self.assertEqual(motor.get_speed(), 512)
 
-  def test_borne_fuera_del_protocolo_en_txt5_avisa(self):
-    with self.assertRaises(NotImplementedError):
-      d.PhotoResistor(d.Controlador(5, vio.EnlaceVio(5)), 3)
+  def test_ldr_viaja_como_entero(self):
+    enlace = vio.EnlaceVio(0)
+    ldr = d.PhotoResistor(d.Controlador(0, enlace), 3)
+    self.assertEqual(enlace._tipos_entrada["I3"], int)
+    self.assertEqual(d.PhotoResistor(d.Controlador(1), 3).get_resistance(), 0)
+    self.assertEqual(ldr.clave, "I3")
 
 
 if __name__ == "__main__":
