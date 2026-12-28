@@ -161,6 +161,10 @@ class TestCicloMPO(unittest.TestCase):
     self.assertEqual(ev.count("3O8 ON"), 14, "la luz del horno tiene que encenderse 14 veces")
     # La luz (y lo que hacen a la vez los dos hilos) va aparte: aquí se mira el orden del resto.
     secuencia = [e for e in ev if not e.startswith(("3O8", "3M2CW", "3M2 para", "4M1CCW", "4M1 para"))]
+    # openDoor() da estas dos órdenes seguidas a TXT distintos, y cada TXT tiene su conexión: a veces (5 de 600
+    # medidas el 2026-12-28) la segunda llega antes. A la planta le da igual, así que valen los dos órdenes.
+    if secuencia[:2] == ["3O7 ON", "4O8 ON"]:
+      secuencia[:2] = ["4O8 ON", "3O7 ON"]
     self.assertEqual(secuencia, [
       "4O8 ON", "3O7 ON", "3M1CW", "3M1 para", "3O7 OFF",             # puerta, bandeja adentro, puerta
       "3O7 ON", "3M1CCW", "3M1 para",                                 # puerta, bandeja afuera
