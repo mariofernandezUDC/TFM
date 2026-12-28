@@ -71,4 +71,6 @@ I1 → cinta ON (512) → I3 → cinta OFF → **cinta ON (350, contando C1)** �
 - [ ] `a_eventos.py`: modo alumno (rampa sin evento de cilindro: `nivel4.py` no escribe `sld_cylinder_state`).
 - [x] Copia de seguridad del FactoryMain que hay en el TXT: `TFM-UNITY\planta_real\FactoryMain_planta_real.ft`.
 
+⚠️ Las grabaciones de julio (`datosPieza*.json`) ya se usaron para ajustar la virtual: qué valores salen de ellas está en [[Comparación de la fábrica - ensayo con julio]]. No sirven para validarlos.
+
 Relacionado: [[D006 Protocolo vio]], [[D007 Quién mueve la escena]], [[SLD - Clasificadora]], [[F0 - Prueba de concepto SLD]].

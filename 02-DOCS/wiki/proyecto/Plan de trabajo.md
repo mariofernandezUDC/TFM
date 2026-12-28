@@ -40,7 +40,7 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 - ✅ (2026-12-28) **Motor con encoder en la librería virtual** (`set_distance`, `start_sync`, `get_count`), D006.10.
 - ⏳ 🔧 **Día de maqueta:** [[Pruebas en la planta real]], lista única de todas las estaciones. El grabador de toda la fábrica ya está preparado y ensayado en el PC.
 - ✅ (2026-12-28) Comparador de toda la fábrica, ensayado con las grabaciones de julio ([[Comparación de la fábrica - ensayo con julio]]): la virtual pide una pieza en 82,1 s y la real en 91,3 s.
-- ⏳ Siguiente, sin maqueta: que leer y escribir el chip tarde lo mismo que en la real (explica más de la mitad de la diferencia).
+- ✅ (2026-12-28) El lector del chip tarda y falla el primer intento como en la maqueta: 87,5 s frente a 91,3 s (9 de 16 tramos cumplen). Con qué valores de julio está ajustada la virtual: misma nota.
 - ✅ (2026-12-28) **VGR y DPS en Unity:** `VGR.py` original, con medidas provisionales. Las cinco estaciones juntas llevan una pieza de cada color de la entrada a la salida ([[VGR - Robot de vacío]]). Falta medir en la maqueta.
 - ✅ (2026-12-28) **SSC en Unity:** cámara y semáforo originales, con valores provisionales ([[SSC - Cámara y semáforo]]). Con ella están las seis estaciones en la virtual; lo que queda es medir y validar en la maqueta.
 - ✅ (2026-12-28) **HBW en Unity:** `HBW.py` original guarda y saca piezas, con medidas provisionales. Falta medir los mm por paso en la maqueta 🔧 y validar ([[HBW - Almacén]]).

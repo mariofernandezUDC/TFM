@@ -1,6 +1,7 @@
 # Log
 
 ## [2026-12-28] validación | comparador de toda la fábrica, ensayado con las grabaciones de julio
+- Añadido después: tiempo del chip y lista de valores sacados de julio.
 - Nuevo: [informe del ensayo](proyecto/Comparación%20de%20la%20fábrica%20-%20ensayo%20con%20julio.md) y su gráfica en `attachments/validacion`.
 - Actualizadas: diario 2026-12-28, Pruebas en la planta real, 00 Contexto, Plan de trabajo, index, Librería fischertechnik virtual, los README de `virtual/` y `virtual/validacion/`.
 

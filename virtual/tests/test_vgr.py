@@ -67,6 +67,23 @@ class TestNfc(unittest.TestCase):
     self.assertEqual(json.loads(lineas[0][10:]),
                      [None, UID, False, [UID, 0, 2, 5], [1.5e9, 0, 1.6e9], None, None])
 
+  def test_el_primer_intento_falla_como_en_la_maqueta(self):
+    """Tarda y falla una vez con cada chip que llega; al repetir va al momento (nfc_virtual.py, valores provisionales)."""
+    lector = nfc_virtual.Lector(detectar_s=0.2, primer_intento_s=0.3, falla_el_primero=True)
+    for _ in range(2):
+      lector.recibir('{"uid": "%s"}' % UID)
+      t0 = time.monotonic()
+      self.assertEqual(lector.detectar(), UID)
+      self.assertEqual(lector.escribir(UID, 4, b"abcd"), 0)
+      self.assertGreaterEqual(time.monotonic() - t0, 0.45)
+      self.assertEqual(lector.leer(UID, 4, 4, bytearray(4)), -1)
+      t0, destino = time.monotonic(), bytearray(4)
+      lector.detectar()
+      lector.escribir(UID, 4, b"abcd")
+      self.assertEqual((lector.leer(UID, 4, 4, destino), destino), (4, b"abcd"))
+      self.assertLess(time.monotonic() - t0, 0.1)
+      lector.recibir('{"uid": ""}')            # se la llevan y vuelve
+
   def test_mensajes(self):
     lector = nfc_virtual.Lector()
     lector.recibir(b'{"uid": "%s"}' % UID.encode())

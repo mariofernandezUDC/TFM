@@ -22,11 +22,24 @@ from escucha import escuchar
 
 TOPIC = "vio/nfc"
 CADUCA_S = 2.0
+
+# --- PROVISIONAL: cuánto tarda el lector de la maqueta ---
+# Medias de las tres grabaciones de julio de 2026 (datosPieza*.json), una por color. Como salen de ahí,
+# esas grabaciones no sirven para validar este tramo. Para quitar la espera: DETECTAR_S = PRIMER_INTENTO_S = 0
+# y PRIMER_INTENTO_FALLA = False.
+DETECTAR_S = 1.1              # desde que el robot para sobre el lector hasta que ve el chip (0,4 a 1,6 s)
+PRIMER_INTENTO_S = 3.6        # lo que dura el primer intento de grabar (2,8 a 5,1 s)
+PRIMER_INTENTO_FALLA = True   # en las tres, la primera comprobación falla y VGR.py espera 1 s y repite
+
 _PAGINAS = 45           # memoria de un NTAG213: 45 páginas de 4 bytes
 
 
 class Lector:
-  def __init__(self):
+  """Sin argumentos contesta al instante y nunca falla (tests). `arrancar()` le pone los tiempos de la maqueta."""
+
+  def __init__(self, detectar_s=0.0, primer_intento_s=0.0, falla_el_primero=False):
+    self._detectar_s, self._primer_intento_s, self._falla_el_primero = detectar_s, primer_intento_s, falla_el_primero
+    self._por_detectar = self._por_grabar = self._por_fallar = True    # se renuevan con cada chip que llega
     self._uid, self._hora = "", 0.0
     self.chips = {}     # uid -> memoria del chip
 
@@ -38,10 +51,19 @@ class Lector:
     if not isinstance(uid, str):
       logging.warning("Mensaje no válido en %s: %r", TOPIC, texto[:100])
       return
+    if uid != self._uid:
+      self._por_detectar = self._por_grabar = self._por_fallar = True
     self._uid, self._hora = uid, time.monotonic()
 
   def uid(self):
     return self._uid if time.monotonic() - self._hora < CADUCA_S else ""
+
+  def detectar(self):
+    """Lo que tarda el lector en ver el chip que acaba de llegar. Después lo ve al momento."""
+    if self.uid() and self._por_detectar:
+      self._por_detectar = False
+      time.sleep(self._detectar_s)
+    return self.uid()
 
   def memoria(self, uid):
     return self.chips.setdefault(uid, bytearray(_PAGINAS * 4))
@@ -51,11 +73,17 @@ class Lector:
   def leer(self, tag, desde, hasta, destino):
     if self.uid() != tag:
       return -1         # han quitado la pieza a mitad
+    if self._falla_el_primero and self._por_fallar:
+      self._por_fallar = False
+      return -1
     datos = self.memoria(tag)[desde * 4:(hasta + 1) * 4]
     destino[:] = datos
     return len(datos)
 
   def escribir(self, tag, pagina, bytes4):
+    if self._por_grabar:
+      self._por_grabar = False
+      time.sleep(self._primer_intento_s)
     if self.uid() != tag:
       return -1
     self.memoria(tag)[pagina * 4:pagina * 4 + 4] = bytes(bytes4)
@@ -71,7 +99,7 @@ def _pynfc(lector):
       pass
 
     def poll(self, modulations=(), times=1, delay=1):
-      uid = lector.uid()
+      uid = lector.detectar()
       if uid:
         yield types.SimpleNamespace(uid=uid.encode(), type=7)      # 7 = NTAG21x
 
@@ -106,7 +134,7 @@ def instalar(lector):
 
 
 def arrancar(broker, puerto):
-  lector = Lector()
+  lector = Lector(DETECTAR_S, PRIMER_INTENTO_S, PRIMER_INTENTO_FALLA)
   instalar(lector)
   escuchar(broker, puerto, "nfc-virtual", TOPIC, lector.recibir)
   return lector
