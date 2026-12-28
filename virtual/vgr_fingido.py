@@ -1,4 +1,4 @@
-"""Hace de VGR para el almacén (HBW), mientras el VGR virtual no exista.
+"""Hace de VGR para el almacén (HBW) cuando se prueba solo (`--estacion hbw`). Con el VGR.py original, ver pedidos.py.
 
 `thread_HBW` no hace nada por su cuenta: espera a que el VGR le pida una caja vacía (para guardar
 una pieza) o una pieza de un color. Este módulo hace esas peticiones con las mismas funciones de
@@ -15,6 +15,8 @@ import queue
 import threading
 import time
 import uuid
+
+from escucha import escuchar
 
 TOPIC = "vio/hbw/pedido"
 COLORES = ("WHITE", "RED", "BLUE")
@@ -83,22 +85,16 @@ def _atender():
     print("[VGR fingido] {} {}: {} en {:.1f} s".format(accion, color, "hecho" if bien else "SIN RESPUESTA", time.monotonic() - t0))
 
 
+def _recibir(texto):
+  pedido = leer_pedido(texto)
+  if pedido is None:
+    logging.warning("Pedido no válido en %s: %r", TOPIC, texto[:100])
+  else:
+    _pedidos.put(pedido)
+
+
 def arrancar(broker, puerto):
   """Escucha los pedidos y los atiende en un hilo. Devuelve el cliente MQTT."""
-  import paho.mqtt.client as mqtt
-  from paho.mqtt.enums import CallbackAPIVersion
-
-  def recibir(_cliente, _datos, mensaje):
-    pedido = leer_pedido(mensaje.payload)
-    if pedido is None:
-      logging.warning("Pedido no válido en %s: %r", TOPIC, mensaje.payload[:100])
-    else:
-      _pedidos.put(pedido)
-
-  cliente = mqtt.Client(callback_api_version=CallbackAPIVersion.VERSION2, client_id="vgr-fingido-" + uuid.uuid4().hex[:8])
-  cliente.on_connect = lambda c, *a: c.subscribe(TOPIC)
-  cliente.on_message = recibir
-  cliente.connect(broker, puerto)
-  cliente.loop_start()
+  cliente = escuchar(broker, puerto, "vgr-fingido", TOPIC, _recibir)
   threading.Thread(target=_atender, name="vgr_fingido", daemon=True).start()
   return cliente

@@ -5,6 +5,8 @@
     --estacion mpo      `thread_MPO` de vscode/lib/MPO.py (M3; TXT 3 y 4)
     --estacion mpo+sld  las dos a la vez: la pieza pasa del MPO a la SLD (TXT 3, 4 y 5)
     --estacion hbw      `thread_HBW` de vscode/lib/HBW.py (TXT 1), con un VGR fingido que le hace los pedidos
+    --estacion vgr+hbw  `thread_VGR` y `thread_DPS` originales con el almacén (TXT 1 y 2)
+    --estacion fabrica  las cinco estaciones a la vez (TXT 1 a 5)
 - Con `--programa ruta.py`: ejecuta el programa de un alumno, de arriba abajo,
   igual que el TXT ejecuta un `main.py` de ROBO Pro Coding (`__name__ == "__main__"`).
 
@@ -21,7 +23,7 @@ cerradas), enseña el error y termina con código 1. Sin latido, Unity pasa a
 estado seguro (D006.5). Si el programa acaba o se para con Ctrl+C, también se
 paran las salidas: la cinta nunca se queda en marcha.
 
-Uso:  py -3.12 virtual/run_virtual.py [--estacion sld|mpo|mpo+sld] [--programa ruta.py] [--broker localhost] [--puerto 1883] [--log INFO]
+Uso:  py -3.12 virtual/run_virtual.py [--estacion sld|mpo|mpo+sld|hbw|vgr+hbw|fabrica] [--programa ruta.py] [--broker localhost] [--puerto 1883] [--log INFO]
 """
 
 import argparse
@@ -71,10 +73,15 @@ NIVELES_LOG = {
   "TRACE0_HBW": 7,
   "TRACE_HBW": 17,
   "DEBUG_HBW": 27,
+  # initlog_NFC(8, 0, 0): el lector de chips del VGR (Nfc.py).
+  "TRACE0_NFC": 8,
+  "TRACE_NFC": 0,
+  "DEBUG_NFC": 0,
 }
 
 # Qué TXT se conectan por vio en cada caso. El resto son tontos (D006.9).
-ESTACIONES = {"sld": {5}, "mpo": {3, 4}, "mpo+sld": {3, 4, 5}, "hbw": {1}}
+ESTACIONES = {"sld": {5}, "mpo": {3, 4}, "mpo+sld": {3, 4, 5}, "hbw": {1},
+              "vgr+hbw": {1, 2}, "fabrica": {1, 2, 3, 4, 5}}
 
 # Mismo formato que Log.py
 FORMATO_LOG = "%(asctime)s [%(threadName)s] %(levelname)-10s %(funcName)3s %(message)s   #%(filename)3s:%(lineno)d"
@@ -179,14 +186,12 @@ def preparar_almacen(args):
   - initlib_Axes1Ref(): límites y timeouts de los ejes con encoder (FactoryMain.py:78).
   - El inventario se guarda en /opt/ft/workspaces, que solo existe en el TXT. Aquí va a una carpeta
     temporal nueva: el almacén virtual empieza siempre vacío, igual que las cajas de Unity al darle a Play.
-  - Quien le pide piezas: vgr_fingido.py.
   """
   import builtins
   import tempfile
   from types import SimpleNamespace
   from lib.Axes1Ref import initlib_Axes1Ref
   from lib import HBW_Storage
-  import vgr_fingido
 
   initlib_Axes1Ref()
   carpeta = Path(tempfile.mkdtemp(prefix="hbw_virtual_"))
@@ -194,7 +199,36 @@ def preparar_almacen(args):
   HBW_Storage.open = lambda ruta, *a, **k: builtins.open(aqui(ruta), *a, **k)
   HBW_Storage.exists = lambda ruta: aqui(ruta).exists()
   HBW_Storage.subprocess = SimpleNamespace(Popen=lambda *a, **k: None)   # el chmod 777 de Linux
-  vgr_fingido.arrancar(args.broker, args.puerto)
+
+
+def preparar_vgr(args):
+  """Lo que necesita thread_VGR además de sus E/S, en el orden de FactoryMain.py. VGR.py y DPS.py no se tocan.
+
+  - VGR.py importa media fábrica, y con ella la cámara (`cv2` y `lib.camera`), que aquí no hay: módulos vacíos.
+  - El lector NFC: nfc_virtual.py (FactoryMain.py:80).
+  - thread_DPS pone los umbrales de color, arranca dos hilos y se queda en `while True: pass`. En el PC
+    esa vuelta sin pausa quitaría tiempo a los demás hilos, así que se le corta justo antes.
+  """
+  import types
+  import nfc_virtual
+  for nombre in ("cv2", "lib.camera"):
+    sys.modules.setdefault(nombre, types.ModuleType(nombre))
+  nfc_virtual.arrancar(args.broker, args.puerto)
+  from lib import DPS, Nfc
+  from lib.Factory import init_VGRHBW
+  import lib.VGR   # noqa: F401  (importa el resto de la fábrica antes de arrancar ningún hilo)
+
+  Nfc.nfc_init()
+  init_VGRHBW()
+
+  class HiloQueCorta(threading.Thread):
+    def start(self):
+      es_el_ultimo = self._target is DPS.thread_update_dso   # lo que hace thread_DPS justo antes del bucle
+      super().start()
+      if es_el_ultimo:
+        raise SystemExit                                     # acaba solo thread_DPS, sin avisos
+  DPS.threading = types.SimpleNamespace(Thread=HiloQueCorta)
+  return threading.Thread(target=DPS.thread_DPS, name="thread_DPS", daemon=True)
 
 
 def lanzar_fabrica(args):
@@ -205,23 +239,33 @@ def lanzar_fabrica(args):
   import lib.SLD as sld
 
   hilos = []
+  toda = args.estacion == "fabrica"
   if args.estacion != "sld":
     preparar_ejes()
-  if args.estacion == "hbw":
+  if toda or "hbw" in args.estacion:
     from lib.HBW import thread_HBW
     preparar_almacen(args)
     hilos.append(threading.Thread(target=thread_HBW, name="thread_HBW", daemon=True))
-  if "mpo" in args.estacion:
+  if toda or "vgr" in args.estacion:
+    import pedidos
+    preparar_vgr(args).start()    # thread_DPS acaba enseguida: no se vigila como los demás
+    from lib.VGR import thread_VGR
+    hilos.append(threading.Thread(target=thread_VGR, name="thread_VGR", daemon=True))
+    pedidos.arrancar(args.broker, args.puerto)
+  elif args.estacion == "hbw":
+    import vgr_fingido
+    vgr_fingido.arrancar(args.broker, args.puerto)
+  if toda or "mpo" in args.estacion:
     from lib.MPO import thread_MPO
     hilos.append(threading.Thread(target=thread_MPO, name="thread_MPO", daemon=True))
-  if "sld" in args.estacion:
+  if toda or "sld" in args.estacion:
     hilos.append(threading.Thread(target=sld.thread_SLD, name="thread_SLD", daemon=True))
 
   print("{} virtual en marcha. Broker {}:{}. Ctrl+C para parar.".format(
     args.estacion.upper(), args.broker, args.puerto))
   for hilo in hilos:
     hilo.start()
-  if "sld" in args.estacion:
+  if toda or "sld" in args.estacion:
     aplicar_calibracion_de_fabrica(sld)
   try:
     # Si se cae un hilo se para todo: es más claro que media fábrica en marcha.

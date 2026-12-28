@@ -23,3 +23,6 @@ class FTCloudClient:
     if not self._avisado:
       logging.warning("FTCloudClient virtual: la nube está desactivada, no se publica %s", topic)
       self._avisado = True
+
+  def subscribe(self, topic, callback=None, *args, **kwargs):
+    """La nube está desactivada: nunca llegará nada. Lo llaman MQTT.py y Nfc_MQTT.py al importarse."""

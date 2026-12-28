@@ -16,12 +16,24 @@ import time
 from fischertechnik.controller.Motor import Motor as _MotorBase
 
 
+class _Altavoz:
+  def play(self, archivo, repetir=False):
+    pass
+
+  def is_playing(self):
+    return False
+
+
 class Controlador:
   """Un TXT 4.0. `enlace` es None si el controlador es tonto."""
 
   def __init__(self, numero, enlace=None):
     self.numero = numero
     self.enlace = enlace
+
+  def get_loudspeaker(self):
+    """El altavoz del TXT 0 (Sound.py). Aquí no suena."""
+    return _Altavoz()
 
   def __repr__(self):
     return "Controlador(TXT {}, {})".format(self.numero, "vio" if self.enlace else "tonto")
@@ -345,6 +357,9 @@ class EnvironmentSensor(_SoloTonto):
   def __init__(self, controlador, puerto):
     super().__init__(controlador, puerto, "I2C")
 
+  def add_change_listener(self, magnitud, funcion):
+    """SSC_Publisher.py lo llama al importarse. Aquí la medida no cambia nunca."""
+
   def get_temperature(self):
     return 0.0
 
@@ -366,3 +381,6 @@ class Camera(_SoloTonto):
 
   def __init__(self, controlador, puerto):
     super().__init__(controlador, puerto, "USB")
+
+  def add_change_listener(self, magnitud, funcion):
+    """Como en el sensor ambiental: nunca hay imagen nueva."""

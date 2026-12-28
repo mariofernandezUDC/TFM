@@ -110,7 +110,17 @@ En `virtual/alumno/ejercicios/`: cuatro niveles cortos. Empieza por su `LEEME.md
 2. `py -3.12 virtual/run_virtual.py --estacion hbw`. Lanza `thread_HBW` de `vscode/lib/HBW.py`, sin cambios.
 3. En la ventana Game, tecla **7** (blanca), **8** (roja) o **9** (azul) para guardar una pieza. Con **Mayús**, para sacarla. Los pedidos se atienden de uno en uno.
 - El almacén empieza vacío cada vez. Reinicia Unity (Play) y el programa **a la vez**: cada uno lleva su cuenta de lo que hay guardado.
-- El VGR aún no existe: sus peticiones las hace `vgr_fingido.py`.
+- Aquí el almacén va solo: las peticiones del VGR las hace `vgr_fingido.py`.
+
+## El robot (VGR) y la fábrica entera
+1. Unity: `Assets/Scenes/PlantaVirtual.unity` y Play.
+2. `py -3.12 virtual/run_virtual.py --estacion fabrica` (las cinco estaciones) o `--estacion vgr+hbw` (robot y almacén).
+3. Espera unos 10 s a que el robot busque su referencia. Después, en la ventana Game:
+   - **7**, **8** o **9**: deja una pieza blanca, roja o azul en la entrada. El robot la lleva al almacén.
+   - **Mayús + 7**, **8** o **9**: la pide. Pasa por el horno y la clasificadora, y acaba en la salida.
+   - **R**: retira la pieza de la salida, como harías con la mano. **0** las quita todas.
+- Reinicia Unity (Play) y el programa **a la vez**, como con el almacén.
+- Si el robot se queda parado al empezar y sale `timeout 7.0s`, el PC iba cargado: el programa original solo da 7 s para subir. Reinicia los dos.
 
 ## Prueba automática
 ```powershell
@@ -121,6 +131,7 @@ py -3.12 -m unittest discover -s virtual/tests -v
 - `test_mpo.py`: el lazo sano global (D006.9) y un ciclo entero de `MPO.py` con una planta falsa (unos 35 s; necesita Mosquitto).
 - `test_encoder.py`: motores con encoder (D006.10). El `HBW_AxesNRef.py` original recorre los huecos del almacén contra una planta falsa (unos 30 s; necesita Mosquitto).
 - `test_hbw.py`: `HBW.py` original guarda y saca una pieza contra una planta falsa (unos 25 s; necesita Mosquitto).
+- `test_vgr.py`: `VGR.py`, `DPS.py` y `HBW.py` originales llevan una pieza de la entrada al almacén y al horno contra una planta falsa (unos 40 s; necesita Mosquitto).
 - `test_ejercicios.py`: cada solución de `alumno/ejercicios/` hace lo que pide su nivel, y cada plantilla sin rellenar se ejecuta sin errores.
 - **Con Unity en Play, los tests con maqueta fallan:** Unity también publica `vio/txt5/in` y se mezcla con la maqueta falsa. Sal de Play antes de lanzarlos.
 - `test_programa_alumno.py`: lanza `run_virtual.py --programa`. Comprueba que la plantilla arranca y para la cinta y que el ejemplo clasifica una blanca. Con los programas de `tests/programas/`, que fallan a mitad (en el hilo principal o en un hilo del alumno), comprueba que la cinta se para, que deja de llegar `out` en menos de 1 s, que el código de salida es 1 y que el error se ve claro.
@@ -135,8 +146,11 @@ py -3.12 -m unittest discover -s virtual/tests -v
 | `fischertechnik/controller/Motor.py` | `Motor.CW` y `Motor.CCW` |
 | `fischertechnik/mqtt/` | `Constants.CONTROLLER_ID` y un `FTCloudClient` desactivado |
 | `lib/display.py` | `display.set_attr()` imprime. En el TXT lo pone el sistema |
-| `run_virtual.py` | Prepara `sys.path`, los niveles de log y el reloj de 1 ms. Sin argumento lanza `thread_SLD`; con `--estacion mpo` o `mpo+sld`, también el MPO, y con `--estacion hbw`, el almacén. Con `--programa` ejecuta el programa del alumno y, si falla, para la planta |
-| `vgr_fingido.py` | Hace de VGR para el almacén: recibe los pedidos de Unity y llama a las funciones de `lib/Factory.py` |
+| `run_virtual.py` | Prepara `sys.path`, los niveles de log y el reloj de 1 ms. Sin argumento lanza `thread_SLD`; con `--estacion mpo` o `mpo+sld`, también el MPO, con `--estacion hbw`, el almacén, con `vgr+hbw`, el robot y el almacén, y con `fabrica`, todo. Con `--programa` ejecuta el programa del alumno y, si falla, para la planta |
+| `nfc_virtual.py` | Lector NFC para el `Nfc.py` original: Unity dice qué chip hay y aquí se guarda su memoria |
+| `pedidos.py` | Atiende los pedidos de Unity con la función original del VGR |
+| `escucha.py` | Escuchar un topic MQTT; lo usan los dos anteriores y `vgr_fingido.py` |
+| `vgr_fingido.py` | Hace de VGR cuando el almacén va solo: recibe los pedidos de Unity y llama a las funciones de `lib/Factory.py` |
 | `run_sld_virtual.py` | Lo mismo que `run_virtual.py` sin `--programa`. Se mantiene para los comandos del hito 1 |
 | `alumno/plantilla_sld.py`, `alumno/ejemplos/` | Plantilla comentada y ejemplo resuelto para el alumno |
 | `maqueta_manual.py` | Maqueta falsa con teclado. Publica `vio/txt5/in` a 100 Hz |
