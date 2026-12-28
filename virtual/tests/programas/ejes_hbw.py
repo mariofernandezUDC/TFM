@@ -23,7 +23,7 @@ run_virtual.preparar(args)
 
 from fischertechnik import factories            # noqa: E402
 factories.usar_controladores({1})
-run_virtual.preparar_ejes_mpo()                 # initlib_Axes2Ref() y os.EX_OK: la horquilla va por final de carrera
+run_virtual.preparar_ejes()                 # initlib_Axes2Ref() y os.EX_OK: la horquilla va por final de carrera
 from lib import Axes1Ref, HBW_AxesNRef as hbw   # noqa: E402
 
 Axes1Ref.initlib_Axes1Ref()

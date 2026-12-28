@@ -105,6 +105,13 @@ En `virtual/alumno/ejercicios/`: cuatro niveles cortos. Empieza por su `LEEME.md
 3. En la ventana Game, tecla **4** (blanca), **5** (roja) o **6** (azul): pone la pieza en el horno. **0** las quita todas.
 4. Tiempos frente a la planta real: `py -3.12 virtual/validacion/ciclo_mpo.py`, lanzado antes de meter la pieza.
 
+## El almacén (HBW)
+1. Unity: `Assets/Scenes/PlantaVirtual.unity` y Play.
+2. `py -3.12 virtual/run_virtual.py --estacion hbw`. Lanza `thread_HBW` de `vscode/lib/HBW.py`, sin cambios.
+3. En la ventana Game, tecla **7** (blanca), **8** (roja) o **9** (azul) para guardar una pieza. Con **Mayús**, para sacarla. Los pedidos se atienden de uno en uno.
+- El almacén empieza vacío cada vez. Reinicia Unity (Play) y el programa **a la vez**: cada uno lleva su cuenta de lo que hay guardado.
+- El VGR aún no existe: sus peticiones las hace `vgr_fingido.py`.
+
 ## Prueba automática
 ```powershell
 py -3.12 -m unittest discover -s virtual/tests -v
@@ -113,6 +120,7 @@ py -3.12 -m unittest discover -s virtual/tests -v
 - `test_hito1.py`: lanza `run_sld_virtual.py`, lo maneja con la misma clase que la maqueta y comprueba los pasos de arriba. Si Mosquitto no responde, se salta.
 - `test_mpo.py`: el lazo sano global (D006.9) y un ciclo entero de `MPO.py` con una planta falsa (unos 35 s; necesita Mosquitto).
 - `test_encoder.py`: motores con encoder (D006.10). El `HBW_AxesNRef.py` original recorre los huecos del almacén contra una planta falsa (unos 30 s; necesita Mosquitto).
+- `test_hbw.py`: `HBW.py` original guarda y saca una pieza contra una planta falsa (unos 25 s; necesita Mosquitto).
 - `test_ejercicios.py`: cada solución de `alumno/ejercicios/` hace lo que pide su nivel, y cada plantilla sin rellenar se ejecuta sin errores.
 - **Con Unity en Play, los tests con maqueta fallan:** Unity también publica `vio/txt5/in` y se mezcla con la maqueta falsa. Sal de Play antes de lanzarlos.
 - `test_programa_alumno.py`: lanza `run_virtual.py --programa`. Comprueba que la plantilla arranca y para la cinta y que el ejemplo clasifica una blanca. Con los programas de `tests/programas/`, que fallan a mitad (en el hilo principal o en un hilo del alumno), comprueba que la cinta se para, que deja de llegar `out` en menos de 1 s, que el código de salida es 1 y que el error se ve claro.
@@ -127,7 +135,8 @@ py -3.12 -m unittest discover -s virtual/tests -v
 | `fischertechnik/controller/Motor.py` | `Motor.CW` y `Motor.CCW` |
 | `fischertechnik/mqtt/` | `Constants.CONTROLLER_ID` y un `FTCloudClient` desactivado |
 | `lib/display.py` | `display.set_attr()` imprime. En el TXT lo pone el sistema |
-| `run_virtual.py` | Prepara `sys.path`, los niveles de log y el reloj de 1 ms. Sin argumento lanza `thread_SLD`; con `--estacion mpo` o `mpo+sld`, también el MPO. Con `--programa` ejecuta el programa del alumno y, si falla, para la planta |
+| `run_virtual.py` | Prepara `sys.path`, los niveles de log y el reloj de 1 ms. Sin argumento lanza `thread_SLD`; con `--estacion mpo` o `mpo+sld`, también el MPO, y con `--estacion hbw`, el almacén. Con `--programa` ejecuta el programa del alumno y, si falla, para la planta |
+| `vgr_fingido.py` | Hace de VGR para el almacén: recibe los pedidos de Unity y llama a las funciones de `lib/Factory.py` |
 | `run_sld_virtual.py` | Lo mismo que `run_virtual.py` sin `--programa`. Se mantiene para los comandos del hito 1 |
 | `alumno/plantilla_sld.py`, `alumno/ejemplos/` | Plantilla comentada y ejemplo resuelto para el alumno |
 | `maqueta_manual.py` | Maqueta falsa con teclado. Publica `vio/txt5/in` a 100 Hz |

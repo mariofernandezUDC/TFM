@@ -4,6 +4,7 @@
     --estacion sld      `thread_SLD` de vscode/lib/SLD.py (hito 1, por defecto)
     --estacion mpo      `thread_MPO` de vscode/lib/MPO.py (M3; TXT 3 y 4)
     --estacion mpo+sld  las dos a la vez: la pieza pasa del MPO a la SLD (TXT 3, 4 y 5)
+    --estacion hbw      `thread_HBW` de vscode/lib/HBW.py (TXT 1), con un VGR fingido que le hace los pedidos
 - Con `--programa ruta.py`: ejecuta el programa de un alumno, de arriba abajo,
   igual que el TXT ejecuta un `main.py` de ROBO Pro Coding (`__name__ == "__main__"`).
 
@@ -60,13 +61,20 @@ NIVELES_LOG = {
   "TRACE0_A1R": 1,
   "TRACE_A1R": 0,
   "DEBUG_A1R": 0,
+  # initlog_FSM(3, 0, 23) y initlog_VGR(6, 16, 26): las peticiones entre el VGR y el almacén (Factory.py, HBW.py).
+  "TRACE0_FSM": 3,
+  "TRACE_FSM": 0,
+  "DEBUG_FSM": 23,
+  "TRACE0_VGR": 6,
+  "TRACE_VGR": 16,
+  "DEBUG_VGR": 26,
   "TRACE0_HBW": 7,
   "TRACE_HBW": 17,
   "DEBUG_HBW": 27,
 }
 
 # Qué TXT se conectan por vio en cada caso. El resto son tontos (D006.9).
-ESTACIONES = {"sld": {5}, "mpo": {3, 4}, "mpo+sld": {3, 4, 5}}
+ESTACIONES = {"sld": {5}, "mpo": {3, 4}, "mpo+sld": {3, 4, 5}, "hbw": {1}}
 
 # Mismo formato que Log.py
 FORMATO_LOG = "%(asctime)s [%(threadName)s] %(levelname)-10s %(funcName)3s %(message)s   #%(filename)3s:%(lineno)d"
@@ -151,8 +159,8 @@ def aplicar_calibracion_de_fabrica(sld, timeout=5.0):
   sld.set_calib_data_SLD(None)
 
 
-def preparar_ejes_mpo():
-  """Lo que FactoryMain.py hace antes de lanzar thread_MPO, y un arreglo para Windows.
+def preparar_ejes():
+  """Lo que FactoryMain.py hace antes de lanzar thread_MPO y thread_HBW, y un arreglo para Windows.
 
   initlib_Axes2Ref() pone la velocidad y los timeouts de los ejes (FactoryMain.py:79). Si un eje
   no llega a su final de carrera a tiempo, Axes2Ref.py cierra el programa con os._exit(os.EX_OK),
@@ -165,6 +173,30 @@ def preparar_ejes_mpo():
   initlib_Axes2Ref()
 
 
+def preparar_almacen(args):
+  """Lo que necesita thread_HBW además de sus E/S. HBW.py y HBW_Storage.py no se tocan.
+
+  - initlib_Axes1Ref(): límites y timeouts de los ejes con encoder (FactoryMain.py:78).
+  - El inventario se guarda en /opt/ft/workspaces, que solo existe en el TXT. Aquí va a una carpeta
+    temporal nueva: el almacén virtual empieza siempre vacío, igual que las cajas de Unity al darle a Play.
+  - Quien le pide piezas: vgr_fingido.py.
+  """
+  import builtins
+  import tempfile
+  from types import SimpleNamespace
+  from lib.Axes1Ref import initlib_Axes1Ref
+  from lib import HBW_Storage
+  import vgr_fingido
+
+  initlib_Axes1Ref()
+  carpeta = Path(tempfile.mkdtemp(prefix="hbw_virtual_"))
+  aqui = lambda ruta: carpeta / Path(ruta).name
+  HBW_Storage.open = lambda ruta, *a, **k: builtins.open(aqui(ruta), *a, **k)
+  HBW_Storage.exists = lambda ruta: aqui(ruta).exists()
+  HBW_Storage.subprocess = SimpleNamespace(Popen=lambda *a, **k: None)   # el chmod 777 de Linux
+  vgr_fingido.arrancar(args.broker, args.puerto)
+
+
 def lanzar_fabrica(args):
   from fischertechnik import factories
   factories.usar_controladores(ESTACIONES[args.estacion])
@@ -173,8 +205,13 @@ def lanzar_fabrica(args):
   import lib.SLD as sld
 
   hilos = []
+  if args.estacion != "sld":
+    preparar_ejes()
+  if args.estacion == "hbw":
+    from lib.HBW import thread_HBW
+    preparar_almacen(args)
+    hilos.append(threading.Thread(target=thread_HBW, name="thread_HBW", daemon=True))
   if "mpo" in args.estacion:
-    preparar_ejes_mpo()
     from lib.MPO import thread_MPO
     hilos.append(threading.Thread(target=thread_MPO, name="thread_MPO", daemon=True))
   if "sld" in args.estacion:
