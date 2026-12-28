@@ -49,6 +49,7 @@ Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`
 - [ ] ⭐ Con FactoryMain, **meter una pieza de cada color por la entrada** y esperar a que se guarden. *Para qué: las grabaciones que tenemos son de sacar piezas; de guardar no hay ninguna.*
 - [ ] ⭐ **Pedir una pieza de cada color**, hasta la salida. Repetir 3 veces si da tiempo.
 - [ ] Mirar cuánto se para el robot sobre el lector del chip, al guardar y al pedir, y si en la consola de FactoryMain sale `res:  False` y luego `res:  True`. *Para qué: en julio fallaba siempre el primer intento de grabar el chip y el robot se paraba entre 4 y 8 segundos. La virtual lo imita, pero al guardar es una suposición.*
+- [ ] Con un pedido hecho, meter una pieza por la entrada antes de que el robot arranque: ¿guarda primero la pieza? *Para qué: en la virtual, sí, porque `VGR.py` mira antes la entrada.*
 - [ ] ⭐ Vídeo de un ciclo entero, con el robot a la vista.
 - [ ] ⭐ Copiar del TXT el archivo de calibración que usa la maqueta (`FactoryCalib…json`). *Para qué: en la virtual van las posiciones de fábrica. Si la maqueta está recalibrada, cambian las posiciones del robot, los huecos del almacén y los umbrales de color.*
 

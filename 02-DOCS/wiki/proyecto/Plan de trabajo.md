@@ -38,6 +38,8 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 
 ## Estado real (2026-12-28)
 - ✅ (2026-12-28) **Motor con encoder en la librería virtual** (`set_distance`, `start_sync`, `get_count`), D006.10.
+- ✅ (2026-12-28) **Prueba larga de la fábrica completa en la virtual:** 24 piezas guardadas y entregadas en dos series de unos 34 min, sin fallos ([[2026-12-28]]). Para el hito de abril falta compararla con la maqueta.
+- 📝 (2026-12-28) Memoria: borradores base para que Mario los reescriba, [[Borrador - Método]] y [[Borrador - Clasificadora (SLD)]].
 - ⏳ 🔧 **Día de maqueta:** [[Pruebas en la planta real]], lista única de todas las estaciones. El grabador de toda la fábrica ya está preparado y ensayado en el PC.
 - ✅ (2026-12-28) Comparador de toda la fábrica, ensayado con las grabaciones de julio ([[Comparación de la fábrica - ensayo con julio]]): la virtual pide una pieza en 82,1 s y la real en 91,3 s.
 - ✅ (2026-12-28) El lector del chip tarda y falla el primer intento como en la maqueta: 87,5 s frente a 91,3 s (9 de 16 tramos cumplen). Con qué valores de julio está ajustada la virtual: misma nota.

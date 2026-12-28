@@ -121,6 +121,7 @@ En `virtual/alumno/ejercicios/`: cuatro niveles cortos. Empieza por su `LEEME.md
    - **R**: retira la pieza de la salida, como harías con la mano. **0** las quita todas.
 - Reinicia Unity (Play) y el programa **a la vez**, como con el almacén.
 - Si el robot se queda parado al empezar y sale `timeout 7.0s`, el PC iba cargado: el programa original solo da 7 s para subir. Reinicia los dos.
+- Para ver si aguanta muchas piezas seguidas: menú **Planta virtual → Prueba larga (12 piezas)**, unos 35 min. Para al primer fallo y deja el resumen en `Unity/Temp/PruebaLarga/resumen.txt`.
 
 ## La cámara y el semáforo (SSC)
 1. Unity: `Assets/Scenes/PlantaVirtual.unity` y Play.

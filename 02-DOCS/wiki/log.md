@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-28] prueba | fábrica completa: 24 piezas seguidas; borradores de la memoria
+- Nuevos: Borrador - Método, Borrador - Clasificadora (SLD) y capturas en `attachments/fabrica`.
+- Actualizadas: diario 2026-12-28, Pruebas en la planta real, 00 Contexto, Plan de trabajo, Estructura de la memoria, index.
+
 ## [2026-12-28] validación | comparador de toda la fábrica, ensayado con las grabaciones de julio
 - Añadido después: tiempo del chip y lista de valores sacados de julio.
 - Nuevo: [informe del ensayo](proyecto/Comparación%20de%20la%20fábrica%20-%20ensayo%20con%20julio.md) y su gráfica en `attachments/validacion`.
