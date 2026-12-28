@@ -1,0 +1,207 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8016707084485cf48939f6264805e704, type: 3}
+  m_Name: ParametrosHBW
+  m_EditorClassIdentifier: Assembly-CSharp::PlantaVirtual.ParametrosHBW
+  mmPorPasoHorizontal:
+    valor: 0.1476
+    unidad: mm/paso
+    provisional: 1
+    origen: 'Escena: 293,0 mm entre unityH_Min y unityH_Max (ControladorHBWposition_mqtt)
+      / 1985 pasos. Las columnas dan casi lo mismo: 179,0 mm / 1215 pasos = 0,1473.'
+  mmPorPasoVertical:
+    valor: 0.1454
+    unidad: mm/paso
+    provisional: 1
+    origen: 'Escena: 122,9 mm entre unityV_Min y unityV_Max / 845 pasos. Las filas
+      dan casi lo mismo: 113,5 mm / 775 pasos = 0,1465.'
+  vHorizontalCW:
+    valor: 167.2
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512."
+  vHorizontalCCW:
+    valor: 189.3
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512."
+  maxHorizontal:
+    valor: 2060
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (2050,
+      Axes1Ref.py)."
+  vVerticalCW:
+    valor: 190.6
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512, bajando."
+  vVerticalCCW:
+    valor: 156.2
+    unidad: pasos/s
+    provisional: 1
+    origen: "Grabaci\xF3n real, a 512, subiendo."
+  maxVertical:
+    valor: 860
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: tope 10 pasos despu\xE9s del l\xEDmite del programa (850,
+      Axes1Ref.py)."
+  ajusteAltura:
+    valor: 5
+    unidad: mm
+    provisional: 1
+    origen: "Escena: lo que se baja la horquilla respecto al 0 de Adri\xE1n, para
+      que toque la caja por debajo y no la atraviese. Solo se ve."
+  sobrecarreraEjes:
+    valor: 20
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: lo que pueden pasarse del final de carrera antes del
+      tope."
+  inicialHorizontal:
+    valor: 170
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: donde aparca parkHBW() (HBW.py).'
+  inicialVertical:
+    valor: 850
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: donde aparca parkHBW() (HBW.py).'
+  carreraHorquilla:
+    valor: 39.3
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: de unityE_Recogido a unityE_Estirado.'
+  vMaxHorquilla:
+    valor: 9.68
+    unidad: mm/s
+    provisional: 1
+    origen: "Grabaci\xF3n real: extenderse tarda 3,93 s de media y recogerse 4,19
+      s (12 veces cada uno). Se usa la media, 4,06 s."
+  sobrecarreraHorquilla:
+    valor: 1
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n."
+  columna1:
+    valor: 750
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults.'
+  columna2:
+    valor: 1360
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults.'
+  columna3:
+    valor: 1965
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults.'
+  fila1:
+    valor: 70
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults.'
+  fila2:
+    valor: 435
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults.'
+  fila3:
+    valor: 845
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults.'
+  pasosCintaHorizontal:
+    valor: 0
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults (Belt).'
+  pasosCintaVertical:
+    valor: 710
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: poslist_HBW_defaults (Belt).'
+  levantar:
+    valor: 40
+    unidad: pasos
+    provisional: 1
+    origen: 'Programa: OFFSET_Y. La caja cambia de manos a mitad de esta subida o
+      bajada.'
+  toleranciaAlineacion:
+    valor: 20
+    unidad: pasos
+    provisional: 1
+    origen: "Suposici\xF3n: descentrado de lado con el que la horquilla a\xFAn coge
+      y deja la caja (\u2248 3 mm)."
+  toleranciaAgarre:
+    valor: 12
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: en la cinta, lo lejos que puede estar la caja del centro
+      de la horquilla para que la coja."
+  longitudCinta:
+    valor: 128.2
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: largo de las dos gomas (9V_Gummi_hochregal).'
+  anchoCinta:
+    valor: 30
+    unidad: mm
+    provisional: 1
+    origen: "Escena: ancho de la caja, que es m\xE1s ancha que las gomas."
+  vMaxCinta:
+    valor: 73
+    unidad: mm/s
+    provisional: 1
+    origen: "Grabaci\xF3n real: a 400, de soltar una barrera a tapar la otra pasan
+      1,31 s de media (6 veces). Son 105 mm entre barreras menos 30 de caja: 57 mm/s."
+  posI4:
+    valor: 11.1
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: centro de SensorPiezaEntrada (x 1,6228).'
+  posI1:
+    valor: 116.1
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: centro de SensorPiezaSalida (x 1,5178).'
+  posHorquillaEnCinta:
+    valor: 18.6
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: centro de la caja al dejarla la horquilla en la cinta.'
+  alturaPieza:
+    valor: 12.5
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: malla de PiezaBase.prefab, como en la SLD.'
+  fondoCaja:
+    valor: 2
+    unidad: mm
+    provisional: 1
+    origen: "Suposici\xF3n: grosor del fondo de la caja. Solo se ve."
+  esperaDejar:
+    valor: 0.5
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n. Tiene que ser < 1 s: es lo que espera thread_HBW tras
+      el acuse 2 antes de meter la caja."
+  esperaCoger:
+    valor: 2
+    unidad: s
+    provisional: 1
+    origen: "Suposici\xF3n. El almac\xE9n tarda m\xE1s de 8 s en volver a por la
+      caja."

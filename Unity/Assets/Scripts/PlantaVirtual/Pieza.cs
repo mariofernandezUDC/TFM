@@ -14,6 +14,8 @@
 // En el MPO (M3) hay estados propios, porque la pieza va pegada a lo que la lleva:
 //   EnBandeja ⇄ EnVentosa ⇄ EnMesa ──(expulsor)──▶ Deslizando ──▶ EnCinta (la de salida, y después la SLD)
 //      si algo la suelta donde no hay apoyo ──▶ Caida
+//
+// En el HBW la pieza va dentro de una caja (EnCaja) y no cambia de estado: se mueve la caja.
 
 using UnityEngine;
 
@@ -24,7 +26,7 @@ namespace PlantaVirtual
     public enum ResultadoCaptura { SinIntento, EnCurso, Capturada, NoCapturada }
 
     // Los valores nuevos van al final: Unity guarda los enum por su número.
-    public enum EstadoPieza { EnCinta, Empujada, EnRampa, EnBandeja, EnVentosa, EnMesa, Deslizando, Caida }
+    public enum EstadoPieza { EnCinta, Empujada, EnRampa, EnBandeja, EnVentosa, EnMesa, Deslizando, Caida, EnCaja }
 
     [DisallowMultipleComponent]
     public class Pieza : MonoBehaviour

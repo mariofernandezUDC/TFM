@@ -15,7 +15,7 @@
 //
 // Este script SOLO comunica. No mueve nada de la escena: eso lo hacen SLD_Planta y MPO_Planta.
 // Lo que cambia de un TXT a otro (qué E/S tiene) está en las clases hijas:
-// VirtualIO_TXT (TXT 5), VirtualIO_TXT3 y VirtualIO_TXT4.
+// VirtualIO_TXT (TXT 5), VirtualIO_TXT1, VirtualIO_TXT3 y VirtualIO_TXT4.
 //
 // Usa la misma librería MQTT que el resto del proyecto (Assets/Plugins/M2Mqtt.Net.dll),
 // pero con su propia conexión: MQTTClient.cs de Adrián no se toca (D005).
@@ -328,6 +328,19 @@ namespace PlantaVirtual
             try { if (c.IsConnected) c.Disconnect(); } catch { }
         }
 
+        /// <summary>Publica un mensaje suelto por la misma conexión (los pedidos del HBW). No es E/S. false si no se pudo.</summary>
+        public bool Publicar(string topic, string json)
+        {
+            var c = _cliente;
+            if (c == null || !c.IsConnected) return false;
+            try { c.Publish(topic, Encoding.UTF8.GetBytes(json), MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE, false); return true; }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[vio] Error al publicar {topic}: {ex.Message}");
+                return false;
+            }
+        }
+
         // Lo llama M2Mqtt desde SU hilo de red. No toca nada de Unity salvo Debug.Log,
         // que se puede llamar desde cualquier hilo.
         private void AlRecibir(object sender, MqttMsgPublishEventArgs e)
@@ -394,6 +407,25 @@ namespace PlantaVirtual
             return true;
         }
 
+        private static readonly Regex ReDistance = new Regex("\"distance\"\\s*:\\s*(null|\\d+)\\s*(,|$)", RegexOptions.Compiled);
+        private static readonly Regex ReOrden = new Regex("\"orden\"\\s*:\\s*(\\d+)\\s*(,|$)", RegexOptions.Compiled);
+
+        /// <summary>Lee un motor con encoder (D006.10): lo de Motor más distance (entero o null) y orden (entero ≥ 0).</summary>
+        public static bool MotorEncoder(string t, string clave, out SalidaMotorEncoder motor, out string motivo)
+        {
+            motor = SalidaMotorEncoder.Parado;
+            if (!Motor(t, clave, out SalidaMotor m, out motivo)) return false;
+            string cuerpo = Regex.Match(t, "\"" + clave + "\"\\s*:\\s*\\{([^{}]*)\\}").Groups[1].Value.Trim();
+            Match di = ReDistance.Match(cuerpo), or = ReOrden.Match(cuerpo);
+            int distance = -1;
+            if (!di.Success || (di.Groups[1].Value != "null" && !int.TryParse(di.Groups[1].Value, out distance)))
+            { motivo = clave + ".distance falta o no es un entero ni null"; return false; }
+            if (!or.Success || !int.TryParse(or.Groups[1].Value, out int orden))
+            { motivo = clave + ".orden falta o no es entero"; return false; }
+            motor = new SalidaMotorEncoder(m, distance, orden);
+            return true;
+        }
+
         public static bool Bool(string t, string clave, out bool valor, out string motivo)
         {
             Match m = Regex.Match(t, "\"" + clave + "\"\\s*:\\s*(true|false)\\b");
@@ -426,5 +458,17 @@ namespace PlantaVirtual
 
         /// <summary>Velocidad con signo, de −1 a 1. CW = +. 0 si no está en marcha.</summary>
         public float Fraccion => !running ? 0f : (dir == "CCW" ? -1f : 1f) * speed / 512f;
+    }
+
+    /// <summary>Un motor con encoder tal como viaja en out (D006.10). Inmutable.</summary>
+    public readonly struct SalidaMotorEncoder
+    {
+        public readonly SalidaMotor motor;
+        public readonly int distance;  // pasos que tiene que dar. -1 = sin límite, hasta que se pare
+        public readonly int orden;     // número del movimiento. -1 = ninguno (estado seguro)
+
+        public SalidaMotorEncoder(SalidaMotor motor, int distance, int orden) { this.motor = motor; this.distance = distance; this.orden = orden; }
+
+        public static readonly SalidaMotorEncoder Parado = new SalidaMotorEncoder(SalidaMotor.Parado, -1, -1);
     }
 }
