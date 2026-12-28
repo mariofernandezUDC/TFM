@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-28] estación | HBW: planta virtual del almacén en Unity (medidas provisionales)
+- Código: `HBW_Planta.cs`, `EjeEncoder.cs`, `VirtualIO_TXT1.cs`, `ParametrosHBW`, `PlantaHBWTest.cs`, `vgr_fingido.py`, `run_virtual.py --estacion hbw`, `test_hbw.py`.
+- Capturas en `attachments/HBW`. Serie larga de azules MPO → SLD: 12 de 12.
+- Actualizadas: diario 2026-12-28, HBW, D006 (D006.10), 00 Contexto, Plan de trabajo, README de `virtual/`.
+
 ## [2026-12-28] librería | motor con encoder (D006.10) y arreglo de la azul que se pasaba
 - Código: `fb909b7`, `de4acf8` (librería virtual, `run_virtual.py`, `test_encoder.py`, `test_vio.py`).
 - Nuevo: [diario 2026-12-28](diario/2026-12-28.md), capturas en `attachments/M3`, `attachments/reloj` y `attachments/encoder`.

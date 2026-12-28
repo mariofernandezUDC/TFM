@@ -117,8 +117,8 @@ Con un latido por TXT puede pasar esto: llega `vio/txt3/*` pero `vio/txt4/in` se
 - [ ] Explicación con ejemplos en [[Protocolo vio]].
 - [x] Prueba sin Unity: `virtual/tests/test_mpo.py` hace un ciclo entero con una planta falsa (2026-12-22).
 
-## D006.10 · Motores con encoder (HBW, VGR y SSC) · 🟡 Aplicada en Python, pendiente de que Mario la repase (2026-12-28)
-Elegida por Claude para poder avanzar. Es fácil de cambiar: aún no hay nada en Unity que la use.
+## D006.10 · Motores con encoder (HBW, VGR y SSC) · 🟡 Aplicada en Python y en Unity (TXT 1), pendiente de que Mario la repase (2026-12-28)
+Elegida por Claude para poder avanzar. En Unity la usa el HBW: `EjeEncoder.cs` cuenta y para, `VirtualIO_TXT1.cs` lee y escribe los mensajes.
 
 **El problema.** `set_distance(n)` mueve el eje `n` pasos y para solo. En el TXT, contar y parar lo hace el firmware. `Axes1Ref.py` se fía del todo: al terminar apunta `abspos = inicio + n`, sin mirar el contador.
 
