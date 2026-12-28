@@ -184,7 +184,14 @@ class MotorVirtual(_MotorBase, _Salida):
     self._cambiado()
 
   def get_speed(self):
-    return self._velocidad
+    """Velocidad a la que gira AHORA: 0 parado, negativa en sentido CW.
+
+    Sale de las grabaciones reales (dt/hbw/belt y dt/hbw/pos): la cinta da 0 al parar, y con Motor.CW
+    el TXT devuelve un número negativo. Solo lo usa Digital_Twin.py, para publicar.
+    """
+    if not self.is_running():
+      return 0
+    return -self._velocidad if self._sentido == _MotorBase.CW else self._velocidad
 
   def start(self):
     self._en_marcha = True

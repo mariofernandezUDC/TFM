@@ -284,6 +284,21 @@ def preparar_camara(args):
   return threading.Thread(target=thread_lights, name="thread_lights", daemon=True), threading.Thread(target=camara, name="init_SSC_PTU", daemon=True)
 
 
+def preparar_publicacion(args):
+  """Publica el estado de la fábrica igual que la maqueta (`dt/*`), con el Digital_Twin.py original.
+
+  Así una grabación de la virtual y una de la real tienen el mismo formato y se pueden comparar
+  (validacion/comparar_fabrica.py). Devuelve el hilo que hay que lanzar.
+  """
+  from fischertechnik.mqtt.MqttClient import MqttClient
+  from lib.Digital_Twin import thread_DigitalTwin
+  from lib.Factory_Variables import set_client_local
+  cliente = MqttClient(client_id="fabrica-virtual-")
+  cliente.connect(host=args.broker, port=args.puerto)
+  set_client_local(cliente)
+  return threading.Thread(target=thread_DigitalTwin, name="thread_DigitalTwin", daemon=True)
+
+
 def lanzar_fabrica(args):
   from fischertechnik import factories
   factories.usar_controladores(ESTACIONES[args.estacion])
@@ -320,6 +335,9 @@ def lanzar_fabrica(args):
     hilos.append(threading.Thread(target=thread_MPO, name="thread_MPO", daemon=True))
   if toda or "sld" in args.estacion:
     hilos.append(threading.Thread(target=sld.thread_SLD, name="thread_SLD", daemon=True))
+
+  if toda:
+    preparar_publicacion(args).start()   # espera a que el robot y el almacén estén listos. Si fallara, la fábrica sigue
 
   print("{} virtual en marcha. Broker {}:{}. Ctrl+C para parar.".format(
     args.estacion.upper(), args.broker, args.puerto))

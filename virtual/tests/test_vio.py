@@ -154,8 +154,11 @@ class TestTontos(unittest.TestCase):
     self.assertFalse(d.MiniSwitch(c, 5).get_state())
     motor = d.MotorVirtual(c, 1)
     motor.set_speed(512, "CCW")
+    self.assertEqual(motor.get_speed(), 0)
     motor.start()
     self.assertEqual(motor.get_speed(), 512)
+    motor.set_speed(400, "CW")
+    self.assertEqual(motor.get_speed(), -400)
 
   def test_ldr_viaja_como_entero(self):
     enlace = vio.EnlaceVio(0)
