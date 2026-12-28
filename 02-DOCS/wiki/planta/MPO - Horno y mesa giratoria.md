@@ -111,7 +111,10 @@ Todos los valores están en `ParametrosMPO.asset` con su origen, y **todos son p
 | Tiempos de puerta, brazo y expulsor; topes; altura del haz de `I5` | ver el `.asset` | suposición o ajuste a ojo |
 
 - Ciclo puerta → `I4`: 40,9 s en la virtual, 41,8 s en la real. No es validación independiente: las velocidades salen de esas mismas grabaciones.
-- Detalle, porqués y la incidencia abierta: [[2026-12-22]].
+- Detalle, porqués y la incidencia abierta: [[2026-12-22]] y [[2026-12-28]].
+
+![[2026-12-28_M3_ciclo_paso_a_paso.jpg]]
+*Un ciclo completo con una pieza azul, movido por `MPO.py` y `SLD.py` originales.*
 
 ## 🔧 Diseño de Mario
 Respuestas de Mario del 2026-12-14. Las marcadas «provisional» se comprueban en la maqueta (M7).

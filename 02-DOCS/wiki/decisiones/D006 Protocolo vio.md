@@ -117,6 +117,29 @@ Con un latido por TXT puede pasar esto: llega `vio/txt3/*` pero `vio/txt4/in` se
 - [ ] Explicación con ejemplos en [[Protocolo vio]].
 - [x] Prueba sin Unity: `virtual/tests/test_mpo.py` hace un ciclo entero con una planta falsa (2026-12-22).
 
+## D006.10 · Motores con encoder (HBW, VGR y SSC) · 🟡 Aplicada en Python, pendiente de que Mario la repase (2026-12-28)
+Elegida por Claude para poder avanzar. Es fácil de cambiar: aún no hay nada en Unity que la use.
+
+**El problema.** `set_distance(n)` mueve el eje `n` pasos y para solo. En el TXT, contar y parar lo hace el firmware. `Axes1Ref.py` se fía del todo: al terminar apunta `abspos = inicio + n`, sin mirar el contador.
+
+**Opciones**
+- **A. Para la planta (elegida).** Python manda la distancia y la planta cuenta y para en el paso exacto. Es el mismo reparto que en la real.
+- B. Para Python cuando el contador llega a `n`. Más simple, pero el paro llega hasta unos 20 ms tarde: a ≈ 170–190 pasos/s son 3 o 4 pasos de error en cada movimiento, y se acumulan.
+
+**Mensajes.** Solo cambian los motores que tienen contador. El `M1` de la SLD, que no lo tiene, viaja igual que antes.
+- `out`: `"M2": {"speed": 512, "dir": "CW", "running": true, "distance": 750, "orden": 17}`. `distance` es `null` si no hay límite (`start_sync`).
+- `in`: `"C2": {"count": 312, "orden": 17, "fin": false}`.
+
+**Reglas para la planta**
+1. Cada movimiento lleva un número de `orden` nuevo. Al verlo, la planta pone el contador a cero y `fin` a `false`.
+2. `count` son pasos dados y siempre sube, en los dos sentidos.
+3. Al llegar a `distance`, el eje para en ese paso exacto y `fin` pasa a `true`, aunque `running` siga en `true`.
+4. Mientras `C2` traiga otra `orden`, Python entiende que la planta aún no ha visto el movimiento: sigue en marcha y la cuenta es 0.
+
+**Supuesto por comprobar en la maqueta 🔧:** que el contador del TXT se pone a cero al empezar cada movimiento. Se deduce de `Axes1Ref.py`, que usa la cuenta como distancia recorrida. No he encontrado documentación oficial que lo diga.
+
+Prueba: `virtual/tests/test_encoder.py`. Detalle: [[2026-12-28]].
+
 ## Puntos abiertos (cerrados el 2026-11-05)
 1. ~~¿Cómo sabe Unity que Python sigue vivo?~~ → D006.5.
 2. ~~¿Cómo se prueba el hito 1 sin Unity con la regla de 0,5 s?~~ → D006.6.

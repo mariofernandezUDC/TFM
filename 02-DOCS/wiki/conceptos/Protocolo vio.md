@@ -37,6 +37,8 @@ Se lee así: la cinta va a velocidad 350 en sentido CW, las tres válvulas de ex
 | `I2` | número en la escala de `get_voltage()` (umbrales 200–2000; unidad por confirmar) | [[Sensor de color]] |
 | `C1` | `bool`, estado del interruptor | `get_state()` del [[Final de carrera]]. `SLD.py` cuenta los cambios él mismo |
 | `M1` | `{"speed": 0–512, "dir": "CW"/"CCW", "running": bool}` | [[Motor con encoder]] |
+| Motor con contador (HBW, VGR, SSC) | lo mismo, más `distance` (pasos o `null`) y `orden` | `set_distance()`, `start_sync()`. Reglas: D006.10 en [[D006 Protocolo vio]] |
+| Su contador (`C2`, `C4`…) | `{"count", "orden", "fin"}` | `get_count()`, `is_running()` |
 | `O5`–`O8` | `bool` | `on()` / `off()` de la [[Neumática - válvula y compresor]] |
 
 ## Reglas de funcionamiento

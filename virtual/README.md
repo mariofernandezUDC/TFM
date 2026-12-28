@@ -112,6 +112,7 @@ py -3.12 -m unittest discover -s virtual/tests -v
 - `test_vio.py`: reglas del protocolo sin broker (mensajes inválidos, caducidad, D006.7).
 - `test_hito1.py`: lanza `run_sld_virtual.py`, lo maneja con la misma clase que la maqueta y comprueba los pasos de arriba. Si Mosquitto no responde, se salta.
 - `test_mpo.py`: el lazo sano global (D006.9) y un ciclo entero de `MPO.py` con una planta falsa (unos 35 s; necesita Mosquitto).
+- `test_encoder.py`: motores con encoder (D006.10). El `HBW_AxesNRef.py` original recorre los huecos del almacén contra una planta falsa (unos 30 s; necesita Mosquitto).
 - `test_ejercicios.py`: cada solución de `alumno/ejercicios/` hace lo que pide su nivel, y cada plantilla sin rellenar se ejecuta sin errores.
 - **Con Unity en Play, los tests con maqueta fallan:** Unity también publica `vio/txt5/in` y se mezcla con la maqueta falsa. Sal de Play antes de lanzarlos.
 - `test_programa_alumno.py`: lanza `run_virtual.py --programa`. Comprueba que la plantilla arranca y para la cinta y que el ejemplo clasifica una blanca. Con los programas de `tests/programas/`, que fallan a mitad (en el hilo principal o en un hilo del alumno), comprueba que la cinta se para, que deja de llegar `out` en menos de 1 s, que el código de salida es 1 y que el error se ve claro.
@@ -142,6 +143,6 @@ py -3.12 -m unittest discover -s virtual/tests -v
 - **Solo se conectan los TXT de la estación elegida:** el 5 con `sld` (por defecto), el 3 y el 4 con `mpo`, los tres con `mpo+sld`. Los demás TXT se crean igual, porque `controller.py` crea los 6 al importarse. Son "tontos": las entradas dan `False` o 0 y las salidas no hacen nada.
 - **Aviso «sin procesar imágenes».** Sale si pasan entre 0,15 y 0,5 s sin una imagen `in`. Si se paró Python, `SLD.py` puede haber perdido cuentas de `C1` y la pieza se pasa de su cilindro.
 - **`lib.display` y el namespace package.** `vscode/lib/` no tiene `__init__.py`, y `virtual/lib/` tampoco. Por eso Python junta las dos carpetas en un solo paquete `lib`: `lib.display` sale de `virtual/` y el resto de `vscode/`. **Si algún día se añade `vscode/lib/__init__.py`, esto deja de funcionar.** El plan B es meter el módulo a mano desde el lanzador: `sys.modules["lib.display"] = ...`.
-- **Reloj de 1 ms en Windows.** Por defecto Windows despierta los `sleep` cada unos 15,6 ms. La imagen salía a unos 50 Hz en vez de 100, y `SLD.py` perdía cambios de `C1` (medido: 26 de 30). Los dos scripts piden un reloj de 1 ms (`timeBeginPeriod(1)`) mientras funcionan.
+- **Reloj de 1 ms en Windows.** Por defecto Windows despierta los `sleep` cada unos 15,6 ms. La imagen salía a unos 50 Hz en vez de 100, y `SLD.py` perdía cambios de `C1` (medido: 26 de 30). Los dos scripts piden un reloj de 1 ms (`timeBeginPeriod(1)`) mientras funcionan. Windows 11 puede ignorar esa petición; por eso `vio.py` deja paso al hilo de MQTT cada 2 ms (`_ceder()`).
 - **No se escribe nada en `vscode/`.** El lanzador desactiva los `.pyc` (`sys.dont_write_bytecode`).
 - Los valores de I2 de la maqueta (675, 1275, 1700 y 2500 sin pieza) son **valores de prueba, no medidos**. Son el centro de cada rango de los umbrales de `thread_SLD`.

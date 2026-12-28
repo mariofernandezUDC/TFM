@@ -18,5 +18,6 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 - Topics: `dt/hbw/pos`, `dt/hbw/belt`, `f/i/stock`. Ver [[Contrato MQTT]].
 
 ## 🔧 Diseño de Mario
+- Punto de partida para lo de abajo: `ControladorHBWposition_mqtt.cs` ya tiene la equivalencia pasos ↔ escena (0–1985 en horizontal, 0–845 en vertical), y `HBW_AxesNRef.py` los huecos en pasos (A1 750/70, B2 1360/435, C3 1965/845, cinta 0/710).
 - ❓ Posición de cada hueco en pasos de encoder ↔ coordenadas en la escena.
 - ❓ Topes mecánicos de cada eje.

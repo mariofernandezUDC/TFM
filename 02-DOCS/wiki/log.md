@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-28] librería | motor con encoder (D006.10) y arreglo de la azul que se pasaba
+- Código: `fb909b7`, `de4acf8` (librería virtual, `run_virtual.py`, `test_encoder.py`, `test_vio.py`).
+- Nuevo: [diario 2026-12-28](diario/2026-12-28.md), capturas en `attachments/M3`, `attachments/reloj` y `attachments/encoder`.
+- Actualizadas: D006 (D006.10), Protocolo vio, Motor con encoder, Librería fischertechnik virtual, HBW, MPO, Riesgos, 00 Contexto, Plan de trabajo, index, README de `virtual/`.
+
 ## [2026-12-22] estación | M3 del MPO: planta virtual del MPO en Unity
 - Código: `12c6091`, `f8c9614`, `c5f5a02`, `25ca712`, `905f7e4` (Unity, librería Python, `ciclo_mpo.py`, tests).
 - Nuevo: [diario 2026-12-22](diario/2026-12-22.md), foto `attachments/M3/2026-12-22_M3_brazo_con_pieza.jpg`.
