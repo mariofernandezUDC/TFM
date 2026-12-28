@@ -14,6 +14,10 @@ Implementa el protocolo de D006 (02-DOCS/wiki/decisiones/D006 Protocolo vio.md):
           uno, ninguno envía `out`. Un motor de un TXT puede parar con un final
           de carrera de otro (move2Ref(3): E3 M2 para con E4 I5).
 
+- D006.10 Motores con encoder: `out` lleva además `distance` y `orden`, e `in`
+          trae el contador como {count, orden, fin}. Parar al llegar es cosa de
+          la planta, como en el TXT lo es del firmware.
+
 Las lecturas se responden desde memoria (la última imagen recibida). Las
 salidas las guardan los propios bornes; el enlace solo las empaqueta y las
 publica.
@@ -184,6 +188,9 @@ class EnlaceVio:
       if tipo is bool:
         if not isinstance(valor, bool):
           return self._descartar("{} debe ser true/false".format(clave))
+      elif tipo is dict:
+        if not self._es_cuenta(valor):
+          return self._descartar("{} debe ser {{count, orden, fin}}".format(clave))
       else:
         # bool es un int en Python: se rechaza a propósito.
         if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor):
@@ -202,6 +209,12 @@ class EnlaceVio:
     if anterior is not None and HUECO_AVISO_S < ahora - anterior[1] <= CADUCIDAD_S:
       log.warning("TXT %d: %.0f ms sin procesar imágenes de %s (parón de Unity, del broker o de Python).",
                   self.numero_txt, (ahora - anterior[1]) * 1000, self.topic_in)
+
+  @staticmethod
+  def _es_cuenta(v):
+    """Contador de un motor con encoder (D006.10): {"count": int >= 0, "orden": int, "fin": bool}."""
+    return (isinstance(v, dict) and isinstance(v.get("fin"), bool)
+            and all(type(v.get(k)) is int and v[k] >= 0 for k in ("count", "orden")))
 
   def _descartar(self, motivo):
     self._descartes += 1

@@ -11,6 +11,8 @@ Claves de la imagen: entradas `I<n>`, salidas `O<n>`, motores `M<n>` y
 contadores `C<n>`, igual que en el Inventario de E/S.
 """
 
+import time
+
 from fischertechnik.controller.Motor import Motor as _MotorBase
 
 
@@ -204,16 +206,72 @@ class MotorVirtual(_MotorBase, _Salida):
 
 
 class EncoderMotorVirtual(MotorVirtual):
-  """Motor con encoder. Lo que solo usan otras estaciones queda para F1."""
+  """Motor con encoder: se mueve un número de pasos y para solo (D006.10).
 
-  def set_distance(self, *args, **kwargs):
-    raise NotImplementedError("set_distance(): no lo usa la SLD; se implementará en F1")
+  En el TXT, contar los pasos y parar lo hace el firmware, no el programa. Aquí lo hace la
+  planta, que es quien sabe dónde está el eje: si parase Python, llegaría unos 20 ms tarde y
+  el eje perdería pasos en cada movimiento.
 
-  def start_sync(self, *args, **kwargs):
-    raise NotImplementedError("start_sync(): no lo usa la SLD; se implementará en F1")
+  Cada movimiento es una ORDEN con un número distinto. La planta, al ver un número nuevo, pone
+  el contador a cero. Así Python nunca confunde la cuenta de este movimiento con la del anterior,
+  aunque se pierda un mensaje.
 
-  def stop_sync(self, *args, **kwargs):
-    raise NotImplementedError("stop_sync(): no lo usa la SLD; se implementará en F1")
+  Solo cambia la imagen de los motores que tienen contador (`counter.set_motor(motor)`): el M1
+  de la SLD, que no lo tiene, viaja como siempre.
+  """
+
+  def __init__(self, controlador, puerto):
+    super().__init__(controlador, puerto)
+    self._contador = None
+    self._distancia = None     # None = sin límite: hasta stop()
+    # Empieza en un número distinto en cada arranque: Unity puede seguir en Play con la última orden.
+    self._orden = int(time.time() * 10) % 1000000000
+
+  def set_distance(self, pasos, *motores):
+    """Arranca ya y para solo al llegar a `pasos`. is_running() dice si sigue."""
+    self._solo_uno(motores)
+    if self.enlace is None:
+      return                   # controlador tonto: no hay eje que mover, is_running() da False
+    if self._contador is None:
+      raise NotImplementedError("{}: set_distance() necesita un contador (set_motor)".format(self.clave))
+    self._arrancar(abs(int(pasos)))
+
+  def start(self):
+    self._arrancar(None)
+
+  def start_sync(self, *motores):
+    """Marcha sin límite, hasta stop_sync(). La fábrica siempre lo usa con un solo motor."""
+    self._solo_uno(motores)
+    self._arrancar(None)
+
+  def stop_sync(self, *motores):
+    self._solo_uno(motores)
+    self.stop()
+
+  def is_running(self):
+    if self._en_marcha and self._distancia is not None:
+      cuenta = self._contador.leer_cuenta()
+      # Con otra orden, la planta aún no ha visto este movimiento: sigue pendiente.
+      if cuenta["orden"] == self._orden and cuenta["fin"]:
+        self.stop()
+    return self._en_marcha
+
+  def _arrancar(self, distancia):
+    self._distancia = distancia
+    self._orden += 1
+    self._en_marcha = True
+    self._cambiado()
+
+  def _solo_uno(self, motores):
+    if motores:
+      raise NotImplementedError("{}: mover varios motores sincronizados no lo usa la fábrica".format(self.clave))
+
+  def valor_vio(self):
+    imagen = super().valor_vio()
+    if self._contador is not None:
+      imagen["distance"] = self._distancia
+      imagen["orden"] = self._orden
+    return imagen
 
 
 # --- Contadores ---
@@ -235,31 +293,48 @@ class MiniSwitchCounter(_Entrada):
     return 0
 
 
-class EncoderMotorCounter(_SoloTonto):
-  """Contador de pasos de un motor con encoder. Solo tonto en F0."""
+class EncoderMotorCounter(_Entrada):
+  """Pasos dados por un motor con encoder en el movimiento actual (D006.10).
+
+  Viaja como {"count": pasos, "orden": n, "fin": bool}. La cuenta siempre sube, gire el motor
+  hacia donde gire: Axes1Ref.py suma o resta según el sentido.
+  """
+  PREFIJO = "C"
+  TIPO = dict
+  NEUTRO = {"count": 0, "orden": 0, "fin": False}
 
   def __init__(self, controlador, puerto):
-    super().__init__(controlador, puerto, "C")
+    super().__init__(controlador, puerto)
     self.motor = None
 
   def set_motor(self, motor):
     self.motor = motor
+    motor._contador = self
+
+  def leer_cuenta(self):
+    return self._leer()
 
   def get_count(self):
-    return 0
+    cuenta = self._leer()
+    if self.motor is not None and cuenta["orden"] != self.motor._orden:
+      return 0      # movimiento recién pedido: la planta aún no ha puesto el contador a cero
+    return cuenta["count"]
 
 
-class PhotoTransistorCounter(_SoloTonto):
-  """Fototransistor usado como contador (C4 del VGR). Solo tonto en F0."""
+class PhotoTransistorCounter(_Entrada):
+  """Fototransistor en una entrada de contador (C4 del VGR). DPS.py solo usa is_dark()."""
+  PREFIJO = "C"
 
-  def __init__(self, controlador, puerto):
-    super().__init__(controlador, puerto, "C")
-
-  def get_count(self):
-    return 0
+  def is_dark(self):
+    return self._leer()
 
   def get_state(self):
-    return False
+    return self._leer()
+
+  def get_count(self):
+    if self.enlace is not None:
+      raise NotImplementedError("{}: la cuenta no viaja en vio, usar is_dark()".format(self.clave))
+    return 0
 
 
 # --- I2C y USB (solo tontos) ---

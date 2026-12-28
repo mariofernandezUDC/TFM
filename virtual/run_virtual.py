@@ -55,6 +55,14 @@ NIVELES_LOG = {
   "TRACE0_A2R": 2,
   "TRACE_A2R": 0,
   "DEBUG_A2R": 0,
+  # initlog_A1R(1, 0, 0) y initlog_HBW(7, 17, 27): ejes con encoder (Axes1Ref.py) y almacén (HBW_AxesNRef.py).
+  # Al nivel 1 no se le cambia el nombre: ya se llama TRACE0.
+  "TRACE0_A1R": 1,
+  "TRACE_A1R": 0,
+  "DEBUG_A1R": 0,
+  "TRACE0_HBW": 7,
+  "TRACE_HBW": 17,
+  "DEBUG_HBW": 27,
 }
 
 # Qué TXT se conectan por vio en cada caso. El resto son tontos (D006.9).
@@ -71,7 +79,7 @@ def definir_niveles_log():
     setattr(logging, nombre, numero)
     # Al nivel 0 no se le pone nombre: pisaría el de NOTSET. Un mensaje de nivel 0
     # nunca se muestra, igual que en el TXT con esta configuración.
-    if numero > 0:
+    if numero > 0 and nombre != "TRACE0_A1R":
       logging.addLevelName(numero, nombre)
 
 
