@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-28] validación | comparador de toda la fábrica, ensayado con las grabaciones de julio
+- Nuevo: [informe del ensayo](proyecto/Comparación%20de%20la%20fábrica%20-%20ensayo%20con%20julio.md) y su gráfica en `attachments/validacion`.
+- Actualizadas: diario 2026-12-28, Pruebas en la planta real, 00 Contexto, Plan de trabajo, index, Librería fischertechnik virtual, los README de `virtual/` y `virtual/validacion/`.
+
 ## [2026-12-28] estación | SSC: cámara y semáforo en Unity (valores provisionales); ya están las seis estaciones
 - Código: `3a01a27` (virtual), `6e2d7a8` (Unity). Capturas en `attachments/SSC`.
 - Actualizadas: diario 2026-12-28, SSC, D006 (D006.12), Pruebas en la planta real (apartado 7), 00 Contexto, Plan de trabajo, README de `virtual/`.

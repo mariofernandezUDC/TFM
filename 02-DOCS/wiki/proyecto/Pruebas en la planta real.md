@@ -32,6 +32,8 @@ El grabador **solo escucha**: no manda nada a la planta. Los comandos se escribe
 5. **Apunta lo que haces:** escribe en esa misma ventana `entra blanca 1` y pulsa Intro. Queda guardado con la hora, y luego sabremos qué pieza es cada una.
 6. **Para con Ctrl+C.** Sale un resumen con `OK` o `FALTA` en cada estación. Míralo antes de seguir: si falta algo que sí se ha movido, repite allí mismo.
 
+**Entre pieza y pieza, espera al semáforo en verde.** Si se mezclan dos, el comparador no puede separar sus tiempos.
+
 **Haz tres grabaciones**, cambiando el nombre en el paso 3:
 
 | Nombre | Qué haces | Qué puede salir en FALTA |
@@ -46,6 +48,7 @@ Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`
 
 - [ ] ⭐ Con FactoryMain, **meter una pieza de cada color por la entrada** y esperar a que se guarden. *Para qué: las grabaciones que tenemos son de sacar piezas; de guardar no hay ninguna.*
 - [ ] ⭐ **Pedir una pieza de cada color**, hasta la salida. Repetir 3 veces si da tiempo.
+- [ ] Mirar cuánto se para el robot sobre el lector del chip, al guardar y al pedir. *Para qué: en las grabaciones de julio son entre 4 y 8 segundos y en la virtual, cero. Con las grabaciones basta; el vídeo lo confirma.*
 - [ ] ⭐ Vídeo de un ciclo entero, con el robot a la vista.
 - [ ] ⭐ Copiar del TXT el archivo de calibración que usa la maqueta (`FactoryCalib…json`). *Para qué: en la virtual van las posiciones de fábrica. Si la maqueta está recalibrada, cambian las posiciones del robot, los huecos del almacén y los umbrales de color.*
 
@@ -108,6 +111,13 @@ No hay ninguna grabación de la cámara moviéndose, así que aquí casi todo es
 ## Al volver
 1. Apuntar aquí cada resultado, con la fecha, y guardar trazas, fotos y vídeos en `02-DOCS/attachments/validacion/`.
 2. Pasar cada medida a su archivo de parámetros (`ParametrosVGR`, `ParametrosHBW`, `ParametrosMPO`, `ParametrosSLD`, `ParametrosSSC`).
-3. Repetir la prueba en la virtual y comparar con la grabación.
+3. Comparar la real con la virtual. Está todo preparado y ensayado ([[Comparación de la fábrica - ensayo con julio]]):
+   1. Los pedidos:
+      ```powershell
+      py -3.12 virtual/validacion/comparar_fabrica.py --real "virtual/validacion/trazas/fabrica_pedidos_*.jsonl" --virtual "virtual/validacion/trazas/fabrica_virtual_*.jsonl"
+      ```
+   2. Las entradas: el mismo comando, con `fabrica_entradas_*` en vez de `fabrica_pedidos_*`.
+   3. Sale una tabla con los segundos de cada tramo en las dos y un ✅ o un ❌. Abajo, «Ciclos encontrados» tiene que decir una línea por cada pieza que metiste o pediste.
+   4. Si cambia algo en la virtual, hay que volver a grabarla: Play en Unity, `run_virtual.py --estacion fabrica` y, en otra ventana, `py -3.12 virtual/validacion/grabar_fabrica.py --virtual --nombre completa`. Ctrl+C al acabar.
 
 Relacionado: [[VGR - Robot de vacío]], [[HBW - Almacén]], [[MPO - Horno y mesa giratoria]], [[SLD - Clasificadora]], [[SSC - Cámara y semáforo]], [[D011 Validación con la planta real]], [[Plan de trabajo]].

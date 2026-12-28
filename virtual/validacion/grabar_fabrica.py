@@ -10,9 +10,11 @@ guardan, solo su tamaño: pesan mucho y puede salir gente.
 
 Uso (PowerShell, en Github/TFM):
   py -3.12 virtual/validacion/grabar_fabrica.py --nombre entradas
+  py -3.12 virtual/validacion/grabar_fabrica.py --virtual --nombre pedidos      la fábrica virtual, para compararlas
   py -3.12 virtual/validacion/grabar_fabrica.py --revisar virtual/validacion/trazas/fabrica_entradas_….jsonl
 
-Por defecto escucha en localhost:1884, el broker de la planta real (D011).
+Por defecto escucha en localhost:1884, el broker de la planta real (D011). Con --virtual, en el 1883.
+De la virtual no se guarda `vio/*`, que son 600 mensajes por segundo: se compara con `dt/*`, igual que la real.
 """
 
 import argparse
@@ -102,7 +104,8 @@ def main(argv=None):
   p.add_argument("--nombre", default="dia", help="para reconocer el archivo: entradas, pedidos, camara…")
   p.add_argument("--revisar", metavar="ARCHIVO", help="no graba: hace el resumen de una grabación")
   p.add_argument("--broker", default="localhost")
-  p.add_argument("--puerto", type=int, default=1884)
+  p.add_argument("--virtual", action="store_true", help="graba la fábrica virtual (run_virtual.py --estacion fabrica)")
+  p.add_argument("--puerto", type=int, help="por defecto 1884; con --virtual, 1883")
   p.add_argument("--segundos", type=float, default=0, help="0 = hasta Ctrl+C")
   p.add_argument("--prefijo", default="", help="solo para ensayos: escucha <prefijo># y lo quita")
   p.add_argument("--carpeta", default=str(AQUI / "trazas"))
@@ -115,11 +118,13 @@ def main(argv=None):
     print(revisar(a.revisar).resumen())
     return 0
 
+  a.puerto = a.puerto or (1883 if a.virtual else 1884)
+  origen = "virtual" if a.virtual else "real"
   import paho.mqtt.client as mqtt
   from paho.mqtt.enums import CallbackAPIVersion
 
   nombre = re.sub(r"[^\w-]+", "_", a.nombre)
-  salida = Path(a.carpeta) / "fabrica_{}_{}.jsonl".format(nombre, datetime.now().strftime("%Y%m%d_%H%M%S"))
+  salida = Path(a.carpeta) / "fabrica_{}{}_{}.jsonl".format("virtual_" if a.virtual else "", nombre, datetime.now().strftime("%Y%m%d_%H%M%S"))
   salida.parent.mkdir(parents=True, exist_ok=True)
   cuenta, cerrojo = Cuenta(), threading.Lock()
 
@@ -134,6 +139,8 @@ def main(argv=None):
     print("Escribe una nota y pulsa Intro cuando pase algo («entra blanca 1»). Ctrl+C para terminar.")
 
   def guardar(t, topic, retain, carga):
+    if topic.startswith("vio/"):
+      return
     with cerrojo:
       if archivo.closed:
         return
@@ -152,7 +159,7 @@ def main(argv=None):
   cliente.on_disconnect = lambda _c, _u, _f, codigo, _p: codigo.is_failure and print("!! Se ha cortado la conexión con el broker. Reintentando…")
   cliente.on_message = lambda _c, _u, m: guardar(time.time(), m.topic.removeprefix(a.prefijo), m.retain, m.payload)
   archivo = open(salida, "x", encoding="utf-8")
-  archivo.write(json.dumps({"cabecera": {"origen": "real", "color": "mezcla", "nombre": a.nombre, "broker": a.broker, "puerto": a.puerto,
+  archivo.write(json.dumps({"cabecera": {"origen": origen, "color": "mezcla", "nombre": a.nombre, "broker": a.broker, "puerto": a.puerto,
                                          "topics": [a.prefijo + "#"], "inicio": datetime.now().isoformat(timespec="milliseconds")}},
                            ensure_ascii=False) + "\n")
   try:

@@ -20,7 +20,7 @@ Un paquete Python que **se hace pasar por** la librería oficial del TXT 4.0: mi
 | LDR | `get_resistance` |
 | BME680 | `get_temperature`, `get_humidity`, `get_pressure`, `get_indoor_air_quality_as_number`, `get_accuracy` |
 | Fábricas | `fischertechnik.factories.init_*`, `*_factory.create_*`, `fischertechnik.controller.Motor` (CW/CCW) |
-| A simular o desactivar | `fischertechnik.mqtt.FTCloudClient` y `MqttClient`, `Constants.CONTROLLER_ID`, `display`, `pynfc`, cámara, sonido |
+| A simular o desactivar | `fischertechnik.mqtt.FTCloudClient` (`MqttClient` ya funciona de verdad desde el 2026-12-28, para publicar `dt/*`), `Constants.CONTROLLER_ID`, `display`, `pynfc`, cámara, sonido |
 
 ## Cómo se "cuela"
 Se coloca por delante en el `PYTHONPATH`. Así `import fischertechnik.factories` carga la versión virtual y **el código de las estaciones no cambia**.
