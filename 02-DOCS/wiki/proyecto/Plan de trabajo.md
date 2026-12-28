@@ -16,7 +16,7 @@ Cada estación sigue el ciclo **modelar → validar con la maqueta → corregir*
 | --- | --- | --- | --- |
 | **Nov–dic 2026** | **Cerrar la [[SLD - Clasificadora]]:** V3 (misma prueba en la virtual), V5 (comparar real vs virtual), calibrar la velocidad de la cinta y el sensor de color ([[D012 Sensor de color virtual realista]]). Preparar el registrador de E/S del TXT (D014). **Sesión de maqueta:** grabar `dt/#` de **toda** la fábrica con FactoryMain haciendo pedidos completos (datos de referencia para las demás estaciones). | SLD con el mismo resultado en las dos plantas; trazas reales de toda la fábrica guardadas | 🚧 |
 | **Ene 2027** | [[MPO - Horno y mesa giratoria]] y la cadena MPO → SLD ([[Siguiente estación - propuesta]]). **En paralelo, sin maqueta:** motor con encoder en la librería virtual ✅ (2026-12-28). | MPO con el mismo resultado en las dos plantas; la pieza llega a la SLD y se clasifica igual | 🚧 (M3 hecho; falta la maqueta) |
-| **Feb–mar 2027** | [[HBW - Almacén]] y [[VGR - Robot de vacío]]: ejes con encoder. **Riesgo principal** del plan ([[Riesgos]]). Después, [[DPS - Entrada y salida]] / [[SSC - Cámara y semáforo]] (baja prioridad) | HBW, VGR, DPS y SSC con el mismo resultado en las dos plantas | 🚧 (HBW, VGR y DPS adelantados en la virtual; falta la maqueta) |
+| **Feb–mar 2027** | [[HBW - Almacén]] y [[VGR - Robot de vacío]]: ejes con encoder. **Riesgo principal** del plan ([[Riesgos]]). Después, [[DPS - Entrada y salida]] / [[SSC - Cámara y semáforo]] (baja prioridad) | HBW, VGR, DPS y SSC con el mismo resultado en las dos plantas | 🚧 (HBW, VGR, DPS y SSC adelantados en la virtual; falta la maqueta) |
 | **Abr 2027** | **Fábrica completa:** FactoryMain entero contra la planta virtual | Pedidos completos con el mismo resultado en las dos plantas | ⏳ |
 | **May–jun 2027** | Memoria (repaso y cierre) y margen | Memoria entregada | ⏳ |
 
@@ -39,7 +39,8 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 ## Estado real (2026-12-28)
 - ✅ (2026-12-28) **Motor con encoder en la librería virtual** (`set_distance`, `start_sync`, `get_count`), D006.10.
 - ⏳ 🔧 **Día de maqueta:** [[Pruebas en la planta real]], lista única de todas las estaciones.
-- ✅ (2026-12-28) **VGR y DPS en Unity:** `VGR.py` original, con medidas provisionales. Las cinco estaciones juntas llevan una pieza de cada color de la entrada a la salida ([[VGR - Robot de vacío]]). Falta la SSC (cámara) y medir en la maqueta.
+- ✅ (2026-12-28) **VGR y DPS en Unity:** `VGR.py` original, con medidas provisionales. Las cinco estaciones juntas llevan una pieza de cada color de la entrada a la salida ([[VGR - Robot de vacío]]). Falta medir en la maqueta.
+- ✅ (2026-12-28) **SSC en Unity:** cámara y semáforo originales, con valores provisionales ([[SSC - Cámara y semáforo]]). Con ella están las seis estaciones en la virtual; lo que queda es medir y validar en la maqueta.
 - ✅ (2026-12-28) **HBW en Unity:** `HBW.py` original guarda y saca piezas, con medidas provisionales. Falta medir los mm por paso en la maqueta 🔧 y validar ([[HBW - Almacén]]).
 - ✅ (2026-12-22) **MPO, M3:** `MPO.py` original hace el ciclo completo en la planta virtual y entrega la pieza a la SLD. Valores provisionales ([[MPO - Horno y mesa giratoria]], [[2026-12-22]]).
 - ⏳ MPO: medir en la maqueta 🔧 y validar (M7). La azul mal clasificada tras el MPO está arreglada (2026-12-28): 12 de 12 en la serie larga.

@@ -150,6 +150,15 @@ Elegida por Claude para poder avanzar.
 
 Prueba: `virtual/tests/test_vgr.py`. Detalle: [[VGR - Robot de vacío]].
 
+## D006.12 · TXT 0 (SSC) y órdenes de cámara · 🟡 Aplicada, pendiente de que Mario la repase (2026-12-28)
+Elegida por Claude para poder avanzar.
+
+- **`vio/txt0/in` y `out`:** como los demás TXT, con los dos motores de D006.10 y los cuatro LED (`O5` a `O8`, de 0 a 512). `I3` (LDR) viaja como entero, en ohmios.
+- **`vio/ssc/orden`** (Unity → Python): `{"cmd": "relmove_left", "degree": 10}`, el mismo formato que usa la maqueta en `o/ptu`. Lo atiende `mqtt_callback4` original.
+- **El sensor ambiental y la imagen de la cámara no viajan:** no son bornes del TXT y ninguna estación decide nada con ellos. El sensor da valores fijos en Python. Alternativa descartada: mandar la imagen por MQTT, que pesa mucho y no la usa nadie.
+
+Prueba: `virtual/tests/test_ssc.py`. Detalle: [[SSC - Cámara y semáforo]].
+
 ## Puntos abiertos (cerrados el 2026-11-05)
 1. ~~¿Cómo sabe Unity que Python sigue vivo?~~ → D006.5.
 2. ~~¿Cómo se prueba el hito 1 sin Unity con la regla de 0,5 s?~~ → D006.6.

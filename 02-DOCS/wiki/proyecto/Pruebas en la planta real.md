@@ -61,9 +61,25 @@ La lista detallada, con las plantillas para apuntar, está en [[Sesión de maque
 - [ ] Distancia de `I3` a cada cilindro, milímetros por cuenta de `C1` y dónde para la roja.
 - [ ] 5 piezas de cada color con FactoryMain, grabando.
 
+## 7. Cámara y semáforo (SSC)
+No hay ninguna grabación de la cámara moviéndose, así que aquí casi todo es suposición. Lo ⭐ son unos 10 minutos.
+
+| | Qué mirar | En la virtual, provisional | Cómo |
+|---|---|---|---|
+| ⭐ | Grados por paso de la **inclinación** | 0,179° (escena); el programa supone 0,1° | móvil con nivel apoyado en la cámara, antes y después de subirla 20° desde el panel. En la virtual sube 36° |
+| ⭐ | Grados por paso del **giro** | 0,095° (escena); el programa supone 0,1° | girar 90° desde el panel y medir con un transportador |
+| ⭐ | Velocidad de los dos ejes | 170 pasos/s | vídeo al arrancar. Del centro a la referencia son 925 pasos: 5,4 s en la virtual |
+| ⭐ | ¿A dónde mira en «almacén», «centro» y «aparcada»? | fotos en [[SSC - Cámara y semáforo]] | foto desde el mismo sitio y captura de la imagen de la cámara en cada posición |
+| | Hacia dónde gira y se inclina al buscar la referencia | gira a la izquierda y baja | mirar al arrancar |
+| | Luz ambiente | 5300 Ω fijos | consola del TXT, con luz normal y tapando el sensor |
+| | ¿Parpadea en verde el semáforo a mitad de un pedido? | sí, 0,2 s, entre la clasificadora y el robot | vídeo del semáforo durante un pedido |
+| | LED de conexión | apagado | ¿cuándo se enciende? |
+
+- [ ] En la grabación del apartado 1, **mover la cámara un rato desde el panel**, para tener su traza.
+
 ## Al volver
 1. Apuntar aquí cada resultado, con la fecha, y guardar trazas, fotos y vídeos en `02-DOCS/attachments/validacion/`.
-2. Pasar cada medida a su archivo de parámetros (`ParametrosVGR`, `ParametrosHBW`, `ParametrosMPO`, `ParametrosSLD`).
+2. Pasar cada medida a su archivo de parámetros (`ParametrosVGR`, `ParametrosHBW`, `ParametrosMPO`, `ParametrosSLD`, `ParametrosSSC`).
 3. Repetir la prueba en la virtual y comparar con la grabación.
 
-Relacionado: [[VGR - Robot de vacío]], [[HBW - Almacén]], [[MPO - Horno y mesa giratoria]], [[SLD - Clasificadora]], [[D011 Validación con la planta real]], [[Plan de trabajo]].
+Relacionado: [[VGR - Robot de vacío]], [[HBW - Almacén]], [[MPO - Horno y mesa giratoria]], [[SLD - Clasificadora]], [[SSC - Cámara y semáforo]], [[D011 Validación con la planta real]], [[Plan de trabajo]].

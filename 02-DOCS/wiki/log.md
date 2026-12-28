@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-28] estación | SSC: cámara y semáforo en Unity (valores provisionales); ya están las seis estaciones
+- Código: `3a01a27` (virtual), `6e2d7a8` (Unity). Capturas en `attachments/SSC`.
+- Actualizadas: diario 2026-12-28, SSC, D006 (D006.12), Pruebas en la planta real (apartado 7), 00 Contexto, Plan de trabajo, README de `virtual/`.
+
 ## [2026-12-28] estación | VGR y DPS: robot virtual en Unity y fábrica entera (medidas provisionales)
 - Código: `31e19df` (virtual), `d48ed6c` (Unity). Capturas en `attachments/VGR`.
 - Nuevo: [Pruebas en la planta real](proyecto/Pruebas%20en%20la%20planta%20real.md), lista única para el día de la maqueta.
