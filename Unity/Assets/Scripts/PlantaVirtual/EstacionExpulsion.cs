@@ -20,10 +20,10 @@ namespace PlantaVirtual
         {
             reposo = vastago.position;
             barrera.Colocar(lampara.bounds.center, fototransistor.bounds.center);
-            // El centro descansa sobre la placa. Mover un sensor solo cambia la lectura.
+            // La pieza descansa sobre la placa, contra su tope. Mover un sensor solo cambia la lectura.
             Vector3 origen = cinta.PuntoMundo(0, 0, 0);
             destino_mm = new Vector3(Vector3.Dot(placa.bounds.center - origen, cinta.eje) * 1000f,
-                Vector3.Dot(placa.bounds.center - origen, cinta.Lateral) * 1000f,
+                Vector3.Dot(placa.bounds.center - origen, cinta.Lateral) * 1000f - parametros.topeRampa,
                 (placa.bounds.max.y - origen.y) * 1000f + parametros.alturaPieza * 0.5f);
         }
 
