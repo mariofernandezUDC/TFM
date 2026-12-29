@@ -1,5 +1,10 @@
 # Log
 
+## [2026-12-29] repaso | wiki entera: capturas en todas las estaciones, siglas y notas atrasadas
+- Nuevas: [La planta virtual en imágenes](proyecto/La%20planta%20virtual%20en%20imágenes.md), [Siglas y palabras](conceptos/Siglas%20y%20palabras.md), diario 2026-12-29 y tres capturas (`attachments/fabrica`, `F0` y `DPS`).
+- Adrián no tiene datos: Riesgos, Plan de trabajo, Pruebas en la planta real (tandas de ajustar y de validar), Comparación de julio, Modo simulación actual.
+- Puestas al día: index, 00 Contexto, Arquitectura, Guía - Índice, F5, las notas de estación, `software/`, Preguntas para el tutor y Siguiente estación.
+
 ## [2026-12-28] prueba | fábrica completa: 24 piezas seguidas; borradores de la memoria
 - Nuevos: Borrador - Método, Borrador - Clasificadora (SLD) y capturas en `attachments/fabrica`.
 - Actualizadas: diario 2026-12-28, Pruebas en la planta real, 00 Contexto, Plan de trabajo, Estructura de la memoria, index.

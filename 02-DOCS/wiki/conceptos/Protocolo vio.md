@@ -4,7 +4,7 @@ tags: [concepto, software, mqtt]
 
 # Protocolo `vio` (*virtual I/O*)
 
-Es el idioma en el que se hablan la [[Librería fischertechnik virtual]] (Python) y la maqueta virtual (Unity) por [[MQTT]]. Lleva la [[Imagen de E-S]] de cada TXT. De momento solo está definido para el TXT 5 ([[SLD - Clasificadora]]). Las reglas y el porqué están en [[D006 Protocolo vio]].
+Es el idioma en el que se hablan la [[Librería fischertechnik virtual]] (Python) y la maqueta virtual (Unity) por [[MQTT]]. Lleva la [[Imagen de E-S]] de cada TXT. Funciona ya en los seis TXT. Aquí se explica con el TXT 5 ([[SLD - Clasificadora]]); los demás hacen lo mismo con sus bornes. Las reglas y el porqué están en [[D006 Protocolo vio]].
 
 > Analogía: es el cableado entre el armario eléctrico y la máquina, pero en mensajes. Cada mensaje es una foto de todos los bornes a la vez.
 

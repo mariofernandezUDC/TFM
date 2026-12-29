@@ -7,6 +7,13 @@ tags: [guía, F5]
 > **Meta:** un alumno escribe su propio programa de control de la SLD, con la misma API que en el TXT 4.0 real ([[D001 Sustituir el hardware, no la lógica]]), y lo ve funcionar en la planta virtual.
 > Librería: [[Librería fischertechnik virtual]] · Uso paso a paso: `virtual/README.md` · Plan: [[Plan de trabajo]]
 > Cargar el programa desde Unity: [[D008 Lanzador desde Unity]] · Dashboard: [[D009 Dashboard del alumno]]
+> **Extra, parado desde el 2026-11-18** ([[D013 Enfoque del TFM - puesta en marcha virtual]]).
+
+![[2026-11-11_P4c_1920_tres_piezas_clasificadas.jpg]]
+*Lo que ve el alumno: la clasificadora en el centro, su programa y los retos a los lados, y el resultado de cada pieza.*
+
+![[2026-11-11_P5_1920_error_en_rojo.jpg]]
+*Si su programa falla, el archivo y la línea salen en rojo y la planta se para.*
 
 ---
 

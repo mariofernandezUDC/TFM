@@ -6,18 +6,20 @@ tags: [mapa]
 
 > **Puesta en marcha virtual de la Learning Factory 4.0** — una planta virtual en la que el mismo código Python da el mismo resultado que en la maqueta real, estación a estación y después la fábrica entera ([[D013 Enfoque del TFM - puesta en marcha virtual]]).
 
-Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es una idea, y los enlaces `[[...]]` las conectan entre sí. Para verla en Obsidian, abre la carpeta `02-DOCS/wiki` como bóveda y usa la **vista de grafo** (Ctrl+G) para ver cómo se relaciona todo.
+Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es una idea, y los enlaces `[[...]]` las conectan entre sí. Para verla en Obsidian, abre la carpeta `02-DOCS` como bóveda (no `wiki`: las imágenes están al lado, en `attachments`, y no saldrían) y usa la **vista de grafo** (Ctrl+G) para ver cómo se relaciona todo.
 
 ## Por dónde empezar
+- 🖼️ **[[La planta virtual en imágenes]]: qué es y qué hace, en cinco minutos.**
+- 🔤 [[Siglas y palabras]]: qué significan VGR, TXT, `vio`, V3…
 - 🎯 [[Objetivo y alcance]]: qué se quiere conseguir.
-- 🏗️ [[Arquitectura de la planta virtual]]: cómo se va a construir.
+- 🏗️ [[Arquitectura de la planta virtual]]: cómo está construida.
 - 🗺️ [[Plan de trabajo]]: calendario por estaciones hasta junio y estado.
-- 🧭 [[Guía - Índice]]: los pasos concretos para ir desarrollando.
-- 📓 Diario: la última sesión está en [[2026-12-28]].
-- ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. En curso: cerrar la SLD.
+- 🧭 [[Guía - Índice]]: las guías paso a paso del plan antiguo.
+- 📓 Diario: la última sesión está en [[2026-12-29]].
+- ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. Lo siguiente: reservar la maqueta. Es la única forma de conseguir datos para validar.
   - 🧪 Para el día de la maqueta: [[Pruebas en la planta real]] (todas las estaciones). Detalle de la SLD: [[Sesión de maqueta - Cerrar la SLD]]. Informe que se rellena después: [[Informe SLD - después de calibrar]].
   - 📊 Fábrica entera, real frente a virtual: [[Comparación de la fábrica - ensayo con julio]] (ensayo, no validación).
-  - ➡️ Qué estación va después: [[Siguiente estación - propuesta]] (propuesta, decide Mario).
+  - ➡️ Por qué el horno fue antes que el almacén: [[Siguiente estación - propuesta]].
 - 💡 Extras para cuando la planta virtual sea fiable (alumno, inyección de fallos, empaquetado): [[Extras - ideas]].
 
 ## Mapa de la bóveda

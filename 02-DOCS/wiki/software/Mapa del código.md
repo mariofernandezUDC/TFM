@@ -11,16 +11,19 @@ TFM-UNITY/
 └── Github/TFM/                 ← el repositorio (rama de trabajo: planta-virtual)
     ├── 01-TOOLS/               ← herramientas del harness
     ├── 02-DOCS/
-    │   ├── wiki/               ← esta bóveda (abrir esta carpeta en Obsidian)
+    │   ├── wiki/               ← esta bóveda (en Obsidian se abre la carpeta de arriba, `02-DOCS`)
     │   └── raw/boveda-obsidian/  ← copia original de la bóveda, tal como llegó (2026-11-05)
     ├── ROBO Pro Coding/FactoryMain-DigitalTwin.ft  ← lo que realmente se ejecuta en el TXT
+    ├── virtual/                ← la planta virtual en Python: librería, lanzador, ejercicios, tests y validación (ver su README.md)
     ├── vscode/                 ← copia legible del Python  → [[Lógica de control en Python]]
     │   ├── FactoryMain.py
     │   ├── data/FactoryCalibDefault.json
     │   └── lib/  (controller, HBW, VGR, MPO, DPS, SLD, SSC_*, MQTT, Digital_Twin, Influx_Collector…)
     └── Unity/                  ← gemelo en Unity 6000.3.6f1  → [[Gemelo en Unity]]
         └── Assets/
-            ├── Scenes/GemeloDigital_LearningFactory.unity
+            ├── Scenes/PlantaVirtual.unity                  ← la escena de este TFM
+            ├── Scripts/PlantaVirtual/                      ← su código: una clase por estación y sus parámetros
+            ├── Scenes/GemeloDigital_LearningFactory.unity  ← la de Adrián, sin tocar
             ├── Modelo3D/LearningFactory_modelo3D_Unity_v2.fbx
             ├── Scripts/{MovimientoDelGemelo, Interfaz, Simulacion, Trazabilidad}
             └── DatosSimulacion/datosPieza{Blanca,Roja,Azul}.json

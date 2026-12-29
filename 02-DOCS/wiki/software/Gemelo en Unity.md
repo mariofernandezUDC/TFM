@@ -4,13 +4,15 @@ tags: [software, unity]
 
 # Gemelo en Unity
 
+> Es el proyecto de Adrián, el punto de partida. La planta virtual de este TFM usa el mismo modelo 3D, pero en otra escena y con otro código: [[Arquitectura de la planta virtual]].
+
 Unity 6000.3.6f1, URP, VR opcional (HTC VIVE + SteamVR), cliente MQTT `M2Mqtt.Net.dll`.
 
 ## Modos
 | Modo | Fuente de datos |
 |---|---|
 | En vivo | MQTT de la planta real ([[Contrato MQTT]]) |
-| Histórico | InfluxDB (`InfluxDBClient.cs`) |
+| Histórico | InfluxDB (`InfluxDBClient.cs`). ⚠️ Esa base borra los datos al poco tiempo: ya no queda nada de las pruebas de Adrián (2026-12-29) |
 | Simulación | Grabaciones JSON → [[Modo simulación actual]] |
 
 ## Scripts (`Assets/Scripts/`)

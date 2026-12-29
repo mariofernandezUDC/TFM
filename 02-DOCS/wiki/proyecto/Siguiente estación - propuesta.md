@@ -7,7 +7,9 @@ tags: [proyecto, plan, estación, propuesta]
 - **Fecha:** 2026-12-14 · **Estado:** ✅ **Aceptada: opción A, MPO** (Mario, 2026-12-14: acepta la recomendada)
 - **Enfoque:** [[D013 Enfoque del TFM - puesta en marcha virtual]]. Mismo código Python, mismo resultado en las dos plantas, estación a estación. La [[SLD - Clasificadora]] es la plantilla.
 
-## Qué dice hoy el plan
+> 📌 **Cómo acabó (2026-12-29):** el horno se hizo el 2026-12-22 y las demás estaciones el 2026-12-28, todas en la virtual. Lo de abajo es el razonamiento de entonces.
+
+## Qué decía el plan
 El [[Plan de trabajo]] pone **HBW y VGR en ene–feb** (motores con encoder, riesgo principal) y **MPO, DPS y SSC en marzo**. Esta nota revisa ese orden con lo que se ve en el código.
 
 ## Lo que se ve en el código (`vscode/lib/`)
@@ -74,7 +76,7 @@ Al MPO no le pasa como a la SLD: no decide nada por color. Su resultado es **la 
 
 ## Antes de decidir
 - [x] Mario elige A, MPO (2026-12-14).
-- [ ] Si A: ampliar [[D006 Protocolo vio]] a TXT 3 y 4 (decisión nueva o ampliación).
-- [ ] Comprobar que la sesión de maqueta de la SLD graba `dt/#` entero (bloque C de [[Sesión de maqueta - Cerrar la SLD]]): así el MPO ya tiene referencia real sin otra sesión.
+- [x] Si A: ampliar [[D006 Protocolo vio]] a TXT 3 y 4 (D006.9).
+- [x] Grabar todas las estaciones en la misma sesión: `grabar_fabrica.py`, apartado 1 de [[Pruebas en la planta real]].
 
 Relacionado: [[Plan de trabajo]], [[D013 Enfoque del TFM - puesta en marcha virtual]], [[D014 Método de calibración y validación por componentes]], [[Riesgos]], [[Motor con encoder]], [[HBW - Almacén]], [[VGR - Robot de vacío]], [[MPO - Horno y mesa giratoria]].

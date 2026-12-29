@@ -29,4 +29,4 @@ Lo que hoy une la planta (o el simulador) con Unity. **No se debe romper.** Ver 
 Todos los mensajes llevan `ts` (marca de tiempo UTC). Los publica `Digital_Twin.py` ([[Lógica de control en Python]]).
 
 ## Nuevo (planta virtual)
-Protocolo `vio/*` para la [[Imagen de E-S]]: se diseña en [[F0 - Prueba de concepto SLD]], paso F0.3.
+Mensajes `vio/*`, que llevan la [[Imagen de E-S]] entre los programas y Unity: [[Protocolo vio]] y [[D006 Protocolo vio]]. Los `dt/*` de arriba no cambian: la virtual también los publica, para poder compararla con la maqueta.

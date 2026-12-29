@@ -39,7 +39,7 @@ Está en `Github/TFM/virtual/`. Cómo arrancarla: `virtual/README.md`.
 | `run_sld_virtual.py` | Envoltorio de `run_virtual.py` sin `--programa` (comandos del hito 1) |
 | `maqueta_manual.py` | Maqueta falsa con teclado (D006.6) |
 
-- **Solo el TXT 5 está conectado.** Los otros 5 TXT son "tontos": las entradas dan un valor neutro (`False` o 0) y las salidas no hacen nada. Se crean igual porque `controller.py` crea las E/S de los 6 al importarse.
+- **En aquella versión solo el TXT 5 estaba conectado.** Desde el 2026-12-28 lo están los seis; `--estacion` elige cuáles se usan. Los que no se usan son "tontos": las entradas dan un valor neutro (`False` o 0) y las salidas no hacen nada. Se crean igual porque `controller.py` crea las E/S de los 6 al importarse.
 - Un borne que el protocolo aún no define (la LDR, el BME680 o la cámara) **da error si se crea en el TXT 5**. Así se ve enseguida qué falta en `vio` cuando se amplíe en F1.
 - `set_distance`, `start_sync`, `stop_sync` y `get_count` funcionan desde el 2026-12-28 en los motores con contador (D006.10). Mover varios motores sincronizados da `NotImplementedError`: la fábrica no lo usa.
 - **Lecturas desde memoria:** las entradas se leen de la última imagen sin esperar a la red. Si la imagen tiene más de 0,5 s, la lectura espera a una nueva (D006.3). Mientras tanto no se envía `out` (D006.7).

@@ -28,6 +28,7 @@ Velocidad a 512 sacada de las tres grabaciones reales (`datosPieza*.json`, `dt/*
 No se ve rampa de arranque apreciable a esa resolución (un dato cada 0,1–0,2 s). Los dos ejes verticales van más rápido alejándose de la referencia: la referencia está arriba (`Axes1Ref.py`), así que alejarse es bajar y el peso ayuda. La explicación es una deducción mía, sin medir.
 
 ![[2026-12-28_ejes_hbw.png]]
+*Los dos ejes del almacén yendo a varios huecos con los programas originales, contra una planta falsa en Python: en cada parada, lo que cree el programa y la posición coinciden a 1 paso.*
 
 🔧 **Diseño de Mario.** Preguntas guía:
 - ❓ ¿Relación velocidad (0–512) → pasos/s? ¿Es lineal? ¿Hay rampa de aceleración?

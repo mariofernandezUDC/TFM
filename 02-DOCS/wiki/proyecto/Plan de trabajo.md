@@ -36,13 +36,27 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 - F1 (librería virtual completa) y F3 (flujo completo) se hacen a medida que llegan las estaciones y en abril.
 - F4, F5 y F6 pasan a extras.
 
-## Estado real (2026-12-28)
+## Estado real (2026-12-29)
+**Resumen**
+
+| Estación | En la virtual | Frente a la maqueta |
+|---|---|---|
+| [[SLD - Clasificadora]] | ✅ | 🟡 los 12 tiempos cumplen; faltan color y distancias |
+| [[MPO - Horno y mesa giratoria]] | ✅ provisional | ⏳ |
+| [[HBW - Almacén]] | ✅ provisional | ⏳ |
+| [[VGR - Robot de vacío]] y [[DPS - Entrada y salida]] | ✅ provisional | ⏳ |
+| [[SSC - Cámara y semáforo]] | ✅ provisional | ⏳ |
+| Fábrica entera | ✅ 24 de 24 piezas | ⏳ ensayo con julio: 87,5 s frente a 91,3 s |
+
+- ⚠️ (2026-12-29) **Adrián ya no tiene los datos de la fábrica:** su base los borraba sola. La validación depende por completo de grabar la maqueta. **Lo primero es reservarla** ([[Riesgos]]).
+
+**Detalle, por fecha**
 - ✅ (2026-12-28) **Motor con encoder en la librería virtual** (`set_distance`, `start_sync`, `get_count`), D006.10.
 - ✅ (2026-12-28) **Prueba larga de la fábrica completa en la virtual:** 24 piezas guardadas y entregadas en dos series de unos 34 min, sin fallos ([[2026-12-28]]). Para el hito de abril falta compararla con la maqueta.
 - 📝 (2026-12-28) Memoria: borradores base para que Mario los reescriba, [[Borrador - Método]] y [[Borrador - Clasificadora (SLD)]].
 - ⏳ 🔧 **Día de maqueta:** [[Pruebas en la planta real]], lista única de todas las estaciones. El grabador de toda la fábrica ya está preparado y ensayado en el PC.
-- ✅ (2026-12-28) Comparador de toda la fábrica, ensayado con las grabaciones de julio ([[Comparación de la fábrica - ensayo con julio]]): la virtual pide una pieza en 82,1 s y la real en 91,3 s.
-- ✅ (2026-12-28) El lector del chip tarda y falla el primer intento como en la maqueta: 87,5 s frente a 91,3 s (9 de 16 tramos cumplen). Con qué valores de julio está ajustada la virtual: misma nota.
+- ✅ (2026-12-28) Comparador de toda la fábrica, ensayado con las grabaciones de julio ([[Comparación de la fábrica - ensayo con julio]]): primera comparación, 82,1 s por pedido en la virtual y 91,3 s en la real.
+- ✅ (2026-12-28) Después se imitó el lector del chip, que tarda y falla el primer intento: ahora son 87,5 s frente a 91,3 s (9 de 16 tramos cumplen). Con qué valores de julio está ajustada la virtual: misma nota.
 - ✅ (2026-12-28) **VGR y DPS en Unity:** `VGR.py` original, con medidas provisionales. Las cinco estaciones juntas llevan una pieza de cada color de la entrada a la salida ([[VGR - Robot de vacío]]). Falta medir en la maqueta.
 - ✅ (2026-12-28) **SSC en Unity:** cámara y semáforo originales, con valores provisionales ([[SSC - Cámara y semáforo]]). Con ella están las seis estaciones en la virtual; lo que queda es medir y validar en la maqueta.
 - ✅ (2026-12-28) **HBW en Unity:** `HBW.py` original guarda y saca piezas, con medidas provisionales. Falta medir los mm por paso en la maqueta 🔧 y validar ([[HBW - Almacén]]).
@@ -53,7 +67,6 @@ El plan anterior iba por fases técnicas (F0 prueba de concepto SLD, F1 librerí
 - ✅ (2026-12-14) V3 (15/15 en la virtual) y V5 «antes» ([[Validación SLD - antes]]): tiempos NO CUMPLE, la virtual va ≈ 2 veces más rápida.
 - ✅ (2026-12-14) V6, cinta calibrada desde las trazas (`vMax` 46,6 mm/s): [[Validación SLD - después]], los 12 tramos de tiempo cumplen.
 - ⏳ Sin maqueta: modo «alumno» en `a_eventos.py`; dispersión pieza a pieza en la virtual (D014). Plan paso a paso: [TFM · Plan para cerrar la SLD](https://claude.ai/artifact/51sFQeNddjTkMjq1rTT84n).
-- ⚠️ El calendario ponía la sesión de maqueta en nov–dic: hay que reservarla ya.
 - ⏳ Con maqueta 🔧: medidas con regla, vídeo a 60 fps, `dt/#` de toda la fábrica con pedidos completos. Lista: [[Sesión de maqueta - Cerrar la SLD]]. Informe al terminar: [[Informe SLD - después de calibrar]].
 - ✅ (2026-12-14) Orden de las estaciones: **MPO después de la SLD**, antes que HBW y VGR; el motor con encoder avanza en paralelo en la mesa ([[Siguiente estación - propuesta]], aceptada por Mario). Calendario de arriba actualizado.
 - **F5 (extra adelantado):** F5.1 y F5.2 ✅; F5.4 P1–P3 y P4a ✅. Queda parado.

@@ -34,7 +34,7 @@ tags: [proyecto, SLD, validación, maqueta]
 
 | Magnitud | Parámetro virtual (`ParametrosSLD.cs`) | Valor actual | Plantilla |
 |---|---|---|---|
-| Velocidad de la cinta a 512 | `vMax` (l. 43) | 100 mm/s (provisional) | `medidas_fisicas.csv` |
+| Velocidad de la cinta a 512 | `vMax` (l. 43) | 46,6 mm/s (calibrada con las grabaciones del 2026-11-17) | `medidas_fisicas.csv` |
 | Velocidad a 350 | (sale de la curva velocidad ↔ consigna) | — | ídem |
 | **Velocidad a 300** (la pone el MPO al pasar la pieza, `MPO.py`, `setConvBeltSpeedSLD(300)`) | ídem | — | añadir fila |
 | Distancia I1 → I3 | `posI1`, `posI3` (l. 59, 61) | 225 mm (escena) | ídem |
@@ -60,7 +60,7 @@ tags: [proyecto, SLD, validación, maqueta]
 ## Bloque C · Trazas y vídeo
 - [ ] **Referencia de V5:** 5 blancas, 5 rojas y 5 azules con FactoryMain y `grabar_trazas.py --origen real` (como el 17-11). Si se repiten, mejor: más n para la media.
 - [ ] **Vídeo de control** (D011): 2 piezas por color a 60 fps, fotogramas en `plantillas/video_real.csv`.
-- [ ] **Toda la fábrica** (Plan de trabajo, nov–dic): grabar `dt/#` (no solo `dt/sld/#`) con FactoryMain haciendo **pedidos completos**. Son los datos de referencia de la siguiente estación. Hoy `grabar_trazas.py` solo se suscribe a la SLD: ❓ ¿se amplía antes con una opción `--todo`, o se graba con `mosquitto_sub -t "dt/#" -v` a un archivo?
+- [ ] **Toda la fábrica** (Plan de trabajo, nov–dic): grabar `dt/#` (no solo `dt/sld/#`) con FactoryMain haciendo **pedidos completos**. Son los datos de referencia de la siguiente estación. ✅ Resuelto: se graba con `grabar_fabrica.py`, apartado 1 de [[Pruebas en la planta real]].
 
 ## Bloque D · Si sobra tiempo
 - [ ] V7 con traza: averiguar por qué el proyecto del alumno no se conectó al broker (falta la línea `MQTT con el PC: …` en la consola).
