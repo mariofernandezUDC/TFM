@@ -53,7 +53,7 @@ namespace PlantaVirtual
         public Parametro alturaAgarre = new Parametro(12f, "mm",
             "Suposición: distancia máxima en altura entre la punta y la cara de arriba de la pieza. En las rampas de la SLD quedan 8 mm; en la maqueta la ventosa toca.");
         public Parametro toleranciaDejar = new Parametro(30f, "mm",
-            "Suposición: lo lejos del centro de un apoyo que se puede soltar la pieza; el apoyo tiene bordes y queda centrada. Es grande por la salida (DSO): con la escena de Adrián la ventosa llega a 18 mm de su centro, más lo descentrada que vaya la pieza.");
+            "Suposición: lo lejos del centro de un apoyo que se puede soltar la pieza; el apoyo tiene bordes y queda centrada. Es grande por la salida (DSO): la ventosa llega a unos 13 mm de donde se apoya la pieza.");
 
         [Header("Sensores de la DPS")]
         public Parametro tensionBlanca = new Parametro(675f, "mV", "Suposición: centro del rango blanco de DPS.py, 200 ≤ v < 1150.");
@@ -65,6 +65,13 @@ namespace PlantaVirtual
         public Parametro radioNfc = new Parametro(20f, "mm", "Suposición: el lector (60 × 60 mm) ve el chip si el centro de la pieza está a menos de esto.");
         public Parametro alcanceNfc = new Parametro(20f, "mm", "Suposición: altura máxima de la pieza sobre el lector. En la posición del programa quedan 5 mm.");
         public Parametro medioHaz = new Parametro(20f, "mm", "Suposición: el emisor y el receptor de las barreras quedan a esta distancia del centro del apoyo.");
+
+        [Header("Entrada y salida · distancias desde el centro de su placa, + = hacia la entrada (z de la escena)")]
+        public Parametro asientoEntrada = new Parametro(6.5f, "mm",
+            "Escena: la pieza apoyada contra los dos topes redondos (9V_163201). En el centro de la placa los atravesaría.");
+        public Parametro asientoSalida = new Parametro(-7f, "mm", "Escena: lo mismo, en la salida.");
+        public Parametro hazEntrada = new Parametro(12.4f, "mm", "Escena: centro de SensorEntradaPieza (z 2,7133).");
+        public Parametro hazSalida = new Parametro(-11.9f, "mm", "Escena: centro de SensorSalidaPieza (z 2,6998).");
 
         [Header("Pieza")]
         public Parametro alturaPieza = new Parametro(12.5f, "mm", "Escena: malla de PiezaBase.prefab, como en la SLD.");
