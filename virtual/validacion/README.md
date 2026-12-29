@@ -8,7 +8,9 @@ tutor, reunión del 2026-11-17). Decisión: D011 «Validación con la planta rea
 | Archivo | Para qué |
 |---|---|
 | `grabar_trazas.py` | Graba en JSONL los mensajes MQTT de la SLD, real (`dt/sld/#`, 1884) o virtual (`vio/txt5/*`, 1883) |
-| `grabar_fabrica.py` | Graba **todas** las estaciones a la vez en la maqueta, con notas y un resumen de lo que falta. Solo escucha. Pasos: «Pruebas en la planta real» en la wiki, apartado 1 |
+| `grabar_fabrica.py` | Graba **todas** las estaciones a la vez en la maqueta, con notas y un resumen de lo que falta. Solo escucha (salvo con `--fotos`). Avisa en el momento si una pieza no llega. Pasos: «Pruebas en la planta real» en la wiki, apartado 1 |
+| `buscar_fallos.py` | Busca en una grabación las piezas que no llegaron al siguiente sensor, y junta las fotos de ese rato. En directo lo usa `grabar_fabrica.py` |
+| `seguir_pieza.py` | La cámara de la planta gira hacia la estación donde está la pieza, según los sensores. También la apunta a un sitio fijo (`--ir robot`). No usarlo en las tandas de validar |
 | `comparar_fabrica.py` | Compara dos grabaciones de la fábrica, real y virtual, tramo a tramo (D011). La virtual se graba con `grabar_fabrica.py --virtual`. Lee también CSV de InfluxDB y `mosquitto_sub -v` |
 | `a_eventos.py` | Convierte una traza (o el CSV del vídeo) en ciclos de eventos, uno por pieza |
 | `comparar_trazas.py` | Calcula clasificación, secuencia y tiempos, y dice CUMPLE / NO CUMPLE |
