@@ -46,4 +46,6 @@ Hecha el 2026-12-28 · 🟡 provisional. `SSC_PTU.py`, `SSC_PTU_Axes1Ref.py` y `
 - **La vista de la cámara está apagada** y se enciende con la tecla **C**: dibuja la escena otra vez y eso gasta PC. Python no recibe esas imágenes.
 - **Las tapas del semáforo se oscurecen al apagarse.** Con el color vivo del modelo no se distinguía cuál estaba encendida.
 
+**Usarla para ver fallos y que siga la pieza:** [[La cámara que sigue la pieza]] (rama `camara`).
+
 ⚠️ La cámara es lo menos seguro de toda la virtual: no hay ninguna grabación suya en movimiento. Lo que falta medir está en [[Pruebas en la planta real]].

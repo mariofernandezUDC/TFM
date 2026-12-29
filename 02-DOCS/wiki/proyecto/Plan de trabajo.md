@@ -24,6 +24,12 @@ Cada estación sigue el ciclo **modelar → validar con la maqueta → corregir*
 - **La memoria se escribe sobre la marcha:** al cerrar cada estación, una tarde para pasarla a capítulo (`02-DOCS/wiki/memoria/`). En mayo–junio solo se repasa y se cierra.
 - **Las sesiones de maqueta se reservan con antelación.** Son el recurso crítico: cada estación necesita al menos una para validar.
 
+## Línea de la cámara (aparte, idea de Mario del 2026-12-29)
+[[La cámara que sigue la pieza]], en la rama de git `camara`. No retrasa la validación. **Contárselo a Javier**, porque amplía lo acordado.
+1. 🟡 Imagen en directo, aviso cuando una pieza no llega y fotos del momento. Ensayada en la virtual.
+2. 🟡 La cámara sigue la pieza por los sensores. Ensayada en la virtual.
+3. 📝 Aprendizaje automático: reconocer la pieza y los fallos por la imagen. Solo apuntada; el día de la maqueta se guardan fotos.
+
 ## Extras (solo si sobra tiempo)
 Javier los considera un añadido para cuando la planta virtual sea fiable. No se invierte más en ellos hasta cerrar el núcleo. Ideas: [[Extras - ideas]].
 - **Alumno (F5 ampliado):** modo programador, dashboard, retos. F5 ya hecho en parte queda como extra adelantado ([[F5 - Modo programador]]).
