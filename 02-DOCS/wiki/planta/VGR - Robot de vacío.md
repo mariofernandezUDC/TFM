@@ -42,11 +42,11 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 - **La pieza queda centrada al dejarla.** Los apoyos tienen bordes que la guían. Sin esto, los pocos milímetros de cada paso se irían sumando.
 - **La salida es donde peor cuadra la escena.** Con la calibración de fábrica, la ventosa llega a 18 mm del centro. En la primera prueba la pieza cayó fuera; se subió la tolerancia de 25 a 30 mm. Es un parche hasta medir en la maqueta.
 - **La pieza de la salida se retira a mano** (tecla R), como en la maqueta.
-- **El chip se lee y se escribe al instante.** En la maqueta el robot está parado unos 7,6 s.
+- **El chip tarda como en la maqueta.** Detectarlo son 1,1 s y el primer intento de grabarlo falla (3,6 s más), igual que en las tres grabaciones de julio ([[Comparación de la fábrica - ensayo con julio]]). Al guardar una pieza se supone lo mismo, sin datos.
 - **Pedidos en fila y con aviso.** En la maqueta, pedir un color que no hay deja al robot 50 s esperando y acaba en error.
 - **Cámara, altavoz y sensor ambiental:** no hacen nada. El programa los pide para arrancar.
 
-**Comparado con la grabación real,** desde que coge la pieza en el almacén:
+**Comparado con la grabación real,** desde que coge la pieza en el almacén. ⚠️ Tabla y gráfica son de antes de imitar el tiempo del chip; con él, el pedido pasa de 82,1 a 87,5 s de media, frente a 91,3 s en la maqueta:
 
 | | Blanca | Roja | Azul |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 | La deja en la salida | 81,5 / 91,5 s | 83,7 / 90,6 s | 85,7 / 93,1 s |
 
 ![[2026-12-28_vgr_real_vs_virtual.png]]
-*El orden y las posiciones coinciden. En la blanca, casi toda la diferencia del final son los 7,6 s del chip.*
+*El orden y las posiciones coinciden. En la blanca, casi toda la diferencia del final eran los 7,6 s que el robot real pasó sobre el lector.*
 
 ⚠️ No es una validación: las velocidades salen de esas mismas grabaciones. Lo que falta medir está en [[Pruebas en la planta real]].
 

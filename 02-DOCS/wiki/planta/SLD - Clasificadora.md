@@ -9,11 +9,22 @@ tags: [planta, estación, F0]
 ## Qué hace
 Recibe la pieza que sale de la cinta del [[MPO - Horno y mesa giratoria]], **lee su color** mientras avanza, la lleva hasta los cilindros y la **expulsa a la rampa de su color**. Después el [[VGR - Robot de vacío]] la recoge de la rampa.
 
+![[2026-12-29_sld_cuatro_pasos.jpg]]
+*La planta virtual movida por `SLD.py` original. El color se lee dentro del túnel rojo; los tres cilindros blancos empujan cada pieza a su rampa.*
+
+## Cómo está (2026-12-29) · 🟡 falta la maqueta
+- ✅ Clasifica las tres piezas en la virtual, 15 de 15.
+- ✅ Los 12 tiempos medidos cumplen tras calibrar la cinta con las grabaciones de la maqueta del 2026-11-17 (`vMax` 46,6 mm/s): [[Validación SLD - después]].
+- ⏳ Falta medir las tensiones de color y las distancias, y validar con grabaciones nuevas: [[Sesión de maqueta - Cerrar la SLD]].
+
 ## E/S
 
 Tabla en el inventario (fuente única, no se duplica aquí):
 
 ![[Inventario de E-S#SLD – Clasificadora (TXT 5)]]
+
+![[2026-11-11_P4c_1920_tres_piezas_clasificadas.jpg]]
+*Dónde está cada sensor, en el panel del alumno. Los tiempos de la captura son de antes de calibrar la cinta.*
 
 ## Lógica (`vscode/lib/SLD.py`, función `thread_SLD`)
 Bucle infinito, cada 0,5 s:

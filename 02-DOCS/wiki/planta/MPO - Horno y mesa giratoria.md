@@ -4,6 +4,8 @@ tags: [planta, estación]
 
 # MPO — Estación de procesado múltiple (TXT 3 y TXT 4)
 
+Mete la pieza en un horno, un brazo la pasa a una mesa giratoria, la fresa la trabaja y una cinta la manda a la [[SLD - Clasificadora]]. El ciclo en fotos está más abajo, en «M3 · Planta virtual».
+
 - **Horno (TXT 3):** plataforma que entra y sale (`M1`), puerta neumática (`O7`), brazo de transferencia con ventosa (`M2`, `O5`, `O6`), luz del horno (`O8`).
 - **Mesa giratoria (TXT 4):** gira (`M1`) entre 3 posiciones (brazo, fresa, cinta), fresa (`M2`), cinta de salida (`M3`), empujador neumático (`O7`) y un compresor (`O8`) que da aire a toda la estación.
 
