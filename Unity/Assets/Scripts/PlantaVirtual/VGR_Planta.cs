@@ -97,14 +97,14 @@ namespace PlantaVirtual
             giro.Configurar(p.vGiroCW, p.vGiroCCW, -p.sobrecarreraEjes, p.maxGiro, p.inicialGiro);
             vertical.Configurar(p.vVerticalCW, p.vVerticalCCW, -p.sobrecarreraEjes, p.maxVertical, p.inicialVertical);
             extension.Configurar(p.vExtensionCW, p.vExtensionCCW, -p.sobrecarreraEjes, p.maxExtension, p.inicialExtension);
-            ColocarBarrera(I7entrada, apoyoEntrada);
-            ColocarBarrera(C4salida, apoyoSalida);
+            ColocarBarrera(I7entrada, Encima(apoyoEntrada, p.hazEntrada));
+            ColocarBarrera(C4salida, Encima(apoyoSalida, p.hazSalida));
             Dibujar();
         }
 
-        private void ColocarBarrera(BarreraLuzVirtual barrera, Renderer apoyo)
+        private void ColocarBarrera(BarreraLuzVirtual barrera, Vector3 suelo)
         {
-            Vector3 centro = Encima(apoyo) + Vector3.up * (parametros.alturaPieza * 0.0005f);
+            Vector3 centro = suelo + Vector3.up * (parametros.alturaPieza * 0.0005f);
             Vector3 lado = Vector3.right * (parametros.medioHaz * 0.001f);
             barrera.Colocar(centro - lado, centro + lado);
         }
@@ -205,9 +205,9 @@ namespace PlantaVirtual
                 return;
             }
             pieza.portador = null;
-            if (Cerca(Encima(apoyoSalida)) && Libre(EstadoPieza.EnSalida)) Apoyar(pieza, apoyoSalida, EstadoPieza.EnSalida, centro);
-            else if (Cerca(Encima(apoyoEntrada)) && Libre(EstadoPieza.EnEntrada)) Apoyar(pieza, apoyoEntrada, EstadoPieza.EnEntrada, centro);
-            else if (Cerca(Encima(apoyoCesta))) Apoyar(pieza, apoyoCesta, EstadoPieza.EnCesta, centro);
+            if (Cerca(AsientoSalida) && Libre(EstadoPieza.EnSalida)) Apoyar(pieza, AsientoSalida, EstadoPieza.EnSalida, centro);
+            else if (Cerca(AsientoEntrada) && Libre(EstadoPieza.EnEntrada)) Apoyar(pieza, AsientoEntrada, EstadoPieza.EnEntrada, centro);
+            else if (Cerca(Encima(apoyoCesta))) Apoyar(pieza, Encima(apoyoCesta), EstadoPieza.EnCesta, centro);
             else
             {
                 pieza.CambiarEstado(EstadoPieza.Caida);
@@ -216,11 +216,11 @@ namespace PlantaVirtual
             }
         }
 
-        private void Apoyar(Pieza pieza, Renderer apoyo, EstadoPieza estado, Vector3 desde)
+        private void Apoyar(Pieza pieza, Vector3 sitio, EstadoPieza estado, Vector3 desde)
         {
             pieza.CambiarEstado(estado);
-            pieza.ColocarCentro(Encima(apoyo) + Vector3.up * (parametros.alturaPieza * 0.0005f));
-            Evento($"{pieza.name}: la ventosa la deja ({estado}), a {EnPlanta(desde, Encima(apoyo)):F1} mm del centro");
+            pieza.ColocarCentro(sitio + Vector3.up * (parametros.alturaPieza * 0.0005f));
+            Evento($"{pieza.name}: la ventosa la deja ({estado}), a {EnPlanta(desde, sitio):F1} mm de su sitio");
         }
 
         private bool Libre(EstadoPieza sitio) => !_piezas.Exists(p => p != null && p.estado == sitio);
@@ -246,6 +246,13 @@ namespace PlantaVirtual
             Bounds b = apoyo.bounds;
             return new Vector3(b.center.x, b.max.y, b.center.z);
         }
+
+        /// <summary>Punto de una placa a z_mm de su centro, en la cara de arriba.</summary>
+        private static Vector3 Encima(Renderer apoyo, float z_mm) => Encima(apoyo) + Vector3.forward * (z_mm * 0.001f);
+
+        // Donde queda la pieza: contra los topes redondos de la placa, no en su centro.
+        private Vector3 AsientoEntrada => Encima(apoyoEntrada, parametros.asientoEntrada);
+        private Vector3 AsientoSalida => Encima(apoyoSalida, parametros.asientoSalida);
 
         private Vector3 CentroColgada() =>
             Punta() + Vector3.down * (parametros.alturaPieza * 0.0005f) + ejeExtension.TransformVector(_enVentosa.centroEnPortador);
@@ -327,7 +334,7 @@ namespace PlantaVirtual
             var pieza = go.AddComponent<Pieza>();
             pieza.Inicializar(color, sld.materialPieza);
             pieza.EmpezarEn(EstadoPieza.EnEntrada);
-            pieza.ColocarCentro(Encima(apoyoEntrada) + Vector3.up * (parametros.alturaPieza * 0.0005f));
+            pieza.ColocarCentro(AsientoEntrada + Vector3.up * (parametros.alturaPieza * 0.0005f));
             _piezas.Add(pieza);
             Evento($"{go.name}: dejada en la entrada, chip {pieza.Uid}");
             return true;

@@ -27,6 +27,7 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 | Velocidades a 512, pasos/s | horizontal 167 / 189 · vertical 191 bajando, 156 subiendo | grabación real |
 | Horquilla | 39,3 mm a 9,7 mm/s | carrera: escena · tiempo (≈ 4,1 s): grabación real |
 | Cinta | 73 mm/s a 512; `I1` e `I4` a 105 mm | velocidad: grabación real y distancia de la escena · posición: escena |
+| Final de la cinta | la caja se para contra la placa, a 116,6 mm | escena ([[Hitbox e interferencias]]) |
 | Huecos y cinta, en pasos | los de `poslist_HBW_defaults` | programa original |
 | Topes de los ejes, tolerancias, altura de la horquilla (−5 mm) | ver el `.asset` | suposición o ajuste a ojo |
 

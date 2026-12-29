@@ -74,7 +74,7 @@ Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`
 |---|---|---|---|
 | ⭐ | Milímetros por paso del **brazo** y de la **subida** | 0,129 y 0,128 mm (escena de Adrián) | mover un eje una cantidad conocida de pasos y medir con la regla |
 | ⭐ | Grados por paso del **giro** | 0,196° (escena) | de la entrada al almacén son 1390 pasos: en la escena, 272° |
-| ⭐ | ¿Dónde cae la pieza en la **salida**? | la ventosa llega a 18 mm del centro y la pieza se centra sola | foto desde arriba al soltarla. Es donde peor cuadra la escena |
+| ⭐ | ¿Dónde cae la pieza en la **salida**? | la ventosa la suelta a 9-13 mm de los topes redondos y la pieza se coloca sola contra ellos | foto desde arriba al soltarla. Es donde peor cuadra la escena |
 | ⭐ | Tensión del sensor de color para cada pieza | 675 / 1225 / 1650 mV (centro de cada rango) | consola del TXT. La roja es la delicada: su rango solo tiene 150 mV |
 | | Tensión sin pieza delante | 2500 mV (suposición) | consola del TXT |
 | | Lectura y escritura del chip | imita a julio: 1,1 s en detectarlo y un primer intento que falla (3,6 s más la espera) | cronometrar en el vídeo, al guardar y al sacar |
@@ -165,6 +165,19 @@ El grabador tiene que estar en marcha **antes** de meter la pieza. Si empieza a 
 4. En la planta, repite el paso 2. **El wifi de un edificio a veces no deja que dos aparatos se vean entre ellos:** si no sale la foto, se deja.
 
 El móvil no toca la planta, así que se puede usar también al validar.
+
+## 9. Choques y lo que en la virtual es ideal
+Por qué se pregunta cada cosa: [[Hitbox e interferencias]]. Casi todo se ve en el vídeo del ciclo entero; no hace falta tiempo aparte.
+
+| | Qué mirar | En la virtual | Cómo |
+|---|---|---|---|
+| ⭐ | ¿La pieza **roza un poste** al salir del almacén con el robot? | lo roza: le faltan unos 4 mm de altura | vídeo de cerca al pedir una pieza |
+| ⭐ | **Recorrido de la bandeja** del horno | 52,4 mm; entra 15 mm en un bloque fijo. Hasta tocarlo serían 37,5 | regla, de fuera a dentro |
+| ⭐ | ¿La **caja** se para contra la placa del final de la cinta? | sí, y la cinta patina medio segundo | mirar al guardar una pieza |
+| | ¿Dónde queda la pieza en la entrada y al final de las rampas? | contra los topes | foto desde arriba |
+| | ¿La ventosa **toca** la pieza en las rampas? | no: quedan 8 mm y aun así la coge | vídeo de cerca |
+| | ¿Se cae, se tuerce o se atasca alguna pieza? ¿Cuántas de cuántas? | nunca | apuntarlo en el grabador |
+| | Al soltarla, ¿se coloca sola o se queda donde cae? | se coloca sola | foto en la salida, la bandeja y la caja |
 
 ## Al volver
 1. El mismo día, dejar las grabaciones en dos sitios (PC y USB) y hacer un commit con ellas. Apuntar aquí cada resultado, con la fecha, y guardar fotos en `02-DOCS/attachments/validacion/`. Los vídeos, fuera del repositorio, en `planta_real/videos/`.

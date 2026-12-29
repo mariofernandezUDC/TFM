@@ -65,11 +65,13 @@ namespace PlantaVirtual
             "Grabación real: a 400, de soltar una barrera a tapar la otra pasan 1,31 s de media (6 veces). Son 105 mm entre barreras menos 30 de caja: 57 mm/s.");
         public Parametro posI4 = new Parametro(11.1f, "mm", "Escena: centro de SensorPiezaEntrada (x 1,6228).");
         public Parametro posI1 = new Parametro(116.1f, "mm", "Escena: centro de SensorPiezaSalida (x 1,5178).");
+        public Parametro topeCinta = new Parametro(116.6f, "mm",
+            "Escena: centro de la caja cuando toca la placa del final de la cinta (9V_38248_Bauplatte30x45_step008, x 1,5023). HBW.py deja la cinta 0,5 s más tras tapar I1: la caja se queda contra la placa y la cinta patina.");
         public Parametro posHorquillaEnCinta = new Parametro(18.6f, "mm", "Escena: centro de la caja al dejarla la horquilla en la cinta.");
 
         [Header("Pieza dentro de la caja")]
         public Parametro alturaPieza = new Parametro(12.5f, "mm", "Escena: malla de PiezaBase.prefab, como en la SLD.");
-        public Parametro fondoCaja = new Parametro(2f, "mm", "Suposición: grosor del fondo de la caja. Solo se ve.");
+        public Parametro fondoCaja = new Parametro(4f, "mm", "Escena: grosor del fondo de la malla de la caja. Con 2 la pieza se metía en el fondo.");
 
         [Header("VGR fingido (solo sin el programa del VGR)")]
         public Parametro esperaDejar = new Parametro(0.5f, "s",

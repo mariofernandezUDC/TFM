@@ -95,6 +95,9 @@ namespace PlantaVirtual
         public Parametro toleranciaCaptura = new Parametro(10f, "mm",
             "PROVISIONAL: subido de 8 a 10 mm el 2026-11-07 para absorber el sesgo de la roja (−8,4 mm), pendiente de medir en la maqueta real. Descentrado máximo, a lo largo de la cinta, entre la pieza y su cilindro para que entre en la rampa (opción A de F0.6).");
 
+        public Parametro topeRampa = new Parametro(6.4f, "mm",
+            "Escena: lo que queda el centro de la pieza antes del centro de la placa del final, porque choca con los topes de la pared (9V_verbindungsstück_15, x 1,1237).");
+
         [Header("Sensor de color I2")]
         public Parametro tensionBlanca = new Parametro(675f, "mV", "Valor de prueba de D006.7 (no medido). Rango blanco de SLD.py: 200 ≤ v < 1150.");
         public Parametro tensionRoja = new Parametro(1275f, "mV", "Valor de prueba de D006.7 (no medido). Rango rojo: 1150 ≤ v < 1400 (o 1460).");

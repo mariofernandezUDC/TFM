@@ -144,6 +144,13 @@ MonoBehaviour:
       de la roja (\u22128,4 mm), pendiente de medir en la maqueta real. Descentrado
       m\xE1ximo, a lo largo de la cinta, entre la pieza y su cilindro para que entre
       en la rampa (opci\xF3n A de F0.6)."
+  topeRampa:
+    valor: 6.4
+    unidad: mm
+    provisional: 1
+    origen: "Escena: lo que queda el centro de la pieza antes del centro de la placa
+      del final, porque choca con los topes de la pared (9V_verbindungsst\xFCck_15,
+      x 1,1237)."
   tensionBlanca:
     valor: 675
     unidad: mV

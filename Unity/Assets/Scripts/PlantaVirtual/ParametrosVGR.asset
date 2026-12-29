@@ -122,8 +122,7 @@ MonoBehaviour:
     provisional: 1
     origen: "Suposici\xF3n: lo lejos del centro de un apoyo que se puede soltar la
       pieza; el apoyo tiene bordes y queda centrada. Es grande por la salida (DSO):
-      con la escena de Adri\xE1n la ventosa llega a 18 mm de su centro, m\xE1s lo
-      descentrada que vaya la pieza."
+      la ventosa llega a unos 13 mm de donde se apoya la pieza."
   tensionBlanca:
     valor: 675
     unidad: mV
@@ -175,6 +174,27 @@ MonoBehaviour:
     provisional: 1
     origen: "Suposici\xF3n: el emisor y el receptor de las barreras quedan a esta
       distancia del centro del apoyo."
+  asientoEntrada:
+    valor: 6.5
+    unidad: mm
+    provisional: 1
+    origen: "Escena: la pieza apoyada contra los dos topes redondos (9V_163201).
+      En el centro de la placa los atravesar\xEDa."
+  asientoSalida:
+    valor: -7
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: lo mismo, en la salida.'
+  hazEntrada:
+    valor: 12.4
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: centro de SensorEntradaPieza (z 2,7133).'
+  hazSalida:
+    valor: -11.9
+    unidad: mm
+    provisional: 1
+    origen: 'Escena: centro de SensorSalidaPieza (z 2,6998).'
   alturaPieza:
     valor: 12.5
     unidad: mm
