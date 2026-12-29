@@ -21,4 +21,5 @@ Bandeja de entrada (DSI) y de salida (DSO), lector de color y **lector NFC**. No
 - ✅ (2026-12-28) Hecha junto con el VGR, porque comparten TXT y programa: [[VGR - Robot de vacío]].
 - `DPS.py` y `Nfc.py` originales. `pynfc` está sustituido por `virtual/nfc_virtual.py`: cada pieza lleva su número de chip y el programa lee y escribe en él. Ver [[Librería fischertechnik virtual]].
 - El lector tarda y falla el primer intento de grabar, como en las grabaciones de julio: [[Comparación de la fábrica - ensayo con julio]].
-- Lo menos seguro es la salida: la ventosa queda a 18 mm del centro. Se mide en la maqueta ([[Pruebas en la planta real]], apartado 2).
+- (2026-12-29) La pieza se apoya contra los topes redondos de la placa, no en su centro, y las barreras están donde el sensor de la escena: [[Hitbox e interferencias]].
+- Lo menos seguro es la salida: la ventosa suelta la pieza a 9-13 mm de su sitio. Se mide en la maqueta ([[Pruebas en la planta real]], apartado 2).

@@ -30,6 +30,9 @@ Cada estación sigue el ciclo **modelar → validar con la maqueta → corregir*
 2. 🟡 La cámara sigue la pieza por los sensores. Ensayada en la virtual.
 3. 📝 Aprendizaje automático: reconocer la pieza y los fallos por la imagen. Solo apuntada; el día de la maqueta se guardan fotos.
 
+## Hitbox e interferencias (2026-12-29)
+✅ Revisada la virtual en un ciclo entero y corregidos cinco sitios donde la pieza o la caja se metían en la planta. ⏳ Dos dudas y lo que sigue siendo ideal se miran en la maqueta ([[Pruebas en la planta real]], apartado 9). Detalle: [[Hitbox e interferencias]].
+
 ## Extras (solo si sobra tiempo)
 Javier los considera un añadido para cuando la planta virtual sea fiable. No se invierte más en ellos hasta cerrar el núcleo. Ideas: [[Extras - ideas]].
 - **Alumno (F5 ampliado):** modo programador, dashboard, retos. F5 ya hecho en parte queda como extra adelantado ([[F5 - Modo programador]]).

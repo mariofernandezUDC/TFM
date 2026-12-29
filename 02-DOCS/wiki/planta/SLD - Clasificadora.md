@@ -118,6 +118,9 @@ En `PlantaVirtual.unity` se trasladó el grupo `Sensor_PiezaRojaDepositada` (lá
 
 La escena original de Adrián conserva ese desplazamiento del sensor rojo. Correspondencia física de la corrección: **pendiente de confirmar en la maqueta real o el CAD**.
 
+#### Final de la rampa · PROVISIONAL
+(2026-12-29) La pieza se para contra los topes de la pared, 6,4 mm antes del centro de la placa (`topeRampa`). Antes se metía en ellos. Sigue tapando su barrera. Detalle y fotos: [[Hitbox e interferencias]].
+
 #### Tolerancia de captura · PROVISIONAL
 `toleranciaCaptura` (`ParametrosSLD.asset`): **subido de 8 a 10 mm el 2026-11-07 para absorber el sesgo de la roja (−8,4 mm), pendiente de medir en la maqueta real.** Decisión de Mario.
 - Las cuentas de C1 de `SLD.py` y de los programas del alumno **no cambian** (6/15/26). El sesgo se trata como un error del modelo de la planta, no del programa ([[D001 Sustituir el hardware, no la lógica]]).

@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-29] revisión | hitbox e interferencias de la virtual
+- Nueva: [Hitbox e interferencias](proyecto/Hitbox%20e%20interferencias.md) y dos capturas en `attachments/fabrica`.
+- Actualizadas: Pruebas en la planta real (apartado 9), las notas de VGR, DPS, HBW, SLD y MPO, 00 Contexto, Plan de trabajo, index, diario 2026-12-29.
+
 ## [2026-12-29] repaso | wiki entera: capturas en todas las estaciones, siglas y notas atrasadas
 - Nuevas: [La planta virtual en imágenes](proyecto/La%20planta%20virtual%20en%20imágenes.md), [Siglas y palabras](conceptos/Siglas%20y%20palabras.md), diario 2026-12-29 y tres capturas (`attachments/fabrica`, `F0` y `DPS`).
 - Adrián no tiene datos: Riesgos, Plan de trabajo, Pruebas en la planta real (tandas de ajustar y de validar), Comparación de julio, Modo simulación actual.

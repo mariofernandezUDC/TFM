@@ -129,4 +129,5 @@ Respuestas de Mario del 2026-12-14. Las marcadas «provisional» se comprueban e
    - longitud de la cinta de salida y posición de su barrera del final (`E4 I4`);
    - cuánto se pasa cada eje tras tocar el final de carrera (frenada, punto 3 de D006.9);
    - cuánto tarda en bajar la puerta sin aire (para confirmar la respuesta 1);
+   - recorrido de la bandeja: con 52,4 mm acaba dentro de un bloque fijo ([[Hitbox e interferencias]]);
    - altura del haz de `E3 I5` sobre la bandeja (en la escena pasaría por encima de la pieza).

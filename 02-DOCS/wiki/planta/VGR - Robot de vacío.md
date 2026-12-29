@@ -33,14 +33,14 @@ Tabla en el inventario (fuente única, no se duplica aquí):
 | Brazo | 0,129 mm por paso; 183 / 167 pasos/s | ídem |
 | Posiciones de cada estación, en pasos | las de `FactoryCalibDefault.json` | programa original |
 | Distancia para agarrar | hasta 17,5 mm de lado y 12 mm de alto | radio: escena · altura: suposición |
-| Distancia para soltar | hasta 30 mm del centro del apoyo | suposición, por la salida (abajo) |
+| Distancia para soltar | hasta 30 mm de su sitio | suposición, por la salida (abajo) |
 | Tensiones de color | 675 / 1225 / 1650 mV | centro de cada rango de `DPS.py` |
 
 **Cómo agarra.** La ventosa coge la pieza si hay vacío (compresor y válvula encendidos), está cerca y la pieza está debajo. Al quitar el vacío, la suelta: si hay un apoyo debajo, queda en él; si no, se cae y se apunta un fallo.
 
 **Decisiones de Claude, fáciles de cambiar**
-- **La pieza queda centrada al dejarla.** Los apoyos tienen bordes que la guían. Sin esto, los pocos milímetros de cada paso se irían sumando.
-- **La salida es donde peor cuadra la escena.** Con la calibración de fábrica, la ventosa llega a 18 mm del centro. En la primera prueba la pieza cayó fuera; se subió la tolerancia de 25 a 30 mm. Es un parche hasta medir en la maqueta.
+- **La pieza queda en su sitio al dejarla.** Los apoyos tienen bordes que la guían. Sin esto, los pocos milímetros de cada paso se irían sumando.
+- **La salida es donde peor cuadra la escena.** La ventosa suelta la pieza a 9-13 mm de su sitio. Eran 18 hasta el 2026-12-29, cuando se vio que la pieza no va en el centro de la placa, sino contra los topes redondos ([[Hitbox e interferencias]]). La tolerancia sigue en 30 mm hasta medir en la maqueta.
 - **La pieza de la salida se retira a mano** (tecla R), como en la maqueta.
 - **El chip tarda como en la maqueta.** Detectarlo son 1,1 s y el primer intento de grabarlo falla (3,6 s más), igual que en las tres grabaciones de julio ([[Comparación de la fábrica - ensayo con julio]]). Al guardar una pieza se supone lo mismo, sin datos.
 - **Pedidos en fila y con aviso.** En la maqueta, pedir un color que no hay deja al robot 50 s esperando y acaba en error.
