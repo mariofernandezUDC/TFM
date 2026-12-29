@@ -66,7 +66,7 @@ namespace PlantaVirtual
         public Parametro alcanceNfc = new Parametro(20f, "mm", "Suposición: altura máxima de la pieza sobre el lector. En la posición del programa quedan 5 mm.");
         public Parametro medioHaz = new Parametro(20f, "mm", "Suposición: el emisor y el receptor de las barreras quedan a esta distancia del centro del apoyo.");
 
-        [Header("Entrada y salida · distancias desde el centro de su placa, + = hacia la entrada (z de la escena)")]
+        [Header("Entrada y salida · distancias desde el centro de su placa, a lo largo del eje z de la escena")]
         public Parametro asientoEntrada = new Parametro(6.5f, "mm",
             "Escena: la pieza apoyada contra los dos topes redondos (9V_163201). En el centro de la placa los atravesaría.");
         public Parametro asientoSalida = new Parametro(-7f, "mm", "Escena: lo mismo, en la salida.");
