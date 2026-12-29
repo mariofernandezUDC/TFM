@@ -6,10 +6,13 @@ tags: [proyecto, validación, maqueta]
 
 > **Lista única para el día de la maqueta**, pedida por Mario el 2026-12-28. Se va ampliando con cada estación. Lo que se hace en la virtual sin medida real está marcado como provisional; aquí está cómo salir de dudas.
 > Cada fila dice para qué sirve. **Primero lo ⭐**: si solo hay una mañana, con eso basta para avanzar en todas las estaciones.
+>
+> ⚠️ **Es la única forma de conseguir datos (2026-12-29).** Adrián ya no los tiene: su base los borraba sola. Lo que no se grabe ese día no existirá.
 
 ## Antes de ir
-- [ ] Reservar la maqueta.
-- [ ] Llevar: regla o calibre, móvil que grabe a 60 fps, cinta de carrocero, 5 piezas de cada color numeradas por debajo y esta lista impresa.
+- [ ] ⭐ Reservar la maqueta, mejor el día entero. Si solo dan una mañana, pedir ya una segunda.
+- [ ] Llevar un USB, para la copia de las grabaciones.
+- [ ] Llevar: regla o calibre, móvil que grabe a 60 fps, cinta de carrocero, las piezas numeradas por debajo (al menos 3 de cada color para la fábrica; 10 para el sensor de color de la clasificadora) y esta lista impresa.
 - [ ] Repasar `virtual/validacion/README.md`, pasos V0 y V2 (dos brokers: **no parar el 1883**).
 - [x] Preparar la grabación de toda la fábrica: `virtual/validacion/grabar_fabrica.py` (2026-12-28). Cómo se usa, en el apartado 1.
 - [ ] La víspera, ensayar en casa el paso 3 del apartado 1. Sin el broker 1884 abierto dirá «No se puede conectar»: con eso basta para saber que arranca.
@@ -25,7 +28,7 @@ El grabador **solo escucha**: no manda nada a la planta. Los comandos se escribe
 2. **Comprueba** que en la ventana del broker sale `New client connected from 10.x.x.x`. Ese es el TXT.
 3. **Empieza a grabar**, antes de meter la primera pieza:
    ```powershell
-   py -3.12 virtual/validacion/grabar_fabrica.py --nombre entradas
+   py -3.12 virtual/validacion/grabar_fabrica.py --nombre ajustar_entradas
    ```
    Tiene que salir `Conectado a localhost:1884`.
 4. **Mira la línea que sale cada 5 segundos.** Es la cuenta de datos de cada estación, por ejemplo `VGR 152  DPS 4  HBW 121…`. Con el robot en marcha, su número tiene que subir. Si pone `!! 20 s sin recibir nada` y la fábrica está quieta, es normal; si se está moviendo, repasa el paso 2.
@@ -34,20 +37,33 @@ El grabador **solo escucha**: no manda nada a la planta. Los comandos se escribe
 
 **Entre pieza y pieza, espera al semáforo en verde.** Si se mezclan dos, el comparador no puede separar sus tiempos.
 
-**Haz tres grabaciones**, cambiando el nombre en el paso 3:
+### Dos tandas: ajustar y validar
+Con unas grabaciones se **ajusta** la virtual y con otras se **comprueba**. Si fueran las mismas, acertaría seguro y no demostraría nada. Por eso llevan nombres distintos.
 
-| Nombre | Qué haces | Qué puede salir en FALTA |
-|---|---|---|
-| `entradas` | meter una pieza de cada color | horno, clasificadora, salida y cámara |
-| `pedidos` | pedir una de cada color, hasta la salida | entrada y cámara |
-| `camara` | mover la cámara desde el panel | todo menos la cámara |
+Haz las grabaciones en este orden, cambiando el nombre en el paso 3. Una vuelta son 3 piezas de cada color: el almacén tiene 9 huecos. **Empieza con el almacén vacío.**
+
+| | Nombre | Qué haces | Qué puede salir en FALTA |
+|---|---|---|---|
+| ⭐ | `ajustar_entradas` | guardar 3 piezas de cada color | horno, clasificadora, salida y cámara |
+| ⭐ | `ajustar_pedidos` | pedir esas 9, hasta la salida | entrada y cámara |
+| ⭐ | `validar_entradas` | otra vuelta: guardar 3 de cada color | como arriba |
+| ⭐ | `validar_pedidos` | pedir esas 9 | como arriba |
+| ⭐ | `validar_entradas` y `validar_pedidos`, otra vez | una vuelta más, para tener 6 de cada color. El criterio pide 5 ([[D011 Validación con la planta real]]) | como arriba |
+| | `camara` | mover la cámara desde el panel | todo menos la cámara |
+
+- **Tiempo:** en la virtual, guardar y pedir una pieza son unos 3 minutos; una vuelta, algo menos de media hora. En la maqueta, cuenta con 40 minutos por vuelta y 2 horas las tres (estimación).
+- **Repetir un nombre no borra nada:** cada archivo lleva la fecha y la hora.
+- **Cambia el orden de los colores** entre vueltas.
+- **Si falta tiempo,** recorta en `ajustar` (1 de cada color) antes que en `validar`.
+- **No toques la maqueta entre las dos tandas** (ni calibración ni velocidades): tienen que ser de la misma máquina.
+- **Antes de irte, copia la carpeta `virtual/validacion/trazas/` al USB** y comprueba que los archivos se abren con `--revisar`.
 
 Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`. Para volver a ver el resumen de uno: `--revisar` y la ruta del archivo. Las fotos de la cámara no se guardan, solo su tamaño.
 
 ### Qué grabar
 
-- [ ] ⭐ Con FactoryMain, **meter una pieza de cada color por la entrada** y esperar a que se guarden. *Para qué: las grabaciones que tenemos son de sacar piezas; de guardar no hay ninguna.*
-- [ ] ⭐ **Pedir una pieza de cada color**, hasta la salida. Repetir 3 veces si da tiempo.
+- [ ] ⭐ Con FactoryMain, **las entradas** de las dos tandas. *Para qué: las grabaciones que tenemos son de sacar piezas; de guardar no hay ninguna.*
+- [ ] ⭐ **Los pedidos** de las dos tandas. *Para qué: solo hay uno de cada color, de julio, y ya se usó para ajustar.*
 - [ ] Mirar cuánto se para el robot sobre el lector del chip, al guardar y al pedir, y si en la consola de FactoryMain sale `res:  False` y luego `res:  True`. *Para qué: en julio fallaba siempre el primer intento de grabar el chip y el robot se paraba entre 4 y 8 segundos. La virtual lo imita, pero al guardar es una suposición.*
 - [ ] Con un pedido hecho, meter una pieza por la entrada antes de que el robot arranque: ¿guarda primero la pieza? *Para qué: en la virtual, sí, porque `VGR.py` mira antes la entrada.*
 - [ ] ⭐ Vídeo de un ciclo entero, con el robot a la vista.
@@ -110,15 +126,16 @@ No hay ninguna grabación de la cámara moviéndose, así que aquí casi todo es
 - [ ] Grabación `camara` del apartado 1: **mover la cámara un rato desde el panel**, para tener su traza.
 
 ## Al volver
-1. Apuntar aquí cada resultado, con la fecha, y guardar trazas, fotos y vídeos en `02-DOCS/attachments/validacion/`.
+1. El mismo día, dejar las grabaciones en dos sitios (PC y USB) y hacer un commit con ellas. Apuntar aquí cada resultado, con la fecha, y guardar fotos en `02-DOCS/attachments/validacion/`. Los vídeos, fuera del repositorio, en `planta_real/videos/`.
 2. Pasar cada medida a su archivo de parámetros (`ParametrosVGR`, `ParametrosHBW`, `ParametrosMPO`, `ParametrosSLD`, `ParametrosSSC`).
 3. Comparar la real con la virtual. Está todo preparado y ensayado ([[Comparación de la fábrica - ensayo con julio]]):
-   1. Los pedidos:
+   1. **Primero ajustar**, solo con la tanda `ajustar`. Los pedidos:
       ```powershell
-      py -3.12 virtual/validacion/comparar_fabrica.py --real "virtual/validacion/trazas/fabrica_pedidos_*.jsonl" --virtual "virtual/validacion/trazas/fabrica_virtual_*.jsonl"
+      py -3.12 virtual/validacion/comparar_fabrica.py --real "virtual/validacion/trazas/fabrica_ajustar_pedidos_*.jsonl" --virtual "virtual/validacion/trazas/fabrica_virtual_*.jsonl"
       ```
-   2. Las entradas: el mismo comando, con `fabrica_entradas_*` en vez de `fabrica_pedidos_*`.
+   2. Las entradas: el mismo comando, con `fabrica_ajustar_entradas_*`.
    3. Sale una tabla con los segundos de cada tramo en las dos y un ✅ o un ❌. Abajo, «Ciclos encontrados» tiene que decir una línea por cada pieza que metiste o pediste.
-   4. Si cambia algo en la virtual, hay que volver a grabarla: Play en Unity, `run_virtual.py --estacion fabrica` y, en otra ventana, `py -3.12 virtual/validacion/grabar_fabrica.py --virtual --nombre completa`. Ctrl+C al acabar.
+   4. Si cambia algo en la virtual, hay que volver a grabarla: Play en Unity, `run_virtual.py --estacion fabrica` y, en otra ventana, `py -3.12 virtual/validacion/grabar_fabrica.py --virtual --nombre completa`. Ctrl+C al acabar. Aparta antes la grabación virtual vieja, para que no se mezclen.
+   5. **Después validar:** con la virtual ya ajustada y sin tocarla más, los mismos comandos con `fabrica_validar_pedidos_*` y `fabrica_validar_entradas_*`. **Ese es el resultado que vale para la memoria.** Si no cumple y hay que cambiar algo, esa tanda pasa a ser de ajuste y hace falta otra para validar.
 
 Relacionado: [[VGR - Robot de vacío]], [[HBW - Almacén]], [[MPO - Horno y mesa giratoria]], [[SLD - Clasificadora]], [[SSC - Cámara y semáforo]], [[D011 Validación con la planta real]], [[Plan de trabajo]].

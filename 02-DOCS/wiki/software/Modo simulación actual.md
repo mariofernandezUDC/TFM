@@ -11,4 +11,6 @@ tags: [software, unity]
 Es un **vídeo**, no una planta: no reacciona a nada. No se puede programar, mover un eje ni provocar un fallo. Ver [[Marioneta vs planta]].
 
 ## Valor para el TFM
-Esas grabaciones son **trazas reales de referencia** para validar la planta virtual (F7 del [[Plan de trabajo]]).
+Son las **únicas grabaciones reales de la fábrica entera** que hay: un pedido de cada color, de julio. Adrián ya no tiene más, porque la base de datos los borra sola (2026-12-29).
+
+⚠️ La planta virtual se ajustó con ellas, así que no sirven para validar lo ajustado: [[Comparación de la fábrica - ensayo con julio]].

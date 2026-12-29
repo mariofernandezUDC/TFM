@@ -4,7 +4,7 @@ tags: [validación, fábrica, informe]
 
 # Comparación de la fábrica entera · ensayo con las grabaciones de julio (2026-12-28)
 
-> **Es un ensayo del comparador, no la validación** ([[D011 Validación con la planta real]]). Hay una sola grabación real por color, y parte de las velocidades de la virtual se sacaron de esas mismas grabaciones. La validación necesita datos nuevos: [[Pruebas en la planta real]].
+> **Es un ensayo del comparador, no la validación** ([[D011 Validación con la planta real]]). Hay una sola grabación real por color, y parte de las velocidades de la virtual se sacaron de esas mismas grabaciones. La validación necesita datos nuevos: [[Pruebas en la planta real]]. Adrián no tiene más (su base de datos los borraba sola, 2026-12-29), así que solo pueden salir de la maqueta.
 
 ## Lectura rápida
 Pedir una pieza, desde que el robot la coge en el almacén hasta que la deja en la salida:

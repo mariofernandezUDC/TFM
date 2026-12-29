@@ -16,7 +16,7 @@ tutor, reunión del 2026-11-17). Decisión: D011 «Validación con la planta rea
 | `medir_ping.py` | Latencia PC ↔ TXT con `dt/ping` → `dt/pong` |
 | `plantillas/*.csv` | Para apuntar a mano: vídeo, consola de ROBO Pro y medidas físicas. Separador `;` (Excel en español) |
 | `config_local.example.json` | Copia a `config_local.json` si el broker real necesita otra IP o usuario. No va al repo |
-| `trazas/` | Aquí se guardan las grabaciones |
+| `trazas/` | Aquí se guardan las grabaciones. De la fábrica entera: `fabrica_ajustar_*` para ajustar la virtual y `fabrica_validar_*` solo para comprobarla |
 
 Tests (sin broker): `py -3.12 -m unittest virtual.tests.test_validacion` o
 `py -3.12 -m unittest discover -s virtual/tests -p "test_validacion.py" -v`
