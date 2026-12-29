@@ -22,7 +22,7 @@ tags: [proyecto, validación, maqueta]
 Un solo rato de grabación sirve para todas las estaciones.
 
 ### Cómo grabar
-El grabador **solo escucha**: no manda nada a la planta. Los comandos se escriben en PowerShell, en la carpeta `Github/TFM`.
+El grabador **solo escucha**: no manda nada a la planta (salvo que se le pida encender la cámara, apartado 8). Los comandos se escriben en PowerShell, en la carpeta `Github/TFM`.
 
 1. **Conecta la maqueta** como la otra vez: pasos 1 a 3 de V0 en `virtual/validacion/README.md` (broker 1884, IP del PC y FactoryMain).
 2. **Comprueba** que en la ventana del broker sale `New client connected from 10.x.x.x`. Ese es el TXT.
@@ -58,7 +58,7 @@ Haz las grabaciones en este orden, cambiando el nombre en el paso 3. Una vuelta 
 - **No toques la maqueta entre las dos tandas** (ni calibración ni velocidades): tienen que ser de la misma máquina.
 - **Antes de irte, copia la carpeta `virtual/validacion/trazas/` al USB** y comprueba que los archivos se abren con `--revisar`.
 
-Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`. Para volver a ver el resumen de uno: `--revisar` y la ruta del archivo. Las fotos de la cámara no se guardan, solo su tamaño.
+Los archivos quedan en `virtual/validacion/trazas/`, con el nombre `fabrica_…`. Para volver a ver el resumen de uno: `--revisar` y la ruta del archivo. Las fotos de la cámara solo se guardan con `--fotos` (apartado 8).
 
 ### Qué grabar
 
@@ -124,6 +124,47 @@ No hay ninguna grabación de la cámara moviéndose, así que aquí casi todo es
 | | LED de conexión | apagado | ¿cuándo se enciende? |
 
 - [ ] Grabación `camara` del apartado 1: **mover la cámara un rato desde el panel**, para tener su traza.
+
+## 8. Ver los fallos con la cámara
+Para que Claude vea qué ha fallado sin que se lo cuentes. **Es una ayuda: si da problemas, se deja y se sigue con lo ⭐.** Qué es y qué se ve: [[La cámara que sigue la pieza]].
+
+⚠️ Hasta que se junte con `planta-virtual`, esto solo está en la rama `camara`. Para usarlo ese día: `git switch camara`. Los avisos de pieza perdida también son de esa rama.
+
+**Antes de las tandas** (unos 25 minutos)
+- [ ] ⭐ **¿El wifi de la planta tiene internet?** Con el PC conectado, abre cualquier página. Claude lo necesita para mirar las fotos allí mismo. Si no hay, las fotos quedan guardadas y se miran después.
+- [ ] **Apunta la cámara al robot:**
+  ```powershell
+  py -3.12 virtual/validacion/seguir_pieza.py --ir robot
+  ```
+  Tarda unos segundos y dice dónde ha quedado. Mira en el panel si se ven la entrada y el camino del almacén al horno. Si no, muévela con los botones y apunta lo que diga `seguir_pieza.py --donde`.
+- [ ] **¿Encender la cámara cambia los tiempos?** Pide dos piezas del mismo color sin fotos (`--nombre camara_no`) y otras dos con fotos:
+  ```powershell
+  py -3.12 virtual/validacion/grabar_fabrica.py --nombre camara_si --fotos
+  ```
+  Compara las dos grabaciones con `comparar_fabrica.py` (`--real` la de `camara_no` y `--virtual` la de `camara_si`). **Si todo cumple, usa `--fotos` en todas las tandas.** Si no, úsalo solo en las de `ajustar`; en las de `validar` seguirás teniendo el aviso, sin fotos.
+
+**Cuando salga un aviso `!! FALLO`**
+1. No toques la planta hasta leerlo. Dice la estación y dónde está la hoja de fotos.
+2. Dile a Claude «mira el último fallo». Están en `virtual/validacion/trazas/`, en la carpeta que acaba en `_fallos`.
+3. Si el aviso es falso, escribe en el grabador `falso aviso`. Sirve para afinar el margen.
+
+El grabador tiene que estar en marcha **antes** de meter la pieza. Si empieza a medias, el primer aviso puede ser falso.
+
+**Al final, si sobra tiempo**
+- [ ] **La cámara sigue la pieza:** en otra ventana, `py -3.12 virtual/validacion/seguir_pieza.py`, y pide una pieza. Nunca en las tandas de `validar`. En cada estación mira si se ve; si no, muévela con los botones y apunta lo que diga `--donde`.
+- [ ] **Fotos para el aprendizaje automático:** deja `--fotos` puesto en esa grabación y mete piezas de los tres colores. Si alguna se cae sola, mejor: es justo lo que falta.
+- [ ] Copia al USB también las carpetas `_fotos` y `_fallos`. **No van a git**, porque puede salir gente. Avisa a quien esté en la sala.
+
+**Móvil Android viejo (opcional),** para ver toda la maqueta. En casa, media hora como mucho; si no sale, se descarta:
+1. Instala en el móvil *IP Webcam* desde Google Play, conéctalo al mismo wifi que el PC y pulsa «Iniciar servidor». En la pantalla sale una dirección, por ejemplo `http://192.168.1.40:8080`.
+2. Abre en el navegador del PC esa dirección acabada en `/shot.jpg`. Tiene que salir una foto.
+3. Pruébalo con el grabador. Tiene que decir `Móvil conectado: llegan fotos`:
+   ```powershell
+   py -3.12 virtual/validacion/grabar_fabrica.py --virtual --nombre prueba_movil --segundos 30 --movil http://192.168.1.40:8080/shot.jpg
+   ```
+4. En la planta, repite el paso 2. **El wifi de un edificio a veces no deja que dos aparatos se vean entre ellos:** si no sale la foto, se deja.
+
+El móvil no toca la planta, así que se puede usar también al validar.
 
 ## Al volver
 1. El mismo día, dejar las grabaciones en dos sitios (PC y USB) y hacer un commit con ellas. Apuntar aquí cada resultado, con la fecha, y guardar fotos en `02-DOCS/attachments/validacion/`. Los vídeos, fuera del repositorio, en `planta_real/videos/`.

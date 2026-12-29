@@ -18,6 +18,7 @@ Esta bóveda (`02-DOCS/wiki`) es el **contexto global** del TFM. Cada nota es un
 - 📓 Diario: la última sesión está en [[2026-12-29]].
 - ✅ Cómo se mide «mismo resultado»: [[D011 Validación con la planta real]]. Lo siguiente: reservar la maqueta. Es la única forma de conseguir datos para validar.
   - 🧪 Para el día de la maqueta: [[Pruebas en la planta real]] (todas las estaciones). Detalle de la SLD: [[Sesión de maqueta - Cerrar la SLD]]. Informe que se rellena después: [[Informe SLD - después de calibrar]].
+  - 📷 Línea aparte, en la rama `camara`: [[La cámara que sigue la pieza]].
   - 📊 Fábrica entera, real frente a virtual: [[Comparación de la fábrica - ensayo con julio]] (ensayo, no validación).
   - ➡️ Por qué el horno fue antes que el almacén: [[Siguiente estación - propuesta]].
 - 💡 Extras para cuando la planta virtual sea fiable (alumno, inyección de fallos, empaquetado): [[Extras - ideas]].
