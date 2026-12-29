@@ -178,6 +178,13 @@ MonoBehaviour:
     unidad: mm
     provisional: 1
     origen: 'Escena: centro de SensorPiezaSalida (x 1,5178).'
+  topeCinta:
+    valor: 116.6
+    unidad: mm
+    provisional: 1
+    origen: "Escena: centro de la caja cuando toca la placa del final de la cinta
+      (9V_38248_Bauplatte30x45_step008, x 1,5023). HBW.py deja la cinta 0,5 s m\xE1s
+      tras tapar I1: la caja se queda contra la placa y la cinta patina."
   posHorquillaEnCinta:
     valor: 18.6
     unidad: mm
@@ -189,10 +196,11 @@ MonoBehaviour:
     provisional: 1
     origen: 'Escena: malla de PiezaBase.prefab, como en la SLD.'
   fondoCaja:
-    valor: 2
+    valor: 4
     unidad: mm
     provisional: 1
-    origen: "Suposici\xF3n: grosor del fondo de la caja. Solo se ve."
+    origen: "Escena: grosor del fondo de la malla de la caja. Con 2 la pieza se met\xEDa
+      en el fondo."
   esperaDejar:
     valor: 0.5
     unidad: s

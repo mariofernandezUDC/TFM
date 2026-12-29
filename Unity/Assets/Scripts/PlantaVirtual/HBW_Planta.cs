@@ -164,7 +164,7 @@ namespace PlantaVirtual
             foreach (var c in cajas)
             {
                 if (c.estado == EstadoCaja.EnCinta)
-                    c.posicion_mm = Mathf.Clamp(c.posicion_mm + cinta.velocidad_mm_s * dt, 0f, parametros.longitudCinta);
+                    c.posicion_mm = Mathf.Clamp(c.posicion_mm + cinta.velocidad_mm_s * dt, 0f, parametros.topeCinta);
                 Colocar(c);
             }
         }
